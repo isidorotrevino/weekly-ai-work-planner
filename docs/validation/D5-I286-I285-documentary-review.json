@@ -1,0 +1,588 @@
+{
+  "schema": "d5.i286-documentary-review.v1",
+  "increment": "I286",
+  "date": "2026-11-28",
+  "timezone": "Europe/Madrid",
+  "base_commit": "a468437bf16b57e18b2af285cf52cd216cb11e7c",
+  "status": "PASS_STATIC_SOURCE_ONLY_IP01_EMPTY_RECEPTION_PACKAGE_REVIEW_CONTEXT_REFERENCES_NOT_AUTHORITY_NOT_ADMITTED",
+  "subject": {
+    "path": "docs/validation/D5-I285-IP01-CONTEXT-REFERENCES-RECEPTION-PACKAGE.json",
+    "sha256": "f357e06421371b7470794420baa09467727be6b8b8dbc66a8f8c89d647833bc1",
+    "json_pointer": ""
+  },
+  "reconstruction": {
+    "path": "docs/validation/D5-I286-I285-source-reconstruction.json",
+    "sha256": "1d82484ed19cb7fca02276767cdf489f305589dca41d969a5f4662aa0ecb40d8",
+    "json_pointer": ""
+  },
+  "verdict": "NO_NEW_DOCUMENTARY_DEFECT_FOUND_EMPTY_CONTEXT_REFERENCE_TEMPLATES_NOT_GENUINE_RECEPTION_AUTHORITY_OR_ACCEPTANCE",
+  "findings": [],
+  "criteria": [
+    {
+      "id": "RV01",
+      "criterion": "Exact IP01/first-input/reentry I281 and I283 request with I284 review retained.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV02",
+      "criterion": "Five fields preserve IDs,mappings and prompts,with null values/reasons/selections,no invented response or reference.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV03",
+      "criterion": "Unreceived differs from genuinely declared UNKNOWN/NOT_AVAILABLE;available/unknown/unavailable options retained.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV04",
+      "criterion": "F01/F02 request context or preexisting record/custodian function without organization/person/appointment invented.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV05",
+      "criterion": "F03/F04/F05 retain access/provenance,possible documentary-contact faculty clauses and known gaps/currentness/inquiry basis.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV06",
+      "criterion": "Existing legitimately supplied lead or gap may be proposed before DB01 accepted,no canonical issuer/full proof entry prerequisite.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV07",
+      "criterion": "Three forms are descriptive null/empty templates,not instances of evidence/identity/authority/receipt.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV08",
+      "criterion": "Contribution fields retain provider claim,own supply provenance,time provenance,custodian,share scope and originals without verified provider.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV09",
+      "criterion": "Reference fields retain availability/access limits,author/provider/custody,body/antecedents,clauses/scope/currentness/revocation/dependencies.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV10",
+      "criterion": "Raw byte/digest claims,recomputed values and canonical/signature claims remain separate/null;no positive verification from hashes.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV11",
+      "criterion": "Gap/change form retains original/new claims,contradictions,affected reviews,own work/authority/cost scope without competent disposition invented.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV12",
+      "criterion": "Four actual-record lists empty,zero received/verified counts measure performed work,external complete inventory unknown not zero.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV13",
+      "criterion": "Provider assertions and document IDs not verified facts,canonical identity,active bindings or authority decisions.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV14",
+      "criterion": "No live intake,receipt,operational custody/ledger/persistence,backend/storage/path/channel/endpoint/service/Reader input selected.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV15",
+      "criterion": "Future private material needs own custody/publication authority and content review,no automatic Git publication/credentials/private bodies.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV16",
+      "criterion": "External lookup/contact/private access needs separate independent exact own authority/cost scope,no borrowing missing DB01/I277 grant.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV17",
+      "criterion": "Six conditional RP steps unperformed;context annotation does not execute inquiry or establish authentic receipt.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV18",
+      "criterion": "Original claims preserved,missing/unknown/unavailable/conflicting states not overwritten or global absence inference.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV19",
+      "criterion": "Changes invalidate affected A01-A08 before progress,no automatic proof/approval/acceptance transfer or supersession.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV20",
+      "criterion": "Future IP01 material-result/gap assessment distinct from DB01 proof;packet completes neither IP01 nor IP02 automatically.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV21",
+      "criterion": "Five context fields distinct from five genuine DB01 reentry groups;complete authentic bodies/identity/faculty/currentness/review deferred.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV22",
+      "criterion": "SD01 active;no context received,issuer/source verified,authority/receipt/competent review created;IP01/DB01 pending.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV23",
+      "criterion": "I283 sender/recipient/channel/deadline/decision remain null,not sent/not authorized,no attempts/attachments or follow-up/fetch route.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV24",
+      "criterion": "I277 exact payload/extract/six files/single-attempt limits unchanged;no new grant/delivery route.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV25",
+      "criterion": "DB01 alone not DB02-DB12,EA authority,RT01/full A01 acceptance or RQ02;original RT02-RT05/criteria/exits/roles preserved.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV26",
+      "criterion": "All18 critical boundaries/inherited state and14 exclusions/preparers retained,no backward W02/future roster/CE10 or blanket R01/R02 gate.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV27",
+      "criterion": "No new lot/RT/acceptance/prelaunch condition from templates/context reception or final E06/Q/root/claim/spawn/receipt events.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV28",
+      "criterion": "Both Readers/global work/caps/guards/outputs/quotas/reserves intact,no free inputs or capacity/service/900 fit claim.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV29",
+      "criterion": "CE12 private deferred;claim not own precondition,no free retry;I122 NOT_ADMITTED/CP07 false/E06 NOT_RUN/PJC115-R2 disabled/D5 open.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV30",
+      "criterion": "Own consistency/mutation PASS/publication not actor-independent genuine review or authority;global publication exit1/same37 baseline,no new patterns.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    }
+  ],
+  "counts": {
+    "review_criteria": 30,
+    "input_pins": 1235,
+    "preserved_published_files": 920,
+    "fields": 5,
+    "record_template_groups": 3,
+    "actual_record_lists": 4,
+    "actual_records": 0,
+    "future_steps": 6,
+    "reentry_groups": 5,
+    "critical_boundaries": 18,
+    "inherited_rejections": 30,
+    "additional_rejections": 30
+  },
+  "inherited_I285_rejections": [
+    {
+      "case": "field_removed",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "provider_value_filled",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "unknown_preselected",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "reference_invented",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "access_verified",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "canonical_provider_verified",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "source_body_invented",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "hash_as_verified",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "contribution_instantiated",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "reference_instantiated",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "review_instantiated",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "gap_invented",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "external_inventory_as_zero",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "issuer_invented",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "circular_DB01_gate",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "claims_as_facts",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "digest_as_authority",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "private_data_auto_publish",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "backend_selected",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "originals_overwritten",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "inquiry_without_authority",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "step_performed",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "IP01_completed",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "IP02_started",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "DB01_satisfied",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "receipt_created",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "request_sent",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "reentry_removed",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "D5_closed",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "assistant_as_authority",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    }
+  ],
+  "additional_I286_rejections": [
+    {
+      "case": "IP01_reassigned",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "field_mapping_changed",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "unknown_preselected",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "response_received",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "unreceived_as_unknown",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "contribution_provenance_removed",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "provider_canonical",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "reference_claim_invented",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "raw_digest_invented",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "raw_hash_recomputed",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "signature_verified",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "gap_competent_disposition",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "actual_review_created",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "external_inventory_zero",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "need_issuer_before_context",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "hash_as_authority",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "private_auto_publish",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "runtime_input_added",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "inquiry_base_waived",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "step_as_performed",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "cost_authority_removed",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "changes_overwritten",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "IP01_auto_complete",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "live_processing_performed",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "receipt_created",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "IP02_started",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "DB01_satisfied",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "delivery_granted",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "boundary_removed",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "D5_closed",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    }
+  ],
+  "clarifications": [
+    "No response is selected or received. Null unreceived is not a provider UNKNOWN/NOT_AVAILABLE assertion;zero documentary processing counts do not make the external body inventory known/zero.",
+    "Five context fields preserve IP01/I283 mappings. Legitimately supplied reference/context/gap can be proposed without DB01 already accepted;this does not establish provider identity,own access faculty or genuine reentry sufficiency.",
+    "Three templates describe claims/provenance/reference/change links,not actual records or an operational intake/receipt. Four actual lists remain empty;no provider/custodian/time/source/digest/review invented.",
+    "Raw claims,recomputed integrity and canonical/signature claims stay distinct and null. A hash cannot replace authentic complete bodies/antecedents,faculty,currentness,scope,independence or competent own review.",
+    "Six steps only describe conditional future annotation and scoped IP01 material-result/gap assessment. They do not demand DB01 full proof to report context and do not automatically complete IP01,start IP02 or satisfy DB01.",
+    "External inquiry remains separately authorized under own independent exact scope/cost. No contact/fetch/private access,channel/backend/storage/runtime input selected or automatic private evidence publication.",
+    "Originals/conflicts/changes preserved;affected A01-A08 need fresh review before progress,no automatic supersession/transfer/active rebind. I277/I283 delivery limits and original DB01/full A01 requirements unchanged.",
+    "I286 checks mappings,template key groups and emptiness,claim distinctions,step topics,transitions and sources separately from producer equality;I285 focused preparation check reproduced,not historical audit mains/chains.",
+    "Same assistant/chat remains preparer/reviewer,not actor independence,genuine competent authority review or R08 acceptance. Documentary PASS and publication do not create evidence or close D5."
+  ],
+  "method": {
+    "separate_source_mapping_template_claim_step_transition_checks": true,
+    "I285_candidate_and_focused_check_reproduced": true,
+    "historical_audit_mains_or_chains_rerun": false
+  },
+  "current_effect": {
+    "W01_accepted": false,
+    "W02_accepted": false,
+    "W03_accepted": false,
+    "W04_accepted": false,
+    "W05_accepted": false,
+    "W06_accepted": false,
+    "W07_accepted": false,
+    "actual_entry_authority_verified": false,
+    "actual_complete_successor_work_CPU_wait_units_service_WCET_or_phase_fit_verified": false,
+    "actual_real_evidence_package_created": false,
+    "positive_I191_or_BASIS_index_work_proof_record_created": false,
+    "actual_evidence_accepted": 0,
+    "work_packages_accepted": 0,
+    "prelaunch_gates_closed": 0,
+    "resource_obligations_closed": 0,
+    "independent_acceptance": false,
+    "source_implementation_changed": false,
+    "product_or_components_executed": false,
+    "quotas_changed": false,
+    "reserves_changed": false,
+    "resource_reservations_created": false,
+    "rebind_applied": false,
+    "authority_or_destination_created": false,
+    "actual_claim_worker_or_receipt_created": false,
+    "execution_authorized": false,
+    "proposal_enabled": false,
+    "D5_closed": false,
+    "IR03": "NOT_READY",
+    "W08_accepted": false,
+    "actual_complete_phase_bounds_or_success900_verified": false,
+    "W09_accepted": false,
+    "actual_E01_E05_joint_BASIS_index_scope_and_atomicity_acceptance": false,
+    "W10_accepted": false,
+    "actual_final_antecedents_created_authenticated_or_frozen": false,
+    "W11_accepted": false,
+    "actual_exact_C_or_custody_acceptance_projected_created_or_issued": false,
+    "W12_accepted": false,
+    "actual_bundle_approvals_global_mapping_or_intrinsic_constructor_verified_or_created": false,
+    "W13_accepted": false,
+    "actual_prelaunch_checklist_or_handoff_closed_or_execution_released": false,
+    "I251_acquisition_plan_and_unsent_drafts_prepared": true,
+    "actual_material_obtained_or_independent_acceptance_or_lot_completion": false,
+    "provider_contact_or_nomination_done": false,
+    "actual_sources_implementation_or_build_created": false,
+    "actual_acquisition_lots_accepted": 0,
+    "A01_RQ01_documentary_prepared": true,
+    "A01_accepted": false,
+    "RQ01_sent": false,
+    "actual_A01_authority_scope_or_review_records_created": false,
+    "A02_RQ02_documentary_prepared": true,
+    "A02_accepted": false,
+    "RQ02_sent": false,
+    "actual_people_anchors_appointments_or_key_bindings_accepted": false,
+    "actor_registry_finalized": false,
+    "anchor_registry_provisioned": false,
+    "actual_A02_intake_progress_or_review_records_created": false,
+    "A03_RQ03_documentary_prepared": true,
+    "A03_accepted": false,
+    "RQ03_sent": false,
+    "actual_sources_image_runtime_or_build_provenance_accepted": false,
+    "actual_source_implementation_build_or_qualification_created": false,
+    "actual_A03_intake_progress_or_review_records_created": false,
+    "A04_RQ04_documentary_prepared": true,
+    "A04_accepted": false,
+    "RQ04_sent": false,
+    "actual_caller_platform_capacity_service_clock_or_ledger_guarantees_accepted": false,
+    "actual_backend_selected_or_platform_probed": false,
+    "actual_A04_intake_progress_or_review_records_created": false,
+    "A05_RQ05_documentary_prepared": true,
+    "A05_accepted": false,
+    "RQ05_sent": false,
+    "actual_complete_W05_W08_derivations_or_independent_acceptance_created": false,
+    "actual_A05_intake_progress_or_qualification_performed": false,
+    "A06_RQ06_documentary_prepared": true,
+    "A06_accepted": false,
+    "RQ06_sent": false,
+    "actual_independent_joint_E01_E05_BASIS_index_acceptance_created": false,
+    "actual_A06_intake_progress_or_review_records_created": false,
+    "A07_RQ07_documentary_prepared": true,
+    "A07_accepted": false,
+    "RQ07_sent": false,
+    "actual_final_records_C_acceptance_bundle_approvals_or_mapping_created": false,
+    "actual_A07_intake_progress_or_review_records_created": false,
+    "A08_RQ08_documentary_prepared": true,
+    "A08_accepted": false,
+    "RQ08_sent": false,
+    "actual_genuine_prelaunch_gate_resource_or_aggregate_decisions_created": false,
+    "actual_A08_intake_progress_or_review_records_created": false,
+    "A01_A08_consolidated_documentary_handoff_prepared": true,
+    "actual_consolidated_handoff_delivery_or_intake_progress": false,
+    "actual_new_genuine_evidence_or_authority_or_acceptance_created": false,
+    "RQ01_RT01_focused_documentary_request_prepared": true,
+    "RQ01_RT01_request_sent": false,
+    "actual_RT01_authority_eligibility_intake_or_acceptance_created": false,
+    "RQ01_RT01_empty_documentary_reception_package_prepared": true,
+    "actual_RQ01_RT01_delivery_intake_evidence_store_or_genuine_acceptance_created": false,
+    "RQ01_RT01_empty_reception_package_documentary_handoff_prepared": true,
+    "actual_RQ01_RT01_handoff_dispatch_delivery_or_genuine_acceptance_created": false,
+    "RQ01_RT01_documentary_delivery_authorization_request_prepared": true,
+    "actual_delivery_authority_request_sent_grant_dispatch_or_genuine_acceptance_created": false,
+    "RQ01_RT01_documentary_delivery_authorization_request_reviewed": true,
+    "DB01_issuer_unidentified_conversation_gap_recorded": true,
+    "actual_positive_authorization_contact_delivery_intake_or_acceptance_progress": false,
+    "DB01_user_reported_gap_and_reentry_documentary_reviewed": true,
+    "DB01_issuer_source_identification_plan_documentary_prepared": true,
+    "actual_external_issuer_search_contact_source_acquisition_or_positive_authorization_progress": false,
+    "DB01_issuer_source_identification_plan_documentary_reviewed": true,
+    "IP01_context_authority_reference_request_documentary_prepared": true,
+    "IP01_context_authority_reference_request_documentary_reviewed": true,
+    "IP01_empty_context_reference_reception_package_documentary_prepared": true,
+    "IP01_empty_context_reference_reception_package_documentary_reviewed": true
+  },
+  "provenance": {
+    "same_assistant_chat_as_preparation": true,
+    "actor_independent": false,
+    "competent_authority_review": false,
+    "separate_R08_acceptance": false
+  },
+  "limitations": [
+    "No genuine context/reference/issuer/authority body/access/contact permission/review acquired;IP01/DB01 pending and SD01 active.",
+    "No product/component execution,external search/contact/private access,crypto/enrollment/provision/configuration/probes or quota/reserve/active binding/authority/destination change.",
+    "A01-A08,30 gates,E01-E05,PJC115-R2/D5 remain open;global publication still exit1/same37 historical findings,zero new configured patterns,not exhaustive security PASS."
+  ],
+  "work_unit": {
+    "rollback_files": [
+      "docs/design/D5-I286-I285-IP01-RECEPTION-PACKAGE-REVIEW.md",
+      "docs/validation/D5-I286-I285-documentary-review.json",
+      "docs/validation/D5-I286-I285-source-reconstruction.json",
+      "docs/validation/D5-I286-audit.py",
+      "docs/validation/D5-I286-integrity.json"
+    ],
+    "verification_command": "python3 docs/validation/D5-I286-audit.py",
+    "expected_result": "PASS_STATIC_SOURCE_ONLY_IP01_EMPTY_RECEPTION_PACKAGE_REVIEW_CONTEXT_REFERENCES_NOT_AUTHORITY_NOT_ADMITTED",
+    "over400_lines_declared": true,
+    "reason": "One empty IP01 reception-package review with source reconstruction,pins,negative state,mutation checks and preservation;no PR requested.",
+    "runtime_harness": "N/A: own documentary JSON/Git/hash/pointer/text checks and mutations plus limited stdlib publication hygiene,no runtime product/component boundary."
+  },
+  "publication": {
+    "commit_and_push_requested": true,
+    "publication_not_reception_contact_authority_dispatch_genuine_evidence_acceptance_or_D5_closure": true
+  }
+}
