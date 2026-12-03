@@ -1,0 +1,94 @@
+# I333 — IPD07: evidencia candidata de vigencia para I319
+
+**IPD07 preparado documentalmente; vigencia genuina sin verificar y no admisión mantenida.** Se organiza el material de ventana, ámbito, vigencia actual y revocación del plan I319, conservando las carencias reales y la reentrada. IPD07 sigue pendiente: sin fuente genuina recibida, review competente, intervalo aprobado o permiso de entrega. IP01/DB01 pendientes, IP02 sin iniciar y SD01 activo.
+
+English: I319 IPD07 validity evidence candidate prepared. Genuine authorization window, scope, currentness and revocation remain unverified; no delivery grant or admission is created. Legitimate first leads remain possible before issuer approval.
+
+Fecha documental: 2026-12-03, Europe/Madrid. Base: `bbcda99d889f084db28f1edbf9a484ad7cdf37ff`. Fecha y zona son metadatos de preparación, no ventana ni prueba de vigencia.
+
+El [candidato estructurado](../validation/D5-I333-IPD07-VALIDITY-EVIDENCE-CANDIDATE.json) conserva acción IPD07 exacta de [I319](D5-I319-IPD-GENUINE-EVIDENCE-PLAN.md), unidad/requisito I291/I289, siete fichas y formularios de [I305](D5-I305-IPD07-VALIDITY.md), y su [revisión I306](D5-I306-I305-IPD07-WINDOW-CURRENTNESS-REVOCATION-REVIEW.md). Continúa el estado de [I332](D5-I332-I331-IPD06-ACTION-ATTEMPT-REENTRY-REVIEW.md). El [control de preparación](../validation/D5-I333-preparation-check.json) y el [sello](../validation/D5-I333-integrity.json) fijan fuentes, controles y preservación; no son revisión genuina independiente.
+
+## Material y dependencia originales
+
+IPD01 es la única dependencia material original. El par actual [I321](../validation/D5-I321-IPD01-ISSUER-AUTHORITY-EVIDENCE-CANDIDATE.json)/[I322](../validation/D5-I322-I321-documentary-review.json) aporta base documental de su acción I319, sin emisor/facultad preexistente genuinos, review propia competente o binding satisfecho. I305/I306 permanecen antecedentes intactos, sin supersession o aprobación transferida.
+
+La coherencia entre fuentes de emisor, operador, destinatarios, canal, payload y acción se mantiene como requisito genuino del ámbito; no amplía las dependencias materiales ni exige flags previamente satisfechos para preparar IPD07. IPD09 puede vincular conjuntamente el intervalo y los restantes bindings si son genuinos, sin grant anterior de sí mismo o entrega realizada como precondición. Preparar una pista legítima no exige IPD01 aprobado o emisor identificado.
+
+| Ficha original | Material genuino pendiente | Frontera conservada |
+|---|---|---|
+| V01 fuente y facultad | Cuerpo/cadena preexistentes, autoridad/custodio, procedencia y base propia de lectura/suministro | Sin autoridad por candidato, Git, asistente, usuario, título o declaración retroactiva |
+| V02 ventana y límites | Cláusulas y semántica temporal propias fundadas en fuentes | Inicio/fin/duración/zona/inclusividad desconocidos siguen desconocidos; sin plazo/TTL inventado o vigencia ilimitada por faltar fin |
+| V03 ámbito exacto | Correspondencia con emisor/operador/destinatario/canal/payload/acción | Sin transferir intervalos o facultades entre fuentes, actores o endpoints |
+| V04 vigencia actual | Base genuina de currentness/aplicabilidad y review propia con provenance | Fecha host/Git/metadatos/hash/disponibilidad/silencio no prueban autoridad activa |
+| V05 revocación | Condiciones de revocación/suspensión/retirada y estado aplicable bajo facultad propia | No recibir revocación no prueba ausencia de revocación; desconocido no equivale a vigente |
+| V06 consistencia y cambios | Fuentes completas y reconciliación de cláusulas/identidades/facultades | Requisito desconocido, expirado, revocado o incompatible mantiene pendiente; cambio invalida afectados sin transferencia/rebind |
+| V07 revisión y decisión | Actor competente/elegible bajo facultad propia, fuentes, razones y límites | Sólo decisión conjunta propia genuina IPD09 vincula intervalo real; PASS documental no lo concede |
+
+Siete fichas exactas I305, todas con material/review reales null y verified=false. No se asigna humano, custodio, fuente, intervalo, duración, calendario o proveedor. Las fuentes pueden expresar condiciones distintas de fechas; se conserva su significado propio y cualquier restricción exigible no resuelta.
+
+## Guías vacías y tratamiento futuro
+
+Dos formularios históricos exactos: fuente de validez y review genuina. Cuerpo/locator/provenance, base propia de lectura/suministro/custodia, cadena preexistente, cláusulas de ventana/scope/límites, semántica temporal, currentness, revocación, consistencia y gaps siguen null; verificación realizada=false. Reviewer/elegibilidad/facultad/razones/cuerpo/provenance null, fuentes revisadas vacías y review/decisión creada=false.
+
+Guía de fuentes I319 exacta y guía opcional propia de validez vacías. La guía propia conserva lugar para fuentes y semántica temporal, consistencia del ámbito, currentness/revocación y review genuina con facultad/razones; actual_validity_verified=false. Son ayudas opcionales para conservar material legítimo, no schema operacional, intake obligatorio, nuevo gate/lote/RT/protocolo/fase de aceptación o requisito para la primera pista.
+
+Seis listas reales vacías: fuentes de validez, evidencia de currentness/revocación, reviews genuinas, decisiones razonadas, gaps/cambios y entregas/recibos. No recibido no es una respuesta UNKNOWN/NOT_AVAILABLE ni inventario externo cero. No se fabrica evento, decisión positiva/rechazo/defer o cuerpo de review.
+
+Cinco pasos originales condicionales, todos performed=false y actual_result=null:
+
+1. Conservar requisito original y dependencia IPD01 como scope candidato; recibir pista/gap legítimos sin inferir autoridad o exigir grant previo.
+2. Si se aportan legítimamente fuentes existentes bajo base propia de lectura/suministro, conservar originales, cláusulas, provenance y desconocimientos de ventana/scope/currentness/revocación. Sin contacto/fetch/polling/probes para obtenerlos.
+3. Relacionar límites fundados con fuentes completas de emisor/operador/destinatarios/canal/payload/acción. Desconocido exigible, expirado, revocado o incompatible mantiene pendiente; sin fecha host, plazo/schedule o garantía temporal inventados.
+4. Obtener review genuina competente/elegible bajo facultad propia con fuentes completas y razones. IPD09 sólo vincula intervalo genuino, conjuntamente y sin aprobación previa de sí misma o entrega realizada.
+5. Conservar gaps/cambios e invalidar A01–A08 afectados antes de avanzar; refijar/revisar y exigir nueva decisión exacta propia cuando corresponda. Sin renovación/extensión/retry/dispatch o transferencia automáticos; resultado real sólo tras entrega futura separadamente autorizada y realizada.
+
+Cuatro disposiciones originales I319 exactas y no realizadas/resultados null: conservar pista/gap no verificados bajo base propia; mantener pendiente/no grant/no send/SD01 ante faltante exigible; suficiencia y decisión conjunta sólo por actor genuino; originales e invalidación afectada antes de avanzar con review/decisión nuevas. No son decisiones del asistente ni fases nuevas.
+
+No se fija deadline, TTL, refresco, frecuencia de consulta, reloj, timer, scheduler, polling o garantía temporal de servicio. Tampoco se implementa verificador de vigencia o motor de entrega. Revisión documental/preparación no verifica reloj, plataforma o conducta de componentes.
+
+## Reentrada y acción positiva
+
+Primera aportación útil sigue siendo contexto existente de proyecto/organización y referencia preexistente de mandato/delegación/appointment/gobernanza o función de custodio legítimo, con provenance y base propia conocida de lectura/suministro/custodia, o gap concreto. Puede preceder DB01/IPD/solicitud aprobados, sin emisor identificado o prueba final completa. Los cinco campos de contexto no sustituyen los cinco grupos genuinos DB01/full A01. La nota conversacional «todavía no está identificada» no identifica emisor ni acredita autoridad.
+
+Consulta externa/contacto/fetch/acceso privado/verificación adicional requieren facultad independiente exacta propia de actor/fuente/canal/finalidad/datos/costes/acceso, no el grant faltante o una referencia esperada. Sin ella se detiene la ruta externa; esta preparación no consulta, busca, contacta ni prueba servicios. No se infiere ausencia global de fuentes/autoridad o inviabilidad por falta de recepción.
+
+Acción positiva conserva todos los bindings exactos, decisión propia genuina y vigencia aplicable, con acción explícita separada autorizada antes de dispatch. Sin envío automático tras recopilación/review/decisión/anotación. I289/IPD06 mantienen una tentativa por endpoint único explícitamente aprobado en lista finita: el máximo no concede intento o techo total conocido. Sin reintentos ocultos/gratis, followup, forward, destinatario/canal/payload extra o fetch. Incertidumbre/parcial/fallo/expiración exige nueva decisión exacta antes de actuar; exigirla no concede retry, reinicia conteos, presume no entrega o extiende/reutiliza autoridad vencida. Sin garantía intrínseca de atomicidad/durabilidad/transporte/ledger. Acuse no prueba autoridad/autenticidad/intake/contexto verificado/aceptación.
+
+IPD11 conserva regla de trace/incertidumbre y facultad/scope propios antes de decisión; outcome/recibo/ID-tiempo/retorno reales sólo tras entrega futura genuinamente autorizada y realizada. No son gap previo o requisito nuevo de entrada/prelaunch/primer grant. No se dispensa la regla previa o evidencia genuina requerida.
+
+## Estado y límites heredados
+
+Autoridad/custodio, ventana/scope/límites, tiempos/semántica temporal, currentness, revocación, consistencia, inventario externo y review propia reales null. IPD07_satisfied/completed, I291_performed/completed, I319_genuine_action_performed, IPD09_grant, envíos, IP01_completed e IP02_started=false; intentos 0 y SD01 activo. Cero actividad no prueba inexistencia externa, vigencia ilimitada o no revocación. Mismo asistente/plantilla/PASS no acredita competencia, independencia de actor o aceptación R08.
+
+Diecisiete secciones heredadas I319, dieciocho fronteras críticas y catorce exclusiones/preparadores intactos; 31 controles propios y 17 controles originales de vigencia. IPD07 no satisface otros IPD/DB01–DB12/EA/RT01/full A01 ni habilita RQ02. RT02–RT05/doce criterios/tres entregables/tres salidas y decisiones genuinas R06/R08 siguen exigidos. Sin nominación/enrollment EA, adopción de scope/intake/verificación/aceptación, W02 aceptado/roster futuro/CE10 como dependencia inversa o separación general nueva R01/R02.
+
+Cambio de fuente/actor/cuerpo/scope/epoch/política/validez preserva originales/desconocimientos/supuestos/dependencias e invalida A01–A08 afectados antes de avanzar con refijación/review/decisión nuevas. Sin sobrescritura, supersession, transferencia automática de prueba/aprobación/aceptación o rebind. Gobierno prospectivo no prueba autoridad retroactiva. Claims/digest bruto/canónico/firma separados de autenticidad/identidad/facultad/currentness/competencia/independencia/suficiencia/aceptación. Hash/locator/disponibilidad no prueba acceso legítimo o fuente vigente.
+
+Material privado futuro requiere facultad propia de custodia/revisión de contenido/publicación, sin auto-commit o credenciales/cuerpos privados/conversaciones/logs publicados, Reader input/backend/ledger/custodia intrínseca nuevos. Payload original sin cambios; disponibilidad/integridad local IPD05 no prueba review genuina, fit/envelope/encoding/expansión/transporte/capacidad/CPU/900 segundos. Ambos Readers/costes globales/freshness/identidad/crypto/IO/copias/registro-ledger/recibos/salidas duales/limpieza/caps/guards/outputs/cuotas/reservas intactos; sin inputs/trabajo gratis.
+
+CE12/recibo privado DEFERRED_NOT_AUTHORIZED: cuatro externos previos al claim y construcción protegida one-use como quinto antes del recibo conservados. Claim no es su propia precondición; tras admisión completa y antes de paths/spawn. E06/Q/root/claim/spawn/recibo no son nuevas condiciones de entrada/prelaunch ni conceden retry gratis.
+
+I122 IMPLEMENTED_NOT_ADMITTED, CP07 falso, atomicidad correlacionada sin verificar, componentes/E06 NOT_RUN, PJC115-R2 sin habilitar, D5/H07 abiertos e IR03 NOT_READY. Doce IPD/A01–A08/treinta gates/E01–E05 pendientes. Sin SOURCE_CAPACITY_VERIFIED/certificado activo, ejecución autorizada o cambios de capture_inputs/bindings activos/autoridad/destinos/cuotas/reservas.
+
+## Validación y publicación
+
+```text
+python3 docs/validation/D5-I333-audit.py
+PASS_STATIC_SOURCE_ONLY_I319_IPD07_VALIDITY_EVIDENCE_PREPARED_NO_WINDOW_CURRENTNESS_REVOCATION_GRANT_OR_ADMISSION
+```
+
+Control propio de preparación: 1470 entradas fijadas contra blobs Git de la base, 1155 archivos publicados preservados y 126 mutaciones documentales rechazadas. Comprueba acción/unidad/requisito/dependencia IPD01, siete fichas, formularios/listas/pasos/disposiciones, controles y estado. Es contrato exacto de preparación con mutaciones en memoria; no revisión semántica independiente, review genuina de autoridad/suficiencia o verificación real de vigencia. No importa/ejecuta auditorías históricas.
+
+Publicación global conserva exit 1 y los mismos 37 avisos históricos; cero patrones configurados nuevos en los cinco archivos I333. No es PASS global ni escáner exhaustivo de secretos. Históricos intactos; diff preparado revisado antes de publicar.
+
+Harness de runtime: **N/A**. Sólo controles documentales propios stdlib JSON/Git/hash/mutaciones e higiene limitada de publicación. Sin importar/compilar/ejecutar producto/componentes, discovery/tests/build/benchmark/cualificación/E06, codec/crypto positivos/firma/keygen/enrollment, polling/probes/verificación de reloj/plataforma/CPU/IO/ledger/procesos/endpoints/replay/crash/restart, contacto/fetch/servicios/acceso privado o provisión/configuración. Sin inspección/limpieza dev/run_data/D4 o reanudación I86/I89/I92.
+
+Unidad documental única; exceso de 400 líneas declarado por fuentes, fichas, pins, preservación y controles. Sin PR solicitado; se conserva main de la cadena documental autorizada. Rollback limitado a retirar exactamente:
+
+- `docs/design/D5-I333-IPD07-VALIDITY-EVIDENCE.md`
+- `docs/validation/D5-I333-IPD07-VALIDITY-EVIDENCE-CANDIDATE.json`
+- `docs/validation/D5-I333-preparation-check.json`
+- `docs/validation/D5-I333-audit.py`
+- `docs/validation/D5-I333-integrity.json`
+
+Commit y push publican este candidato documental; no reciben evidencia externa, verifican vigencia/revocación, fijan intervalo aprobado, conceden contacto/entrega/intentos o cierran IPD07/IP01/DB01/D5. Reentrada mediante contexto/referencia/custodio/gap legítimos bajo base propia, sin aprobación previa añadida.
