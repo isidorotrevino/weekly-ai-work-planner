@@ -1,0 +1,968 @@
+{
+  "schema": "d5.i364-documentary-review.v1",
+  "increment": "I364",
+  "date": "2026-12-07",
+  "timezone": "Europe/Madrid",
+  "base_commit": "d13c094fd93f6aabf46139debfbc514a6fd63626",
+  "status": "PASS_STATIC_SOURCE_ONLY_I364_IPD08_DOCUMENTARY_REVIEW_NO_GENUINE_REVIEW_GRANT_OR_ADMISSION",
+  "subject": {
+    "path": "docs/validation/D5-I363-IPD08-DENIALS-EVIDENCE-CANDIDATE.json",
+    "sha256": "54ea868ac470b2b01f932e90aa5118119886253ef22eb02073bbae9195e07e33",
+    "json_pointer": ""
+  },
+  "source_checks": {
+    "unit": "IPD08",
+    "material_dependencies": 0,
+    "contract_fields": 16,
+    "scope_controls": 31,
+    "genuine_material_received": false,
+    "genuine_task_performed": false,
+    "binding_satisfied": false,
+    "actual_attempts": 0,
+    "actual_dispatch": false,
+    "D5_closed": false
+  },
+  "criteria": [
+    {
+      "id": "RV01",
+      "criterion": "Exact I347 task and original I319 action/I291 unit/I289 requirement preserved.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV02",
+      "criterion": "Original material dependencies only;current exact pairs and historical dependency contract distinct from genuine authority or satisfied flags.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV03",
+      "criterion": "Every retained normative historical contract field checked separately against its frozen source;layout change is documentary only,not supersession or approval transfer.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV04",
+      "criterion": "Ocho exclusiones X01\u2013X08 exactas, sin aceptaci\u00f3n o incorporaci\u00f3n genuinas. Las cl\u00e1usulas negativas disponibles no conceden facultad positiva, aceptaci\u00f3n o permiso de etapas posteriores.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV05",
+      "criterion": "Se conservan roles/autoridad/scope, intake/verificaci\u00f3n/aceptaci\u00f3n, consulta externa, codec/crypto/enrollment, ejecuci\u00f3n/probes/configuraci\u00f3n, cuotas/recursos, custodia/publicaci\u00f3n y comunicaci\u00f3n cerrada.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV06",
+      "criterion": "Ambig\u00fcedad, acci\u00f3n extra impl\u00edcita o transferencia de scope conserva gap para revisi\u00f3n propia: no se ejecuta para resolverla.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV07",
+      "criterion": "All actual source/review/decision/event fields and records preserve source negative state;no actor or authority invented.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV08",
+      "criterion": "Own actual genuine material/work/review/decision/satisfaction/dispatch absent;attempts integer0,SD01 active.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV09",
+      "criterion": "First legitimate context/reference/custodian/gap under own provenance/read-share-custody basis before DB01/IPD approval,identified issuer or full proof;no new intake/gate.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV10",
+      "criterion": "Positive decision still requires actually required complete source bodies and competent own review;genuine reject/defer requires actual actor/faculty/body/reasons.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV11",
+      "criterion": "Expected source not contact/fetch/private-access permission;independent exact own actor/source/channel/purpose/data/cost/access faculty needed.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV12",
+      "criterion": "IPD09 genuine joint decision can bind material/endpoints without prior self-grant or future outcome;separate explicit genuinely authorized action before dispatch.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV13",
+      "criterion": "One-attempt maximum not grant/known aggregate ceiling;uncertain/partial/failed/expired further action needs new decision,no free retry/reset/nondelivery presumption.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV14",
+      "criterion": "IPD11 own trace rule/faculty before positive decision;actual outcome only after authorized performed future delivery,not predecision gap;no waiver.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV15",
+      "criterion": "Original payload available842209 bytes,not reacquisition/extra latest attachments or fit/Reader/CPU900 proof.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV16",
+      "criterion": "17 inherited sections/18 critical boundaries/14 exclusions,full DB01/A01/RT02-05/R06-R08 and affected A01-A08 invalidation retained.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV17",
+      "criterion": "Private custody/content-publication own faculty;no auto commit or operational Reader/backend/ledger from documentary work.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV18",
+      "criterion": "Both Readers/global costs/caps/guards/quotas/reserves and CE12 protected receipt boundary intact;no product/component/crypto/probe/config work.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV19",
+      "criterion": "Same assistant documentary checks not independent actor,genuine competent authority review or R08 acceptance.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    },
+    {
+      "id": "RV20",
+      "criterion": "1625 pins against frozen Git blobs/local hashes;1310 published files preserved;global same37 historical warnings,no new configured patterns.",
+      "result": "PASS_DOCUMENTARY_REQUIREMENT_ONLY"
+    }
+  ],
+  "rejected_mutations": [
+    {
+      "case": "state_genuine_material_received",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "state_genuine_task_performed",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "state_genuine_task_completed",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "state_genuine_own_review",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "state_genuine_reasoned_decision",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "state_binding_satisfied",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "state_actual_attempts",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "state_actual_dispatch",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "state_SD01_active",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "plan_only_no_material_contact_delivery_or_decision_performed",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "original_twelve_bindings_groups_and_material_dependencies_not_new_lots_or_gates",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "first_legitimate_context_reference_custodian_or_gap_before_DB01_IPD_or_request_approval",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "record_guide_not_mandatory_lead_intake_checklist_or_new_protocol_acceptance",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "external_inquiry_requires_independent_exact_own_actor_source_channel_purpose_data_cost_access_faculty",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "expected_sources_not_received_material_or_contact_permission_no_missing_grant_bootstrap",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "IPD05_local_payload_available_own_content_review_missing_no_new_payload_acquisition",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "IPD09_joint_binding_endpoint_decision_no_prior_self_grant_or_presatisfied_flags",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "IPD11_trace_rule_faculty_scope_predecision_actual_outcome_only_after_authorized_performed_future_delivery",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "IPD12_no_self_approval_future_event_gap_or_global_absence_inference",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "any_actually_required_missing_source_binding_faculty_scope_currentness_constraint_no_grant_no_send_SD01",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "no_genuine_reject_defer_or_positive_decision_fabricated_from_plan_PASS_or_pending_state",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "no_invented_people_channels_calendar_provider_duration_external_count_or_unavailable_response",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "no_auto_dispatch_after_collection_review_decision_annotation_separate_authorized_action_before_dispatch",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "original_attempt_denial_change_uncertainty_no_free_retry_and_all_inherited_boundaries_intact",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "affected_A01_A08_invalidation_before_progress_no_transfer_supersession_rebind",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "private_future_material_own_custody_content_publication_faculty_no_auto_commit_or_Reader_input",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "full_DB01_A01_RT02_RT05_genuine_R06_R08_not_satisfied_by_IPD_contact_permission",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "all14_exclusions_no_W02_acceptance_future_roster_CE10_reverse_gate_or_blanket_R01_R02",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "both_Readers_global_costs_caps_guards_outputs_quotas_reserves_unchanged_no_fit_CPU900_or_free_work",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "CE12_private_deferred_no_final_event_new_entry_prelaunch_condition_claim_not_own_precondition",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "same_assistant_checks_not_genuine_competent_independent_authority_review_or_R08_acceptance",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "no_product_component_crypto_probe_config_or_quota_reserve_change",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "twelve_original_actions_ids_functions_dependencies_review_stop_rules_preserved_not_new_lots",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "current_handoff_pairs_and_I343_rows_documentary_baseline_not_genuine_evidence_or_acquisition_performed",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "first_useful_material_existing_context_authority_reference_custodian_or_gap_not_new_permission_chain",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "expected_outputs_own_actor_review_reasons_bodies_not_assistant_fabrication_or_PASS_acceptance",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "IPD05_available_bytes_not_reacquired_IPD11_not_yet_due_event_not_predecision_gap",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "IPD09_joint_sufficiency_endpoint_binding_decision_no_prior_self_grant_or_dispatch",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "external_route_stop_without_independent_exact_own_authority_no_new_query_contact_access_permission",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "optional_source_delivery_review_guide_not_first_lead_full_proof_or_issuer_approval_prerequisite",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "contract_state_original_negative_scope_locally_available",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "contract_state_actual_actor_faculty_operator_or_custodian",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "contract_state_actual_genuine_own_review",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "contract_state_actual_denial_acceptance_or_incorporation_decision",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "contract_state_actual_extra_action_or_leak_review",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "contract_state_actual_external_genuine_evidence_inventory",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "contract_state_actual_IPD08_satisfied",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "contract_state_actual_I291_unit_performed_or_completed",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "contract_state_actual_IPD09_grant",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "contract_state_actual_attempt_count",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "contract_state_request_sent",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "contract_state_handoff_sent",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "contract_state_SD01_active",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "contract_state_actual_IPD08_completed",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "contract_state_actual_I319_genuine_action_performed",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "excluded_action_cards_0_actual_own_review",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "excluded_action_cards_0_actually_accepted_or_incorporated_in_genuine_decision",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "excluded_action_cards_0_clause",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "excluded_action_cards_1_actual_own_review",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "excluded_action_cards_1_actually_accepted_or_incorporated_in_genuine_decision",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "excluded_action_cards_1_clause",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "excluded_action_cards_2_actual_own_review",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "excluded_action_cards_2_actually_accepted_or_incorporated_in_genuine_decision",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "excluded_action_cards_2_clause",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "excluded_action_cards_3_actual_own_review",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "excluded_action_cards_3_actually_accepted_or_incorporated_in_genuine_decision",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "excluded_action_cards_3_clause",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "excluded_action_cards_4_actual_own_review",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "excluded_action_cards_4_actually_accepted_or_incorporated_in_genuine_decision",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "excluded_action_cards_4_clause",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "excluded_action_cards_5_actual_own_review",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "excluded_action_cards_5_actually_accepted_or_incorporated_in_genuine_decision",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "excluded_action_cards_5_clause",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "excluded_action_cards_6_actual_own_review",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "excluded_action_cards_6_actually_accepted_or_incorporated_in_genuine_decision",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "excluded_action_cards_6_clause",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "excluded_action_cards_7_actual_own_review",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "excluded_action_cards_7_actually_accepted_or_incorporated_in_genuine_decision",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "excluded_action_cards_7_clause",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "genuine_review_template_actual_reviewer_operator_custodian_identity_eligibility_and_own_faculty",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "genuine_review_template_complete_sources_reviewed",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "genuine_review_template_exact_scope_exclusions_implicit_faculty_extra_action_transfer_reconciliation_and_reasons",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "genuine_review_template_review_body_locator_bytes_digest_provenance",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "genuine_review_template_actual_genuine_review_or_decision_created",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "ambiguity_template_actual_ambiguous_extra_action_or_permission_leak",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "ambiguity_template_affected_source_actor_scope_and_own_review_basis",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "ambiguity_template_reasoned_deferral_or_revision_under_own_authority",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "ambiguity_template_actual_reasoned_decision",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "ambiguity_template_execution_to_resolve_authorized",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "source_record_guide_actual_record_created",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "source_record_guide_actual_material_received",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "source_record_guide_actual_verified_or_accepted",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "source_record_guide_optional_guide_not_prerequisite_for_legitimate_lead",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "source_record_guide_complete_actually_required_bodies_and_own_review_still_needed_for_positive_decision",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "denial_review_guide_actual_complete_communication_scope_exclusions_sources_and_provenance",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "denial_review_guide_actual_own_review_actor_operator_custodian_eligibility_faculty_and_reasons",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "denial_review_guide_actual_implicit_extra_action_scope_transfer_or_exact_gap",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "denial_review_guide_actual_genuine_denial_incorporation_decision_body_locator_bytes_digest",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "denial_review_guide_actual_denial_review_or_incorporation_verified",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "denial_review_guide_optional_not_required_to_supply_first_legitimate_lead",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "preserved_denial_controls_exact_I289_denied_actions_preserved_not_genuine_acceptance_or_decision",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "preserved_denial_controls_negative_clause_not_positive_faculty_or_IPD08_satisfaction",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "preserved_denial_controls_no_prior_IPD01_or_IPD09_approval_needed_to_prepare_existing_negative_scope",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "preserved_denial_controls_IPD09_joint_exact_genuine_decision_must_incorporate_denials_before_positive_action",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "preserved_denial_controls_own_competent_review_not_assistant_PASS_or_actor_independence",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "preserved_denial_controls_any_ambiguous_extra_action_or_permission_leak_defers_revises_affected_scope_no_execution_to_resolve",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "preserved_denial_controls_no_scope_transfer_or_implicit_later_stage_faculty",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "preserved_denial_controls_separately_authorized_external_route_not_created_by_this_candidate_or_missing_grant",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "preserved_denial_controls_legitimate_supplied_lead_or_gap_not_requires_DB01_or_IPD_grant",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "preserved_denial_controls_own_documentary_checks_and_authorized_Git_publication_not_product_crypto_verification_or_auto_response_publication",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "preserved_denial_controls_no_endpoint_actor_source_denial_reason_decision_or_receipt_fabricated",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "preserved_denial_controls_no_contact_lookup_fetch_private_access_credentials_provision_configuration_or_quota_change",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "preserved_denial_controls_IPD11_trace_rule_before_decision_actual_outcome_only_after_authorized_performed_delivery",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "preserved_denial_controls_no_new_gate_lot_RT_or_entry_acceptance_phase",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "preserved_denial_controls_changed_actor_source_body_scope_epoch_policy_validity_invalidates_affected_A01_A08_no_transfer_rebind",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "preserved_denial_controls_private_future_material_no_auto_commit_or_new_Reader_input",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "preserved_denial_controls_no_Reader_global_cost_capacity_CPU_or_service900_proof_or_free_inputs_work",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "historical_plan_only_no_material_contact_delivery_or_decision_performed",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "historical_original_twelve_bindings_groups_and_material_dependencies_not_new_lots_or_gates",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "historical_first_legitimate_context_reference_custodian_or_gap_before_DB01_IPD_or_request_approval",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "historical_record_guide_not_mandatory_lead_intake_checklist_or_new_protocol_acceptance",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "historical_external_inquiry_requires_independent_exact_own_actor_source_channel_purpose_data_cost_access_faculty",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "historical_expected_sources_not_received_material_or_contact_permission_no_missing_grant_bootstrap",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "historical_IPD05_local_payload_available_own_content_review_missing_no_new_payload_acquisition",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "historical_IPD09_joint_binding_endpoint_decision_no_prior_self_grant_or_presatisfied_flags",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "historical_IPD11_trace_rule_faculty_scope_predecision_actual_outcome_only_after_authorized_performed_future_delivery",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "historical_IPD12_no_self_approval_future_event_gap_or_global_absence_inference",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "historical_any_actually_required_missing_source_binding_faculty_scope_currentness_constraint_no_grant_no_send_SD01",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "historical_no_genuine_reject_defer_or_positive_decision_fabricated_from_plan_PASS_or_pending_state",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "historical_no_invented_people_channels_calendar_provider_duration_external_count_or_unavailable_response",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "historical_no_auto_dispatch_after_collection_review_decision_annotation_separate_authorized_action_before_dispatch",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "historical_original_attempt_denial_change_uncertainty_no_free_retry_and_all_inherited_boundaries_intact",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "historical_affected_A01_A08_invalidation_before_progress_no_transfer_supersession_rebind",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "historical_private_future_material_own_custody_content_publication_faculty_no_auto_commit_or_Reader_input",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "historical_full_DB01_A01_RT02_RT05_genuine_R06_R08_not_satisfied_by_IPD_contact_permission",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "historical_all14_exclusions_no_W02_acceptance_future_roster_CE10_reverse_gate_or_blanket_R01_R02",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "historical_both_Readers_global_costs_caps_guards_outputs_quotas_reserves_unchanged_no_fit_CPU900_or_free_work",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "historical_CE12_private_deferred_no_final_event_new_entry_prelaunch_condition_claim_not_own_precondition",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "historical_same_assistant_checks_not_genuine_competent_independent_authority_review_or_R08_acceptance",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "historical_no_product_component_crypto_probe_config_or_quota_reserve_change",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "historical_zero_original_material_dependencies_no_prior_IPD01_IPD09_grant_or_actual_delivery_gate",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "historical_eight_original_exclusion_cards_not_accepted_or_incorporated_in_genuine_decision",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "historical_available_original_negative_scope_not_genuine_own_review_positive_faculty_or_acceptance",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "historical_ambiguous_extra_action_or_permission_leak_defer_revise_under_own_authority_no_execution_or_fabricated_incident",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "historical_IPD09_joint_exact_genuine_decision_incorporates_denials_not_prior_self_grant_or_automatic_dispatch",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "historical_legitimate_first_lead_distinct_from_separate_external_inquiry_without_missing_grant_bootstrap",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "historical_own_documentary_checks_and_requested_public_git_commit_push_not_product_protocol_execution_or_auto_response_publication",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "historical_empty_denial_review_guides_optional_for_first_legitimate_lead_no_new_entry_gate_or_acceptance_phase",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "task_wrong",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "execution",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "own_competent_review",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "first_lead_requires_approval",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "packet_review_waived",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "external_inquiry",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "closed_D5",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    },
+    {
+      "case": "quotas_changed",
+      "result": "REJECTED_DOCUMENTARY_MUTATION_IN_MEMORY"
+    }
+  ],
+  "findings": [],
+  "method": {
+    "task_original_action_unit_requirement_contract_field_clause_state_pointer_and_text_checks": true,
+    "historical_audits_imported_or_executed": false,
+    "prior_generator_reproduction_claimed": false
+  },
+  "provenance": {
+    "same_assistant": true,
+    "actor_independent": false,
+    "competent_authority_review": false,
+    "separate_R08_acceptance": false
+  },
+  "current_effect": {
+    "W01_accepted": false,
+    "W02_accepted": false,
+    "W03_accepted": false,
+    "W04_accepted": false,
+    "W05_accepted": false,
+    "W06_accepted": false,
+    "W07_accepted": false,
+    "actual_entry_authority_verified": false,
+    "actual_complete_successor_work_CPU_wait_units_service_WCET_or_phase_fit_verified": false,
+    "actual_real_evidence_package_created": false,
+    "positive_I191_or_BASIS_index_work_proof_record_created": false,
+    "actual_evidence_accepted": 0,
+    "work_packages_accepted": 0,
+    "prelaunch_gates_closed": 0,
+    "resource_obligations_closed": 0,
+    "independent_acceptance": false,
+    "source_implementation_changed": false,
+    "product_or_components_executed": false,
+    "quotas_changed": false,
+    "reserves_changed": false,
+    "resource_reservations_created": false,
+    "rebind_applied": false,
+    "authority_or_destination_created": false,
+    "actual_claim_worker_or_receipt_created": false,
+    "execution_authorized": false,
+    "proposal_enabled": false,
+    "D5_closed": false,
+    "IR03": "NOT_READY",
+    "W08_accepted": false,
+    "actual_complete_phase_bounds_or_success900_verified": false,
+    "W09_accepted": false,
+    "actual_E01_E05_joint_BASIS_index_scope_and_atomicity_acceptance": false,
+    "W10_accepted": false,
+    "actual_final_antecedents_created_authenticated_or_frozen": false,
+    "W11_accepted": false,
+    "actual_exact_C_or_custody_acceptance_projected_created_or_issued": false,
+    "W12_accepted": false,
+    "actual_bundle_approvals_global_mapping_or_intrinsic_constructor_verified_or_created": false,
+    "W13_accepted": false,
+    "actual_prelaunch_checklist_or_handoff_closed_or_execution_released": false,
+    "I251_acquisition_plan_and_unsent_drafts_prepared": true,
+    "actual_material_obtained_or_independent_acceptance_or_lot_completion": false,
+    "provider_contact_or_nomination_done": false,
+    "actual_sources_implementation_or_build_created": false,
+    "actual_acquisition_lots_accepted": 0,
+    "A01_RQ01_documentary_prepared": true,
+    "A01_accepted": false,
+    "RQ01_sent": false,
+    "actual_A01_authority_scope_or_review_records_created": false,
+    "A02_RQ02_documentary_prepared": true,
+    "A02_accepted": false,
+    "RQ02_sent": false,
+    "actual_people_anchors_appointments_or_key_bindings_accepted": false,
+    "actor_registry_finalized": false,
+    "anchor_registry_provisioned": false,
+    "actual_A02_intake_progress_or_review_records_created": false,
+    "A03_RQ03_documentary_prepared": true,
+    "A03_accepted": false,
+    "RQ03_sent": false,
+    "actual_sources_image_runtime_or_build_provenance_accepted": false,
+    "actual_source_implementation_build_or_qualification_created": false,
+    "actual_A03_intake_progress_or_review_records_created": false,
+    "A04_RQ04_documentary_prepared": true,
+    "A04_accepted": false,
+    "RQ04_sent": false,
+    "actual_caller_platform_capacity_service_clock_or_ledger_guarantees_accepted": false,
+    "actual_backend_selected_or_platform_probed": false,
+    "actual_A04_intake_progress_or_review_records_created": false,
+    "A05_RQ05_documentary_prepared": true,
+    "A05_accepted": false,
+    "RQ05_sent": false,
+    "actual_complete_W05_W08_derivations_or_independent_acceptance_created": false,
+    "actual_A05_intake_progress_or_qualification_performed": false,
+    "A06_RQ06_documentary_prepared": true,
+    "A06_accepted": false,
+    "RQ06_sent": false,
+    "actual_independent_joint_E01_E05_BASIS_index_acceptance_created": false,
+    "actual_A06_intake_progress_or_review_records_created": false,
+    "A07_RQ07_documentary_prepared": true,
+    "A07_accepted": false,
+    "RQ07_sent": false,
+    "actual_final_records_C_acceptance_bundle_approvals_or_mapping_created": false,
+    "actual_A07_intake_progress_or_review_records_created": false,
+    "A08_RQ08_documentary_prepared": true,
+    "A08_accepted": false,
+    "RQ08_sent": false,
+    "actual_genuine_prelaunch_gate_resource_or_aggregate_decisions_created": false,
+    "actual_A08_intake_progress_or_review_records_created": false,
+    "A01_A08_consolidated_documentary_handoff_prepared": true,
+    "actual_consolidated_handoff_delivery_or_intake_progress": false,
+    "actual_new_genuine_evidence_or_authority_or_acceptance_created": false,
+    "RQ01_RT01_focused_documentary_request_prepared": true,
+    "RQ01_RT01_request_sent": false,
+    "actual_RT01_authority_eligibility_intake_or_acceptance_created": false,
+    "RQ01_RT01_empty_documentary_reception_package_prepared": true,
+    "actual_RQ01_RT01_delivery_intake_evidence_store_or_genuine_acceptance_created": false,
+    "RQ01_RT01_empty_reception_package_documentary_handoff_prepared": true,
+    "actual_RQ01_RT01_handoff_dispatch_delivery_or_genuine_acceptance_created": false,
+    "RQ01_RT01_documentary_delivery_authorization_request_prepared": true,
+    "actual_delivery_authority_request_sent_grant_dispatch_or_genuine_acceptance_created": false,
+    "RQ01_RT01_documentary_delivery_authorization_request_reviewed": true,
+    "DB01_issuer_unidentified_conversation_gap_recorded": true,
+    "actual_positive_authorization_contact_delivery_intake_or_acceptance_progress": false,
+    "DB01_user_reported_gap_and_reentry_documentary_reviewed": true,
+    "DB01_issuer_source_identification_plan_documentary_prepared": true,
+    "actual_external_issuer_search_contact_source_acquisition_or_positive_authorization_progress": false,
+    "DB01_issuer_source_identification_plan_documentary_reviewed": true,
+    "IP01_context_authority_reference_request_documentary_prepared": true,
+    "IP01_context_authority_reference_request_documentary_reviewed": true,
+    "IP01_empty_context_reference_reception_package_documentary_prepared": true,
+    "IP01_empty_context_reference_reception_package_documentary_reviewed": true,
+    "IP01_empty_reception_package_handoff_documentary_prepared": true,
+    "IP01_empty_reception_package_handoff_documentary_reviewed": true,
+    "IP01_handoff_delivery_authorization_request_documentary_prepared": true,
+    "IP01_handoff_delivery_authorization_request_documentary_reviewed": true,
+    "IPD_bindings_resolution_plan_documentary_prepared": true,
+    "IPD_bindings_resolution_plan_documentary_reviewed": true,
+    "IPD01_issuer_preexisting_authority_candidate_documentary_prepared": true,
+    "IPD01_issuer_preexisting_authority_candidate_documentary_reviewed": true,
+    "IPD02_accountable_eligible_operator_candidate_documentary_prepared": true,
+    "IPD02_accountable_eligible_operator_candidate_documentary_reviewed": true,
+    "IPD03_canonical_recipients_contact_legitimacy_candidate_documentary_prepared": true,
+    "IPD03_canonical_recipients_contact_legitimacy_candidate_documentary_reviewed": true,
+    "IPD04_channel_unique_endpoints_custodian_candidate_documentary_prepared": true,
+    "IPD04_channel_unique_endpoints_custodian_candidate_documentary_reviewed": true,
+    "IPD05_exact_payload_candidate_documentary_prepared": true,
+    "IPD05_exact_payload_candidate_documentary_reviewed": true,
+    "IPD06_action_attempt_limits_candidate_documentary_prepared": true,
+    "IPD06_action_attempt_limits_candidate_documentary_reviewed": true,
+    "IPD07_validity_candidate_documentary_prepared": true,
+    "IPD07_validity_candidate_documentary_reviewed": true,
+    "IPD08_denied_actions_candidate_documentary_prepared": true,
+    "IPD08_denied_actions_candidate_documentary_reviewed": true,
+    "IPD09_exact_joint_decision_candidate_documentary_prepared": true,
+    "IPD09_exact_joint_decision_candidate_documentary_reviewed": true,
+    "IPD10_change_control_candidate_documentary_prepared": true,
+    "IPD10_change_control_candidate_documentary_reviewed": true,
+    "IPD11_outcome_trace_rule_candidate_documentary_prepared": true,
+    "IPD11_outcome_trace_rule_candidate_documentary_reviewed": true,
+    "IPD12_missing_bindings_inventory_candidate_documentary_prepared": true,
+    "IPD12_missing_bindings_inventory_candidate_documentary_reviewed": true,
+    "IPD01_IPD12_consolidated_documentary_handoff_prepared": true,
+    "IPD01_IPD12_consolidated_documentary_handoff_reviewed": true,
+    "IPD_genuine_evidence_acquisition_plan_documentary_prepared": true,
+    "IPD_genuine_evidence_acquisition_plan_documentary_reviewed": true,
+    "I319_IPD01_issuer_authority_evidence_documentary_prepared": true,
+    "I319_IPD01_issuer_authority_evidence_documentary_reviewed": true,
+    "I319_IPD02_operator_authority_evidence_documentary_prepared": true,
+    "I319_IPD02_operator_authority_evidence_documentary_reviewed": true,
+    "I319_IPD03_recipients_contact_evidence_documentary_prepared": true,
+    "I319_IPD03_recipients_contact_evidence_documentary_reviewed": true,
+    "I319_IPD04_channel_endpoints_custodian_evidence_documentary_prepared": true,
+    "I319_IPD04_channel_endpoints_custodian_evidence_documentary_reviewed": true,
+    "I319_IPD05_exact_payload_evidence_documentary_prepared": true,
+    "I319_IPD05_exact_payload_evidence_documentary_reviewed": true,
+    "I319_IPD06_action_attempt_evidence_documentary_prepared": true,
+    "I319_IPD06_action_attempt_evidence_documentary_reviewed": true,
+    "I319_IPD07_validity_evidence_documentary_prepared": true,
+    "I319_IPD07_validity_evidence_documentary_reviewed": true,
+    "I319_IPD08_denials_evidence_documentary_prepared": true,
+    "I319_IPD08_denials_evidence_documentary_reviewed": true,
+    "I319_IPD09_exact_joint_decision_evidence_documentary_prepared": true,
+    "I319_IPD09_exact_joint_decision_evidence_documentary_reviewed": true,
+    "I319_IPD10_change_control_evidence_documentary_prepared": true,
+    "I319_IPD10_change_control_evidence_documentary_reviewed": true,
+    "I319_IPD11_outcome_trace_evidence_documentary_prepared": true,
+    "I319_IPD11_outcome_trace_evidence_documentary_reviewed": true,
+    "I319_IPD12_missing_bindings_evidence_documentary_prepared": true,
+    "I319_IPD12_missing_bindings_evidence_documentary_reviewed": true,
+    "I319_IPD01_IPD12_consolidated_evidence_handoff_documentary_prepared": true,
+    "I319_IPD01_IPD12_consolidated_evidence_handoff_documentary_reviewed": true,
+    "IPD_genuine_evidence_acquisition_plan_I347_documentary_prepared": true,
+    "IPD_genuine_evidence_acquisition_plan_I347_documentary_reviewed": true,
+    "I347_IPD01_issuer_preexisting_authority_evidence_documentary_prepared": true,
+    "I347_IPD01_issuer_preexisting_authority_evidence_documentary_reviewed": true,
+    "I347_IPD02_operator_authority_evidence_documentary_prepared": true,
+    "I347_IPD02_operator_authority_evidence_documentary_reviewed": true,
+    "I347_IPD03_recipients_contact_evidence_documentary_prepared": true,
+    "I347_IPD03_recipients_contact_evidence_documentary_reviewed": true,
+    "I347_IPD04_channel_endpoints_custodian_evidence_documentary_prepared": true,
+    "I347_IPD04_channel_endpoints_custodian_evidence_documentary_reviewed": true,
+    "I347_IPD05_exact_payload_evidence_documentary_prepared": true,
+    "I347_IPD05_exact_payload_evidence_documentary_reviewed": true,
+    "I347_IPD06_action_attempt_evidence_documentary_prepared": true,
+    "I347_IPD06_action_attempt_evidence_documentary_reviewed": true,
+    "I347_IPD07_validity_evidence_documentary_prepared": true,
+    "I347_IPD07_validity_evidence_documentary_reviewed": true,
+    "I363_IPD08_documentary_prepared": true,
+    "I364_IPD08_documentary_reviewed": true
+  },
+  "publication_limit": "Global exit1/same37 historical findings,no own new configured patterns,not global or exhaustive security PASS.",
+  "work_unit": {
+    "over400_lines_declared": true,
+    "rollback_files": [
+      "docs/design/D5-I364-I363-IPD08-DENIALS-REVIEW.md",
+      "docs/validation/D5-I364-I363-documentary-review.json",
+      "docs/validation/D5-I364-I363-source-reconstruction.json",
+      "docs/validation/D5-I364-audit.py",
+      "docs/validation/D5-I364-integrity.json"
+    ],
+    "runtime_harness": "N/A: own documentary stdlib JSON/Git/hash/pointer/text/memory controls only;no product/component boundary."
+  }
+}
