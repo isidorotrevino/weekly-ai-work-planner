@@ -1,0 +1,186 @@
+{
+  "schema": "d5.i387.drive-extraction-plane-observation.v1",
+  "date": "2026-12-08",
+  "base_commit": "3e10a6a",
+  "status": "LIVE_DRIVE_EXTRACTION_AND_PLANE_READ_ONLY_OBSERVED_NOT_ADMITTED",
+  "authorization": {
+    "user_selected_two_drive_sources": true,
+    "user_allowed_selected_text_to_litellm": true,
+    "user_confirmed_test_project": true,
+    "plane_read_only": true
+  },
+  "drive": {
+    "folder_metadata_reads": 2,
+    "selected_file_fetches": 2,
+    "source_A": {
+      "declared_mime": "application/octet-stream",
+      "observed_format": "ASCIIDOC",
+      "captured_bytes": 16005,
+      "whole_original_bytes_available": true,
+      "external_includes_resolved": false
+    },
+    "source_B": {
+      "declared_mime": "text/html",
+      "observed_format": "HTML",
+      "original_bytes_available": false,
+      "scope": "SELECTED_TABLE_FROM_CONNECTOR_RETURNED_TEXT",
+      "html_executed": false,
+      "html_cell_text_rule": "CHARACTER_REFERENCE_DECODE_AND_WHITESPACE_COLLAPSE"
+    },
+    "metadata_checks": [
+      {
+        "slot": "A",
+        "metadata_modified_time_unchanged": true,
+        "metadata_mime_unchanged": true,
+        "immutable_revision_verified": false
+      },
+      {
+        "slot": "B",
+        "metadata_modified_time_unchanged": true,
+        "metadata_mime_unchanged": true,
+        "immutable_revision_verified": false
+      }
+    ],
+    "immutable_revision_proven": false,
+    "incremental_sync_or_cursor_verified": false,
+    "approved_ingest_profile_extended": false
+  },
+  "extraction": {
+    "model": "muse-glimmer:30b-q4_K_M",
+    "max_tokens": 768,
+    "reasoning_effort": "none",
+    "stream": false,
+    "sequential": true,
+    "client_retry": false,
+    "client_fallback": false,
+    "socket_timeout_seconds": 30,
+    "absolute_deadline_enforced": false,
+    "max_response_bytes": 65536,
+    "tls_verified": true,
+    "observations": [
+      {
+        "started_utc": "2026-12-08T12:25:25.990874+00:00",
+        "finished_utc": "2026-12-08T12:25:32.896422+00:00",
+        "client_attempts": 1,
+        "outcome": "HTTP_JSON_RESPONSE",
+        "http_status": 200,
+        "elapsed_seconds": 6.904,
+        "response_sha256": "39fd407de30416e04ef16d4829e24cad32759de1302499f11659613fe42eb16f",
+        "returned_model_matches_requested": true,
+        "usage": {
+          "completion_tokens": 397,
+          "prompt_tokens": 483,
+          "total_tokens": 880
+        },
+        "finish_reason": "stop",
+        "content_characters": 532,
+        "reasoning_characters": null,
+        "observed_numeric_routing_headers": {
+          "X-Litellm-Attempted-Fallbacks": 0.0,
+          "X-Litellm-Attempted-Retries": 0.0
+        },
+        "source_slot": "A",
+        "expected_requirements": 3,
+        "verdict": "PASS"
+      },
+      {
+        "started_utc": "2026-12-08T12:25:32.902798+00:00",
+        "finished_utc": "2026-12-08T12:25:39.010723+00:00",
+        "client_attempts": 1,
+        "outcome": "HTTP_JSON_RESPONSE",
+        "http_status": 200,
+        "elapsed_seconds": 6.106,
+        "response_sha256": "504b21f55bc21f7e9cf22f5749a9fe2a450f4a031db55e219ec2dbc616c39d2f",
+        "returned_model_matches_requested": true,
+        "usage": {
+          "completion_tokens": 320,
+          "prompt_tokens": 895,
+          "total_tokens": 1215
+        },
+        "finish_reason": "stop",
+        "content_characters": 528,
+        "reasoning_characters": null,
+        "observed_numeric_routing_headers": {
+          "X-Litellm-Attempted-Fallbacks": 0.0,
+          "X-Litellm-Attempted-Retries": 0.0
+        },
+        "source_slot": "B",
+        "expected_requirements": 3,
+        "verdict": "PASS"
+      }
+    ],
+    "verdict_counts": {
+      "PASS": 2,
+      "FAIL": 0,
+      "UNKNOWN": 0
+    },
+    "full_document_understanding_or_quality_guarantee": false
+  },
+  "plane": {
+    "schema": "d5.i387.plane-read.v1",
+    "api_route_family": "v1",
+    "version_claim": "ROUTE_COMPATIBILITY_ONLY_NOT_SERVER_RELEASE",
+    "read_only": true,
+    "requests": [
+      {
+        "operation": "project_detail",
+        "method": "GET",
+        "started_utc": "2026-12-08T12:24:38.595414+00:00",
+        "http_status": 200,
+        "outcome": "JSON_RECEIVED",
+        "id_matches_configured_project": true,
+        "name_present": true
+      },
+      {
+        "operation": "states_first_page",
+        "method": "GET",
+        "started_utc": "2026-12-08T12:24:38.816505+00:00",
+        "http_status": 200,
+        "outcome": "JSON_RECEIVED",
+        "state_count_in_page": 5,
+        "state_groups_observed": [
+          "backlog",
+          "cancelled",
+          "completed",
+          "started",
+          "unstarted"
+        ],
+        "more_pages_reported": false
+      }
+    ],
+    "write_requests": 0
+  },
+  "handoff": {
+    "state": "REVIEW_ONLY_NOT_ADMITTED",
+    "entries": 6,
+    "entries_per_source": 3,
+    "distinct_cross_document_requirements_claimed": false,
+    "source_namespaces_preserved": true,
+    "uses_independently_derived_expectations": true,
+    "raw_content_and_bindings": "PRIVATE_ONLY_NOT_PUBLISHED",
+    "external_write_permitted": false,
+    "D2_write_permitted": false,
+    "pending": [
+      "FORMAT_PROFILE_REVIEW",
+      "CONTENT_AND_D2_REVIEW",
+      "PLANE_WRITE_SCOPE_AND_REMOTE_CAPABILITIES"
+    ]
+  },
+  "offline_validation": {
+    "command": "python3 -m unittest testing.D5.test_integration_handoff testing.D5.test_litellm_validation testing.D5.test_project_samples -v",
+    "tests_run": 23,
+    "failures": 0,
+    "network_requests": 0
+  },
+  "effects": {
+    "quota_changes": false,
+    "service_configuration_changes": false,
+    "private_yaml_changed": false,
+    "D2_writes": 0,
+    "Plane_write_requests": 0,
+    "I122": "IMPLEMENTED_NOT_ADMITTED",
+    "PJC115_R2_enabled": false,
+    "D5_closed": false
+  },
+  "next_step": "Review the six private source-qualified requirement entries and experimental AsciiDoc/HTML capture semantics; preserve read-only and A58 until approved D2 mapping and remote write/correlation guarantees are evidenced."
+}
