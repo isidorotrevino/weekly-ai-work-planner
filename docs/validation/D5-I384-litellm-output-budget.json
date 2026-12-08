@@ -1,0 +1,131 @@
+{
+  "schema": "d5.i384.output-budget-diagnosis.v1",
+  "date": "2026-12-08",
+  "prompt": "Return exactly D5_GATEWAY_OK.",
+  "stream": false,
+  "authorization": "Two 128-token calls explicitly authorized; bounded additional goal-directed tests authorized by user",
+  "policy_provenance": "I383 user screenshot and confirmation: global 2 retries, no fallbacks; key/team overrides not admin-verified",
+  "client_policy": {
+    "sequential": true,
+    "attempts_per_case": 1,
+    "retries": false,
+    "fallbacks": false,
+    "timeout_seconds": 30,
+    "response_cap_bytes": 65536
+  },
+  "observations": [
+    {
+      "requested_model": "gemma4:31b",
+      "started_utc": "2026-12-08T11:54:49.913697+00:00",
+      "finished_utc": "2026-12-08T11:54:53.205027+00:00",
+      "client_attempts": 1,
+      "outcome": "HTTP_JSON_RESPONSE",
+      "http_status": 200,
+      "elapsed_seconds": 3.29,
+      "response_sha256": "4e4e2b79d82fad834983cf8fb12529f63eb56ce6e788e2f5764ee119d1a79b73",
+      "returned_model_matches_requested": true,
+      "usage": {
+        "completion_tokens": 128,
+        "prompt_tokens": 290,
+        "total_tokens": 418
+      },
+      "finish_reason": "length",
+      "content_characters": 0,
+      "reasoning_characters": 499,
+      "synthetic_response_content": "",
+      "exact_expected_content": false,
+      "observed_numeric_routing_headers": {
+        "X-Litellm-Attempted-Fallbacks": 0.0,
+        "X-Litellm-Attempted-Retries": 0.0
+      },
+      "max_tokens": 128
+    },
+    {
+      "requested_model": "muse-glimmer:30b-q4_K_M",
+      "started_utc": "2026-12-08T11:54:53.206498+00:00",
+      "finished_utc": "2026-12-08T11:54:55.034571+00:00",
+      "client_attempts": 1,
+      "outcome": "HTTP_JSON_RESPONSE",
+      "http_status": 200,
+      "elapsed_seconds": 1.827,
+      "response_sha256": "fc3e98c9275a2782fb92be186632e33b2b0369378a09d70a8dd740def946583b",
+      "returned_model_matches_requested": true,
+      "usage": {
+        "completion_tokens": 79,
+        "prompt_tokens": 289,
+        "total_tokens": 368
+      },
+      "finish_reason": "stop",
+      "content_characters": 13,
+      "reasoning_characters": 279,
+      "synthetic_response_content": "D5_GATEWAY_OK",
+      "exact_expected_content": false,
+      "observed_numeric_routing_headers": {
+        "X-Litellm-Attempted-Fallbacks": 0.0,
+        "X-Litellm-Attempted-Retries": 0.0
+      },
+      "max_tokens": 128
+    },
+    {
+      "requested_model": "gemma4:31b",
+      "started_utc": "2026-12-08T11:55:12.618252+00:00",
+      "finished_utc": "2026-12-08T11:55:16.523028+00:00",
+      "client_attempts": 1,
+      "outcome": "HTTP_JSON_RESPONSE",
+      "http_status": 200,
+      "elapsed_seconds": 3.904,
+      "response_sha256": "4b88fff12c4decd135c972645ed756c7ef4f30c726c4d14cf104054797a5333a",
+      "returned_model_matches_requested": true,
+      "usage": {
+        "completion_tokens": 161,
+        "prompt_tokens": 290,
+        "total_tokens": 451
+      },
+      "finish_reason": "stop",
+      "content_characters": 13,
+      "reasoning_characters": 599,
+      "synthetic_response_content": "D5_GATEWAY_OK",
+      "exact_expected_content": false,
+      "observed_numeric_routing_headers": {
+        "X-Litellm-Attempted-Fallbacks": 0.0,
+        "X-Litellm-Attempted-Retries": 0.0
+      },
+      "max_tokens": 512
+    },
+    {
+      "requested_model": "muse-glimmer:30b-q4_K_M",
+      "started_utc": "2026-12-08T11:55:16.524600+00:00",
+      "finished_utc": "2026-12-08T11:55:18.562722+00:00",
+      "client_attempts": 1,
+      "outcome": "HTTP_JSON_RESPONSE",
+      "http_status": 200,
+      "elapsed_seconds": 2.037,
+      "response_sha256": "c7f512140500c0da24da4ac28745fd5e6e020ae535fe44ba1e723db90b3d1f8f",
+      "returned_model_matches_requested": true,
+      "usage": {
+        "completion_tokens": 93,
+        "prompt_tokens": 289,
+        "total_tokens": 382
+      },
+      "finish_reason": "stop",
+      "content_characters": 13,
+      "reasoning_characters": 331,
+      "synthetic_response_content": "D5_GATEWAY_OK",
+      "exact_expected_content": false,
+      "observed_numeric_routing_headers": {
+        "X-Litellm-Attempted-Fallbacks": 0.0,
+        "X-Litellm-Attempted-Retries": 0.0
+      },
+      "max_tokens": 512
+    }
+  ],
+  "decision": {
+    "useful_visible_text_at_512": "OBSERVED_FOR_BOTH",
+    "exact_literal_with_period": "FAILED_FOR_ALL_FOUR",
+    "reasoning_field_present": "OBSERVED_LENGTH_ONLY_CONTENT_NOT_PUBLISHED",
+    "general_model_quality": "NOT_ESTABLISHED",
+    "quota_and_configuration_changed": false,
+    "PJC115_R2_enabled": false,
+    "D5_closed": false
+  }
+}
