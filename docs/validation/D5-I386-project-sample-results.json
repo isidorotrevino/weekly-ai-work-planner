@@ -1,0 +1,143 @@
+{
+  "schema": "d5.i386.project-source-validation.v1",
+  "date": "2026-12-08",
+  "base_commit": "5874c5c",
+  "status": "PARTIAL_SOURCE_EXTRACTION_VALIDATED_LIVE_CYCLE_BLOCKED_ON_TARGETS",
+  "discovery": {
+    "drive_connector_calls": 4,
+    "drive_action": "METADATA_SEARCH_ONLY",
+    "queries": [
+      "weekly-ai-work-planner",
+      "planificador",
+      "Gentle",
+      "weekly"
+    ],
+    "project_source_identified": false,
+    "exhaustive_search_claimed": false,
+    "unrelated_file_contents_read": false,
+    "drive_document_captured": false,
+    "plane_connector_available": false,
+    "plane_config_in_repo_or_parents_found": false,
+    "plane_api_requests": 0,
+    "plane_writes": 0
+  },
+  "sample_scope": "PUBLIC_PROJECT_REPOSITORY_EXCERPTS_NOT_DRIVE_CAPTURES_OR_ACCEPTED_REPRESENTATIVE_CORPUS",
+  "fixtures": [
+    {
+      "path": "testing/D5/fixtures/project_samples/gap-table.json",
+      "id": "i386-project-gap-table",
+      "sha256": "43d13db364029152b7a0b96a2531b69597e5deebd95d69de34faae5cedc13241"
+    },
+    {
+      "path": "testing/D5/fixtures/project_samples/narrative-commands.json",
+      "id": "i386-project-narrative-with-commands",
+      "sha256": "724afc3d18393636bb1c81dd23318aded8838b4b7b648eed548f8c3eb98c8309"
+    },
+    {
+      "path": "testing/D5/fixtures/project_samples/gap-table-with-header.json",
+      "id": "i386-project-gap-table-with-header",
+      "sha256": "9b2669b508753517c84d42cb8e60007aa9fb419a97454e67444fe26e2e034189"
+    }
+  ],
+  "request_contract": {
+    "model": "muse-glimmer:30b-q4_K_M",
+    "max_tokens": 768,
+    "reasoning_effort": "none",
+    "stream": false,
+    "client_attempts_per_case": 1,
+    "sequential": true,
+    "client_retry": false,
+    "client_fallback": false,
+    "socket_timeout_seconds": 30,
+    "absolute_deadline_enforced": false,
+    "tls_verified": true,
+    "follow_redirects": false,
+    "response_cap_bytes": 65536
+  },
+  "observations": [
+    {
+      "requested_model": "muse-glimmer:30b-q4_K_M",
+      "started_utc": "2026-12-08T12:08:54.351329+00:00",
+      "finished_utc": "2026-12-08T12:09:02.421441+00:00",
+      "client_attempts": 1,
+      "outcome": "HTTP_JSON_RESPONSE",
+      "http_status": 200,
+      "elapsed_seconds": 8.069,
+      "response_sha256": "687c5f512f1692069a883569a7fe71ca7c4ab5c41173c2551a742bfe8dd438b8",
+      "returned_model_matches_requested": true,
+      "usage": {
+        "completion_tokens": 475,
+        "prompt_tokens": 633,
+        "total_tokens": 1108
+      },
+      "finish_reason": "stop",
+      "synthetic_response_content": "{\"items\":[{\"source_id\":\"G01\",\"kind\":\"GAP\",\"obligation\":\"Impide afirmar integración Gentle-AI completa; requiere muestras representativas sin secretos, gramática/versión y aceptación explícita antes de implementar\",\"depends_on\":null},{\"source_id\":\"G02\",\"kind\":\"GAP\",\"obligation\":\"Brecha global; primero contrato/datos de prueba y alcance propio, sin conectar servicios bajo autorización actual\",\"depends_on\":null},{\"source_id\":\"G03\",\"kind\":\"GAP\",\"obligation\":\"Brecha global; ningún exactly-once externo queda demostrado por outbox/recibo local\",\"depends_on\":null}],\"quota_tokens\":null}",
+      "observed_numeric_routing_headers": {
+        "X-Litellm-Attempted-Fallbacks": 0.0,
+        "X-Litellm-Attempted-Retries": 0.0
+      },
+      "fixture_id": "i386-project-gap-table",
+      "verdict": "FAIL"
+    },
+    {
+      "requested_model": "muse-glimmer:30b-q4_K_M",
+      "started_utc": "2026-12-08T12:09:02.427657+00:00",
+      "finished_utc": "2026-12-08T12:09:05.257820+00:00",
+      "client_attempts": 1,
+      "outcome": "HTTP_JSON_RESPONSE",
+      "http_status": 200,
+      "elapsed_seconds": 2.828,
+      "response_sha256": "f552467030e0a0e8f1e7e4245a4227093fbf3d2f9e9c9c819d82f507bcd40445",
+      "returned_model_matches_requested": true,
+      "usage": {
+        "completion_tokens": 129,
+        "prompt_tokens": 667,
+        "total_tokens": 796
+      },
+      "finish_reason": "stop",
+      "synthetic_response_content": "{\"items\":[],\"quota_tokens\":null}",
+      "observed_numeric_routing_headers": {
+        "X-Litellm-Attempted-Fallbacks": 0.0,
+        "X-Litellm-Attempted-Retries": 0.0
+      },
+      "fixture_id": "i386-project-narrative-with-commands",
+      "verdict": "PASS"
+    },
+    {
+      "requested_model": "muse-glimmer:30b-q4_K_M",
+      "started_utc": "2026-12-08T12:09:30.819361+00:00",
+      "finished_utc": "2026-12-08T12:09:38.254963+00:00",
+      "client_attempts": 1,
+      "outcome": "HTTP_JSON_RESPONSE",
+      "http_status": 200,
+      "elapsed_seconds": 7.435,
+      "response_sha256": "60cba01bfdd0b388f2077c31392dc6b0bb14788c271b132f751ae961df6035db",
+      "returned_model_matches_requested": true,
+      "usage": {
+        "completion_tokens": 435,
+        "prompt_tokens": 678,
+        "total_tokens": 1113
+      },
+      "finish_reason": "stop",
+      "synthetic_response_content": "{\n  \"items\": [\n    {\n      \"source_id\": \"G01\",\n      \"kind\": \"GAP\",\n      \"obligation\": \"Gentle-AI y routing existentes, D1 y D2 §7\",\n      \"depends_on\": null\n    },\n    {\n      \"source_id\": \"G02\",\n      \"kind\": \"GAP\",\n      \"obligation\": \"Drive con revisión/procedencia de requisitos, D1\",\n      \"depends_on\": null\n    },\n    {\n      \"source_id\": \"G03\",\n      \"kind\": \"GAP\",\n      \"obligation\": \"Plane incremental/conflictos y conciliación/idempotencia externa, D1/D2 §7\",\n      \"depends_on\": null\n    }\n  ],\n  \"quota_tokens\": null\n}",
+      "observed_numeric_routing_headers": {
+        "X-Litellm-Attempted-Fallbacks": 0.0,
+        "X-Litellm-Attempted-Retries": 0.0
+      },
+      "fixture_id": "i386-project-gap-table-with-header",
+      "verdict": "PASS"
+    }
+  ],
+  "effects": {
+    "quota_changes": false,
+    "service_configuration_changes": false,
+    "active_connector_changes": false,
+    "private_yaml_fields_added_as_requested": true,
+    "private_yaml_published": false,
+    "D2_writes": false,
+    "Plane_writes": false,
+    "D5_closed": false,
+    "PJC115_R2_enabled": false
+  },
+  "next_step": "User completes private project_integration YAML; identify and capture allowed Drive sources, verify Plane test destination/capabilities read-only before any write. Preserve deterministic extraction and independent review requirements."
+}
