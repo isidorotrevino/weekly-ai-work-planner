@@ -1,5 +1,9 @@
 # I391 — Candidate-02 review boundaries
 
+> Historical candidate-02 guide. The current helpers implement
+> [candidate-03](IMPORT-CANDIDATE-03.md); the original candidate-02 and its evidence
+> remain unchanged and scoped to their original commits.
+
 Offline review helpers only; no SQL, HTTP, active connector or admission.
 
 The attribute context accepts blank lines, single-line `//` comments and unique

@@ -145,3 +145,43 @@ class ReconstructionBoundary(unittest.TestCase):
                       canonical({'manifest':self.expected,'manifest_sha256':'0'*64})]:
             with self.subTest(value=value[-80:]):
                 with self.assertRaises(ValueError): validate_candidate(value, *self.inputs)
+
+    def test_i392_residual_contexts_fail_with_independently_repinned_inputs(self):
+        from pathlib import Path
+        path = Path(__file__).resolve().parents[2] / 'docs/validation/D5-I392-candidate-02-review.json'
+        cases = json.loads(path.read_text())['residual_context_characterization']
+        self.assertEqual(len(cases), 3)
+        for case in cases:
+            with self.subTest(case=case['id']):
+                args = list(deepcopy(self.inputs)); blob = case['context'].encode()
+                args[2]['ATTRIBUTE_CONTEXT'] = blob
+                basis = json.loads(args[0])['manifest']; pin = hashlib.sha256(blob).hexdigest()
+                source = basis['source_documents_and_revisions_candidate']['ATTRIBUTE_CONTEXT']
+                source['capture_sha256'] = pin
+                source['content_ref_candidate'] = 'urn:d5:i389:capture:sha256:' + pin
+                args[0] = canonical(envelope(basis)); args[1] = hashlib.sha256(args[0]).hexdigest()
+                with self.assertRaises(ValueError): reconstruct_candidate(*args)
+
+    def test_candidate_02_schema_is_not_implicitly_accepted_as_revision_03(self):
+        self.assertEqual(self.expected['schema'], 'd5.i393.requirement-import-contract.candidate-03.v1')
+        candidate = deepcopy(self.expected)
+        candidate['schema'] = 'd5.i391.requirement-import-contract.candidate-02.v1'
+        candidate['status'] = 'CONCRETE_CANDIDATE_02_NOT_ADMITTED'
+        with self.assertRaises(ValueError): self.validate(candidate)
+
+    def test_context_is_checked_even_when_no_selected_row_references_it(self):
+        from pathlib import Path
+        path = Path(__file__).resolve().parents[2] / 'docs/validation/D5-I392-candidate-02-review.json'
+        for case in json.loads(path.read_text())['residual_context_characterization']:
+            with self.subTest(case=case['id']):
+                args = list(deepcopy(self.inputs))
+                args[2]['A'] = args[2]['A'].replace(b'{party}', b'Example')
+                args[2]['ATTRIBUTE_CONTEXT'] = case['context'].encode()
+                basis = json.loads(args[0])['manifest']
+                for label in ['A', 'ATTRIBUTE_CONTEXT']:
+                    source = basis['source_documents_and_revisions_candidate'][label]
+                    pin = hashlib.sha256(args[2][label]).hexdigest()
+                    source['capture_sha256'] = pin
+                    source['content_ref_candidate'] = 'urn:d5:i389:capture:sha256:' + pin
+                args[0] = canonical(envelope(basis)); args[1] = hashlib.sha256(args[0]).hexdigest()
+                with self.assertRaises(ValueError): reconstruct_candidate(*args)

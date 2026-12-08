@@ -76,3 +76,32 @@ class ImportContract(unittest.TestCase):
     def test_boolean_other_attributes_and_line_comments_are_literal_only(self):
         context = '// :party: Ignored\n:flag:\n:party: Example\n'
         self.assertEqual(resolve_literal_attribute('{party}', context, 'party'), 'Example')
+
+    def test_terminal_backslash_and_hard_continuation_are_rejected(self):
+        slash = chr(92)
+        for suffix in [' ' + slash, ' + ' + slash, ' ' + slash + ' \t', slash]:
+            with self.subTest(suffix=suffix):
+                context = ':party: Example' + suffix + '\n:other: Tail\n'
+                with self.assertRaises(ValueError):
+                    resolve_literal_attribute('{party}', context, 'party')
+
+    def test_noncanonical_declaration_names_are_rejected_without_folding(self):
+        contexts = [':party: Example\n:PARTY: Different\n',
+                    ':PARTY: Different\n:party: Example\n',
+                    ':PARTY: Example\n', ':party: Example\n:Other: Value\n',
+                    ':-party: Example\n']
+        for context in contexts:
+            with self.subTest(context=context):
+                with self.assertRaises(ValueError):
+                    resolve_literal_attribute('{party}', context, 'party')
+
+    def test_selector_name_must_already_be_canonical(self):
+        for name in ['Party', 'PARTY', '-party', 'x' * 65]:
+            with self.subTest(name=name):
+                with self.assertRaises(ValueError):
+                    resolve_literal_attribute('{' + name + '}', ':' + name + ': Example\n', name)
+
+    def test_value_case_plus_and_internal_backslash_remain_literal(self):
+        value = 'Example C++ ' + chr(92) + 'folder'
+        context = '// :PARTY: Ignored comment\n:party: ' + value + '\n'
+        self.assertEqual(resolve_literal_attribute('{party}', context, 'party'), value)

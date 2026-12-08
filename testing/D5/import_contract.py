@@ -13,11 +13,11 @@ def _uuid(value):
     return value
 
 
-def resolve_literal_attribute(text, context, name):
-    """Resolve one declaration in a closed flat context, without an interpreter."""
-    if (type(text) is not str or type(context) is not str or type(name) is not str
-            or not re.fullmatch(r'[A-Za-z0-9_-]+', name)
-            or len(text) > 8192 or len(context) > 65536 or '\x00' in text or '\x00' in context):
+def literal_attribute_value(context, name):
+    """Validate the entire flat context and select an already canonical name."""
+    if (type(context) is not str or type(name) is not str
+            or not re.fullmatch(r'[a-z0-9_][a-z0-9_-]{0,63}', name)
+            or len(context) > 65536 or '\x00' in context):
         raise ValueError('INVALID_ATTRIBUTE_INPUT')
     declarations = {}
     for line in context.splitlines():
@@ -25,16 +25,25 @@ def resolve_literal_attribute(text, context, name):
             continue
         if line.startswith('//') and not line.startswith('////'):
             continue
-        match = re.fullmatch(r':([A-Za-z0-9_-]+):[ \t]*(.*)', line)
+        match = re.fullmatch(r':([a-z0-9_][a-z0-9_-]{0,63}):[ \t]*(.*)', line)
         if (match is None or match[1] in declarations
-                or re.search(r'[{}\r\n\x00]', match[2])):
+                or re.search(r'[{}\r\n\x00]', match[2])
+                or match[2].rstrip(' \t').endswith('\\')):
             raise ValueError('UNSUPPORTED_ATTRIBUTE_CONTEXT')
         declarations[match[1]] = match[2]
     if name not in declarations or not declarations[name].strip():
         raise ValueError('UNIQUE_LITERAL_ATTRIBUTE_REQUIRED')
+    return declarations[name]
+
+
+def resolve_literal_attribute(text, context, name):
+    """Resolve one declaration in a closed flat context, without an interpreter."""
+    if type(text) is not str or len(text) > 8192 or '\x00' in text:
+        raise ValueError('INVALID_ATTRIBUTE_INPUT')
+    value = literal_attribute_value(context, name)
     if '{' + name + '}' not in text:
         raise ValueError('ATTRIBUTE_NOT_REFERENCED')
-    resolved = text.replace('{' + name + '}', declarations[name])
+    resolved = text.replace('{' + name + '}', value)
     if re.search(r'\{[^{}]+\}', resolved):
         raise ValueError('OTHER_ATTRIBUTES_UNRESOLVED')
     return resolved

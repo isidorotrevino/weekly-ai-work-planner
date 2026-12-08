@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Reconstruct the I391 review candidate; never SQL, HTTP or admission."""
+"""Reconstruct the I393 candidate-03 revision; never SQL, HTTP or admission."""
 from copy import deepcopy
 import hashlib
 import json
 import re
 from urllib.parse import urlsplit
-from testing.D5.import_contract import _uuid, requirement_key, resolve_literal_attribute, plane_mirror
+from testing.D5.import_contract import _uuid, requirement_key, resolve_literal_attribute, literal_attribute_value, plane_mirror
 from testing.D5.source_locator import SCHEMA, encode_locator, decode_locator
 from testing.D5.source_profile_review import review_asciidoc, review_html
 
@@ -108,6 +108,7 @@ def reconstruct_candidate(basis_bytes, trusted_basis_sha256, captures, target, a
                 or mirror['fields_candidate']['state'] != target['backlog_state_id']):
             raise ValueError('TARGET_REBIND_REQUIRES_NEW_BASIS')
     context = captures['ATTRIBUTE_CONTEXT'].decode('utf-8', errors='strict')
+    literal_attribute_value(context, attribute_name)
     rows = {'A': review_asciidoc(captures['A'].decode('utf-8'), selected['A']),
             'B': review_html(captures['B'].decode('utf-8'), selected['B'])}
     expected = deepcopy(basis)
@@ -139,21 +140,25 @@ def reconstruct_candidate(basis_bytes, trusted_basis_sha256, captures, target, a
             'plane_candidate': plane_mirror(req_id, normalized, source['source_uri_candidate'],
                                             target['backlog_state_id'], namespace),
             'merge_with_other_source': False}
-    expected['schema'] = 'd5.i391.requirement-import-contract.candidate-02.v1'
-    expected['status'] = 'CONCRETE_CANDIDATE_02_NOT_ADMITTED'
+    expected['schema'] = 'd5.i393.requirement-import-contract.candidate-03.v1'
+    expected['status'] = 'CONCRETE_CANDIDATE_03_NOT_ADMITTED'
     expected['revision_basis_i389_file_sha256'] = trusted_basis_sha256
+    expected['revision_supersedes'] = 'I391_CANDIDATE_02_REVIEWED_IN_I392'
     expected['attribute_resolution']['context_sha256'] = hashlib.sha256(captures['ATTRIBUTE_CONTEXT']).hexdigest()
     expected['attribute_resolution']['normalized_A1_matches_observed_B1'] = (
         expected['entries'][0]['context_normalized_title'] == expected['entries'][3]['context_normalized_title'])
     expected['profile_contract'] = {'locator_schema': SCHEMA, 'locator_storage_type': 'CANONICAL_JSON_TEXT',
-        'attribute_context': 'UNIQUE_FLAT_LITERAL_DECLARATIONS_BLANKS_AND_LINE_COMMENTS_ONLY',
+        'attribute_context': 'UNIQUE_FLAT_LOWERCASE_LITERAL_DECLARATIONS_NO_CONTINUATIONS',
+        'attribute_name_policy': 'LOWERCASE_ASCII_CANONICAL_NO_IMPLICIT_CASE_FOLDING',
+        'attribute_value_policy': 'NO_TERMINAL_BACKSLASH_AFTER_HORIZONTAL_WHITESPACE_REMOVAL',
         'attribute_name': attribute_name, 'asciidoc_and_html': 'EXPERIMENTAL_TABLE_REVIEW_NOT_ADMITTED'}
     expected['semantic_validation'] = {'rule': 'RECONSTRUCT_AND_COMPARE_ENTIRE_MANIFEST',
         'inputs': ['INDEPENDENT_I389_BASIS_BYTES_AND_PIN', 'THREE_CAPTURE_BLOBS',
                    'INDEPENDENT_OBSERVED_TARGET_AND_BACKLOG', 'ATTRIBUTE_NAME'],
         'required_before': ['REVIEW', 'ANY_FUTURE_APPLY'], 'candidate_supplied_proof_flags_trusted': False}
     expected['mandatory_preflight'] += ['RECONSTRUCT_AND_COMPARE_ENTIRE_MANIFEST_BEFORE_REVIEW_AND_APPLY',
-                                        'VERIFY_CANONICAL_TEXT_LOCATORS_AND_CLOSED_ATTRIBUTE_CONTEXT']
+                                        'VERIFY_CANONICAL_TEXT_LOCATORS_AND_CLOSED_ATTRIBUTE_CONTEXT',
+                                        'VERIFY_CANONICAL_ATTRIBUTE_NAMES_AND_NO_VALUE_CONTINUATIONS']
     expected['import_semantics']['source_locator_encoding'] = SCHEMA + ':CANONICAL_JSON_TEXT'
     return expected
 
