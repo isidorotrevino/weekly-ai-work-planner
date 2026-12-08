@@ -1,0 +1,62 @@
+{
+  "schema": "d5.i402.blocked-plane-handoff-review.v1",
+  "date": "2026-12-08",
+  "basis_commit": "26f28e1",
+  "decision": "CONSISTENT_FOR_BLOCKED_REVIEW_ONLY_NOT_ADMITTED",
+  "findings_in_reviewed_scope": [],
+  "review": {
+    "intents_reviewed": 6,
+    "approved_plan_and_D2_only_approval_pinned": true,
+    "complete_committed_receipt_matches_packet": true,
+    "current_D2_lot_audit_passed": true,
+    "intents_match_D2_as_multiset": true,
+    "mirrors_reconstructed_from_D2_titles_and_primary_source_documents": 6,
+    "exact_five_field_mapping_preserved": true,
+    "REQUIREMENT_to_descriptive_WORK_ITEM_only": true,
+    "distinct_local_correlations": 6,
+    "namespace_and_backlog_match_independent_inputs": true,
+    "current_private_configuration_matches_prior_observed_target": true,
+    "remote_target_refreshed_in_I402": false,
+    "receipt_or_packet_flags_alone_trusted_as_authority": false
+  },
+  "blocked_state": {
+    "D2_intents": "BLOCKED_REVIEW",
+    "packet": "REVIEW_ONLY_NOT_DISPATCHABLE",
+    "transport_request": null,
+    "allowed_Plane_client_attempts": 0,
+    "Plane_dispatch_permitted": false,
+    "admitted": false
+  },
+  "validation": {
+    "command": "python3 -m unittest dev.d5.test_plane_handoff_review dev.d5.test_import_audit testing.D5.test_import_contract -q",
+    "tests_run": 25,
+    "failures": 0,
+    "real_private_handoff_against_live_D2": "PASS",
+    "D2_snapshot_isolation": "REPEATABLE READ READ ONLY",
+    "historical_SQL_campaigns_reexecuted": false,
+    "database_reset_or_restart": false
+  },
+  "remaining_remote_conditions": {
+    "current_server_fields_defaults_and_permissions": "NOT_VERIFIED_BY_THIS_REVIEW",
+    "remote_native_correlation_uniqueness": "NOT_PROVEN",
+    "atomic_conditional_write_guarantee": "NOT_PROVEN",
+    "uncertain_remote_outcome_reconciliation": "NOT_IMPLEMENTED_OR_VERIFIED_FOR_THIS_HANDOFF",
+    "dispatch_authorization": "EXPLICITLY_BLOCKED"
+  },
+  "effects": {
+    "D2_writes": 0,
+    "Drive_LiteLLM_Plane_requests": 0,
+    "handoff_plan_approval_candidates_and_ledger_changed": false,
+    "private_YAML_or_Compose_changed": false,
+    "quota_or_service_configuration_changes": false,
+    "external_bindings_created": false,
+    "I122_PJC115_R2_or_E01_E05_admitted": false,
+    "D5_closed": false,
+    "private_artifacts_published": false
+  },
+  "publication": {
+    "scanner_global_pass": false,
+    "historical_findings_unchanged": 37,
+    "new_scope_findings": 0
+  }
+}

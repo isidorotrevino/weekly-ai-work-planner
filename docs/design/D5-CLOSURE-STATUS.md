@@ -28,6 +28,11 @@ no cambia el alcance aprobado y no convierte un piloto en cierre global.
   conexiones. Tres fuentes, seis requisitos, siete vínculos y seis intenciones
   bloqueadas. Plane no recibe solicitudes y los contadores de capacidad siguen en cero.
 
+- [I402](D5-I402-BLOCKED-PLANE-HANDOFF-REVIEW.md): seis intenciones cotejadas
+  íntegramente con D2 y reconstruidas desde requisitos/fuentes y destino independiente.
+  Handoff coherente sin hallazgos nuevos en ese alcance, con cero intentos permitidos.
+  No se verifica capacidad remota ni se amplía la aprobación I401.
+
 El lote aprobado e importado contiene un proyecto PAUSED, prioridad P2, deferral deshabilitado,
 tres fuentes, seis requisitos DRAFT, siete vínculos y seis intenciones BLOCKED_REVIEW.
 El JSON completo y la aprobación explícita, el recibo y la verificación están fuera

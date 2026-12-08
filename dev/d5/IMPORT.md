@@ -77,3 +77,20 @@ I401 retains the original reviewed plan/candidate and stores approval, committed
 receipt, full verification and a blocked Plane handoff outside Git. Only sanitized
 results are published. Reverting the audit code or documentation does not undo the
 approved import; no deletion/reset or compensation is authorized by this change.
+
+
+## Review the blocked Plane handoff (I402)
+
+[The scoped review](../../docs/design/D5-I402-BLOCKED-PLANE-HANDOFF-REVIEW.md) checks
+the private packet against the approved plan, trusted D2-only approval, live
+read-only D2 snapshot and independently supplied observed target. The pure
+`plane_handoff_review.review` function has no SQL or transport and grants no
+permission. The real packet passes with all six intents still BLOCKED_REVIEW.
+
+```bash
+python3 -m unittest dev.d5.test_plane_handoff_review dev.d5.test_import_audit testing.D5.test_import_contract -q
+```
+
+A matching packet/receipt and six distinct local correlations do not prove remote
+uniqueness, conditional writes, fresh permissions or uncertain-outcome recovery.
+No remote request, binding, configuration change or unblock is part of I402.
