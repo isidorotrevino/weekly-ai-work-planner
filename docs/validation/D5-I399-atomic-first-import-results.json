@@ -1,0 +1,68 @@
+{
+  "schema": "d5.i399.atomic-first-import-results.v1",
+  "date": "2026-12-08",
+  "implementation_commit": "61522a0",
+  "decision": "HANDLER_AND_REAL_PLAN_PREVIEW_VALIDATED_NOT_APPLIED_OR_ADMITTED",
+  "pure_preparation": {
+    "command": "python3 -m unittest dev.d5.test_requirement_import -q",
+    "tests_run": 5,
+    "failures": 0,
+    "independent_candidate_reconstruction_required": true,
+    "explicit_project_defaults_required": true,
+    "whole_plan_digest_bound": true,
+    "hash_is_not_authority": true
+  },
+  "live_synthetic_clone": {
+    "command": "python3 -m dev.d5.run_import_postgres",
+    "cases_passed": 8,
+    "checks": [
+      "LATE_FK_FAILURE_ROLLS_BACK_SCHEMA_BYTES_PROJECT_AND_DRAFTS",
+      "NULL_BATCH_CANNOT_CREATE_FALSE_SUCCESS_RECEIPT",
+      "THREE_CONCURRENT_FIRST_CALLS_IMPORT_ONCE_WITH_IDENTICAL_RECEIPT",
+      "THREE_DURABLE_BLOBS_AND_SIX_BLOCKED_INTENTS_WITHOUT_OPERATIONS_OR_QUOTAS",
+      "RECEIPT_LOOKUP_RECOVERS_CONFIRMED_RESULT_WITHOUT_DISPATCH",
+      "SAME_ID_DIFFERENT_PAYLOAD_CONFLICTS",
+      "NONEMPTY_TARGET_CANNOT_BE_ADOPTED_BY_ANOTHER_FIRST_IMPORT",
+      "PSQL_QUOTES_ROUNDTRIP_LITERAL_CONTENT"
+    ],
+    "crash_or_network_response_loss_injected": false,
+    "owned_test_clone_removed": true,
+    "private_candidate_used_in_clone": false
+  },
+  "real_private_plan": {
+    "prepared": true,
+    "project": {
+      "status": "PAUSED",
+      "priority": "P2",
+      "deferral_allowed": false,
+      "priority_weight_override": null
+    },
+    "sources": 3,
+    "draft_requirements": 6,
+    "source_links": 7,
+    "projection_intents": 6,
+    "intent_state": "BLOCKED_REVIEW",
+    "SQL_compatibility_preview": "PASS_WITH_ROLLBACK",
+    "post_preview_business_counts_all_zero": true,
+    "import_schema_absent_after_rollback": true,
+    "preview_receipt_persisted": false,
+    "approval_recorded": false,
+    "prepared_apply_SQL_requires_digest_supplied_separately": true
+  },
+  "limits": {
+    "existing_I389_I393_candidates_changed": false,
+    "global_source_profile_adoption": false,
+    "Plane_dispatch_implemented_or_permitted": false,
+    "source_B_original_full_file_or_immutable_revision_proven": false,
+    "provider_quotas_or_existing_configuration_changed": false,
+    "I122_or_PJC115_R2_admitted": false,
+    "E01_E05_accepted": false,
+    "D5_closed": false,
+    "supplemental_full_original_evidence_without_plan_rebinding": "I400"
+  },
+  "publication": {
+    "private_artifacts_published": false,
+    "historical_scanner_findings": 37,
+    "new_scope_findings": 0
+  }
+}

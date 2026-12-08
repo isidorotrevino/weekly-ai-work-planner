@@ -1,0 +1,37 @@
+{
+  "schema": "d5.i400.full-html-original-verification.v1",
+  "date": "2026-12-08",
+  "decision": "CURRENT_ORIGINAL_AND_REVISION_VERIFIED_SUPPLEMENTAL_NOT_ADMITTED",
+  "file_bytes": 705181,
+  "raw_file_download_completed": true,
+  "raw_file_download_bounded_at_bytes": 2097152,
+  "TLS_verified": true,
+  "provider_md5_matches": true,
+  "provider_sha256_matches": true,
+  "provider_metadata_before_after_stable": true,
+  "observed_revisions_in_page": 1,
+  "current_revision_id_exposed_by_revision_listing": true,
+  "exact_fetched_revision_UTF8_bytes_equal_original": true,
+  "pinned_observed_fragment_literally_embedded_in_original": true,
+  "unique_matching_table_within_restricted_profile": true,
+  "matching_selected_rows": 3,
+  "selected_source_ids_and_text_match_reviewed_fragment": true,
+  "limits": {
+    "historical_full_file_identity_proven": false,
+    "remote_revision_retention_or_permanent_immutability_guaranteed": false,
+    "all_revisions_or_incremental_cursor_lifecycle_tested": false,
+    "browser_visibility_or_general_HTML_conformance_claimed": false,
+    "candidate_03_or_plan_source_basis_changed": false,
+    "source_B_in_current_import_plan_remains_pinned_observed_fragment": true,
+    "global_profile_adoption": false,
+    "D5_closed": false
+  },
+  "effects": {
+    "source_files_reorganized_or_modified": false,
+    "sharing_permissions_or_keep_forever_changed": false,
+    "provider_quotas_or_configuration_changed": false,
+    "D2_or_Plane_business_writes": false,
+    "private_full_file_or_content_published": false,
+    "signed_download_URL_published": false
+  }
+}
