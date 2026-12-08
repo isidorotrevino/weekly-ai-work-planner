@@ -1,0 +1,59 @@
+{
+  "schema": "d5.i395.d2-catalog-and-source-ownership.v1",
+  "date": "2026-12-08",
+  "base_commit": "207ec04",
+  "candidate": "I393_PRIVATE_CANDIDATE_03_REVIEWED_IN_I394",
+  "decision": "PENDING_IDENTIFIED_D2_CONNECTION_NOT_ADMITTED",
+  "local_checks": {
+    "candidate_seal_valid": true,
+    "original_identity_ledger_preserved": true,
+    "capture_hashes_verified": 3,
+    "source_documents": 3,
+    "requirements": 6,
+    "source_links_project_document_revision_consistent": 7,
+    "source_uris_and_file_ids_unique_within_candidate": true,
+    "requirement_keys_unique_within_candidate": true
+  },
+  "live_database": {
+    "connection_identified": false,
+    "schema_identified": false,
+    "catalog_checked": false,
+    "source_ownership_verified": false,
+    "project_or_key_absence_verified": false,
+    "deployed_composite_FKs_and_namespace_verified": false,
+    "historical_D2_audit_is_current_project_evidence": false,
+    "queries_executed": 0
+  },
+  "prepared_read": {
+    "sql": "testing/D5/catalog/candidate-03-readonly.sql",
+    "private_inputs_prepared": true,
+    "private_inputs_mode": "0600",
+    "explicit_connection_and_schema_required": true,
+    "isolation": "REPEATABLE READ READ ONLY",
+    "global_source_search": true,
+    "file_id_search_is_conservative_lead_only": true,
+    "exhaustive_alias_policy_proven": false,
+    "RLS_privileges_missing_objects_require_review": true,
+    "future_apply_must_recheck_atomically": true,
+    "SQL_compilation_or_execution_verified": false,
+    "automatic_admission": false
+  },
+  "validation": {
+    "private_candidate_consistency_checks": "PASS",
+    "existing_helper_tests_reexecuted": false,
+    "reason": "No helper or product behavior changed",
+    "runtime_harness": "N/A: no identified database connection; SQL not executed",
+    "publication_baseline_findings": 37,
+    "new_scope_publication_findings": 0
+  },
+  "effects": {
+    "original_candidate_or_ledger_changed": false,
+    "private_yaml_changed": false,
+    "quota_or_service_configuration_changes": false,
+    "user_service_requests": 0,
+    "D2_or_Plane_writes": 0,
+    "write_permitted": false,
+    "PJC115_R2_enabled": false,
+    "D5_closed": false
+  }
+}
