@@ -49,3 +49,6 @@ wap-d5-integration --file dev/d5/compose.yaml stop`, with `D5_PASSWORD_FILE` poi
 to the existing private password file. Do not use `down --volumes` as routine
 cleanup. Removing these helpers does not remove the persistent volume; this work
 includes no destructive cleanup command.
+
+See [reviewed import and post-commit audit](IMPORT.md) for the approved D2 draft lot.
+The auditor reads committed state without replaying the import or dispatching Plane.

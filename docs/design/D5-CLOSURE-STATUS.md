@@ -8,7 +8,8 @@ no cambia el alcance aprobado y no convierte un piloto en cierre global.
 
 - [I396](../validation/D5-I396-d2-integration-database.json): PostgreSQL persistente
   solicitado por el usuario, con Compose propio, V1–V11 y catálogo real inspeccionado.
-  Las fuentes no tienen propietario registrado en este destino nuevo y vacío.
+  En la inspección inicial no había fuentes registradas. I401 registra después
+  las tres fuentes del lote aprobado en su proyecto reservado.
   No es evidencia sobre otras bases ni sobre autoridad/propiedad externa de Drive.
 - [I397](../validation/D5-I397-html-structure-repair.json): seis ambigüedades HTML
   reparadas; 76 pruebas pertinentes pasan y el candidato privado conserva sus datos.
@@ -16,18 +17,24 @@ no cambia el alcance aprobado y no convierte un piloto en cierre global.
   Plane actualizados por lectura. OPTIONS 405 no acredita condiciones de escritura.
 - [I399](../validation/D5-I399-atomic-first-import-results.json): importador atómico
   preparado, cinco pruebas unitarias y ocho casos PostgreSQL. El lote real pasa una
-  simulación SQL con rollback. El destino continúa sin datos de negocio.
+  simulación SQL con rollback. En aquel corte el destino quedó sin datos de negocio; I401 aplica el lote después.
 
 - [I400](../validation/D5-I400-full-html-original-verification.json): HTML original
   completo y revisión exacta cotejados con hashes del proveedor. El fragmento
   revisado está incluido literalmente; no se altera el pin ni el ámbito del candidato.
 
-El lote revisable contiene un proyecto PAUSED, prioridad P2, deferral deshabilitado,
+- [I401](../validation/D5-I401-approved-D2-import.json): el usuario aprueba el lote
+  privado sólo para D2; COMMIT confirmado y estado persistido verificado en nuevas
+  conexiones. Tres fuentes, seis requisitos, siete vínculos y seis intenciones
+  bloqueadas. Plane no recibe solicitudes y los contadores de capacidad siguen en cero.
+
+El lote aprobado e importado contiene un proyecto PAUSED, prioridad P2, deferral deshabilitado,
 tres fuentes, seis requisitos DRAFT, siete vínculos y seis intenciones BLOCKED_REVIEW.
-El JSON completo, el resumen de seis textos y el SQL están fuera de Git. No hay
-aprobación registrada ni aplicación: el hash demuestra integridad, no autoridad.
-La revisión del lote exacto sigue siendo una precondición del contrato, tal como
-conserva [I394](D5-I394-CANDIDATE-03-REVIEW.md). No se sustituye por pruebas sintéticas.
+El JSON completo y la aprobación explícita, el recibo y la verificación están fuera
+de Git. La autorización del usuario es la fuente de aprobación; el hash vincula el
+lote exacto y no confiere autoridad por sí mismo. Se satisface la revisión local
+pendiente de [I394](D5-I394-CANDIDATE-03-REVIEW.md) sólo para este lote; no se adopta
+un perfil global ni se aceptan gates de prelaunch o E01–E05 por esa aprobación.
 
 ## Qué impide afirmar cierre global
 
@@ -37,15 +44,17 @@ conserva [I394](D5-I394-CANDIDATE-03-REVIEW.md). No se sustituye por pruebas sin
 | G02: Drive incremental/procedencia | Original HTML completo y revisión cotejados en I400; el plan conserva el fragmento anterior. Faltan retención/garantías de revisión y ciclo incremental aceptado |
 | G03: Plane sincronización/conflictos | Destino accesible; faltan condiciones remotas, deduplicación, recuperación de incertidumbre y sincronización aceptadas. El YAML conserva sólo lectura |
 | G04: proveedores/capacidad real | Hay pruebas LiteLLM previas; no prueban cuotas comerciales, contratos de servicio ni adaptadores automáticos Claude/Codex de suscripción |
-| G05: extracción/grooming | Seis requisitos propuestos y preview D2; no aplicación aceptada del pipeline completo de requisitos/épicas/tareas |
+| G05: extracción/grooming | Seis requisitos DRAFT aprobados e importados en D2; falta el pipeline completo aceptado de requisitos/épicas/tareas |
 | G06: aceptación integrada | No se ha aceptado el conjunto global ni una reducción de alcance; no se elimina un requisito para declarar cierre |
-| G07: ciclo integrado real | Falta evidencia del ciclo comprometido Drive→extracción→D2→Plane con sus condiciones, no sólo pruebas aisladas o rollback |
+| G07: ciclo integrado real | Tramo Drive→extracción→D2 comprometido para el lote acotado. Plane sigue bloqueado por instrucción expresa; falta el ciclo completo con sus condiciones |
 
 I122/PJC115-R2 conservan la no admisión; la base nueva no resuelve sus garantías de
 heap/CPU/900 segundos ni acepta E01–E05 o los gates de prelaunch. No se han ejecutado
 sus componentes ni cambiado sus límites. D1–D4 y sus evidencias históricas conservan
 sus propios perímetros.
 
-El próximo efecto concreto revisable es aplicar únicamente el lote DRAFT local,
-tras aprobar su contenido y digest exactos. Plane permanece bloqueado. Esa aprobación
-no cerraría D5 por sí sola ni resolvería las garantías remotas pendientes de la tabla.
+El efecto local autorizado está completado. Se puede verificar otra vez mediante
+el auditor de sólo lectura, sin repetir la importación. El handoff privado conserva
+seis intenciones y cero intentos permitidos hacia Plane. La prohibición de envío
+sigue vigente; no se solicita ni se infiere su levantamiento. El cierre global
+permanece pendiente de las obligaciones de la tabla, sin otro ciclo documental.

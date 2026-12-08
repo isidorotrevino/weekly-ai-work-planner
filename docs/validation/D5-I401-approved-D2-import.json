@@ -1,0 +1,78 @@
+{
+  "schema": "d5.i401.approved-D2-import.v1",
+  "date": "2026-12-08",
+  "basis_commit": "e7b04ca",
+  "decision": "USER_APPROVED_D2_DRAFT_LOT_COMMITTED_AND_VERIFIED_NOT_ADMITTED",
+  "authorization": {
+    "source": "EXPLICIT_USER_MESSAGE_IN_THIS_CHAT",
+    "scope": "ONLY_THE_REVIEWED_PRIVATE_SIX_REQUIREMENT_D2_LOT",
+    "approved_plan_matches_I399_review_and_preview": true,
+    "independent_reconstruction_repeated_before_apply": true,
+    "tested_SQL_template_hash_matches": true,
+    "approval_recorded_privately_with_exact_plan_digest": true,
+    "Plane_dispatch_authorized": false,
+    "global_profile_or_prelaunch_admission_granted": false
+  },
+  "application": {
+    "target": "planner_d5_IN_wap-d5-integration",
+    "schema": "public",
+    "new_import_metadata_schema": "d5_import",
+    "import_submissions": 1,
+    "commit_reply_received": true,
+    "authoritative_receipt_confirmed_in_new_connection": true,
+    "blind_write_retry": false,
+    "project": {
+      "status": "PAUSED",
+      "priority": "P2",
+      "deferral_allowed": false,
+      "priority_weight_override": null
+    },
+    "source_documents": 3,
+    "source_revisions": 3,
+    "requirements_DRAFT": 6,
+    "source_links": 7,
+    "durable_capture_blobs": 3,
+    "durable_receipts": 1,
+    "projection_intents_BLOCKED_REVIEW": 6,
+    "external_bindings": 0,
+    "source_heads_remain_NULL": true,
+    "row_versions_remain_zero": true,
+    "titles_keys_links_ownership_bytes_and_projection_payloads_match_approved_plan": true
+  },
+  "verification": {
+    "command": "python3 -m unittest dev.d5.test_import_audit dev.d5.test_requirement_import dev.d5.test_database -q",
+    "unit_tests": 18,
+    "failures": 0,
+    "live_post_commit_read_only_audit": "PASS",
+    "audit_isolation": "REPEATABLE READ READ ONLY",
+    "audit_replays_or_repairs_import": false,
+    "receipt_counters_alone_accepted_as_proof": false,
+    "numeric_zero_accepted_as_boolean_proof_flag": false,
+    "migration_versions_1_to_11_hashes_verified": true,
+    "previous_live_clone_campaign_reexecuted_on_nonempty_target": false
+  },
+  "blocked_handoff": {
+    "prepared_privately_from_committed_intents": true,
+    "entries": 6,
+    "transport_request": null,
+    "allowed_Plane_client_attempts": 0
+  },
+  "effects_and_limits": {
+    "private_candidate_plan_or_identity_ledger_changed": false,
+    "private_YAML_Compose_or_existing_service_configuration_changed": false,
+    "tasks_operations_resources_capacity_accounts_limits_reservations_journal_counts_remain_zero": true,
+    "additional_capacity_observation_budget_allocation_movement_measurement_counts_remain_zero": true,
+    "provider_quotas_changed": false,
+    "Drive_LiteLLM_or_Plane_requests": 0,
+    "full_original_I400_silently_substituted_for_reviewed_fragment": false,
+    "global_source_profile_adoption": false,
+    "I122_PJC115_R2_or_E01_E05_admitted": false,
+    "D5_closed": false,
+    "private_content_or_identifiers_published": false
+  },
+  "publication": {
+    "scanner_global_pass": false,
+    "historical_findings_unchanged": 37,
+    "new_scope_findings": 0
+  }
+}

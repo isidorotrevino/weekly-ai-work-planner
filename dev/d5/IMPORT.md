@@ -3,8 +3,8 @@
 `requirement_import.prepare` reconstructs the complete candidate from independently
 pinned basis/captures/target inputs, then builds an exact private plan. Project
 priority and deferral policy must be explicit inputs. The prepared real proposal
-uses PAUSED, P2, deferral disabled and no priority override; these remain proposals
-until reviewed. No source path supplied by a candidate is opened.
+uses PAUSED, P2, deferral disabled and no priority override. The user explicitly
+approved that exact private lot in I401; this does not approve any other lot. No source path supplied by a candidate is opened.
 
 The plan includes three observed capture byte blobs, three documents/revisions,
 six DRAFT requirements, seven canonical TEXT source links and six Plane projection
@@ -14,8 +14,10 @@ remote revision, complete original HTML, external ownership or global profile ad
 `transaction` requires the exact canonical plan digest supplied by the caller.
 A matching hash is an integrity check, **not authority**. The caller must obtain
 genuine review and reconstruct again before executing against the dedicated D5
-target. No CLI applies private data automatically. The SQL has been exercised only
-on synthetic clones; the real private plan and SQL remain unapplied.
+target. No CLI applies private data automatically. I399 tested synthetic clones
+and a rollback-only real-plan preview. I401 applied the explicitly approved real
+lot once, confirmed COMMIT and verified its persisted values in new connections.
+Plane remains blocked and D5 remains unadmitted.
 
 The handler serializes schema creation and first import, requires empty project,
 source, requirement and binding catalogues, and commits all rows, bytes, blocked
@@ -47,3 +49,31 @@ transaction/replay/quoting cases and removes that clone in finally. It refuses t
 clone a target already containing project/source/requirement data. It does not
 write the private candidate into the development target. Removing these files
 reverts the prepared handler, not any database or accepted historical milestone.
+
+
+## Verify the committed lot without replaying it
+
+```bash
+python3 -m dev.d5.import_audit --plan PRIVATE_PLAN_JSON --approval PRIVATE_APPROVAL_JSON
+python3 -m unittest dev.d5.test_import_audit dev.d5.test_requirement_import dev.d5.test_database -q
+```
+
+The audit pins the plan to the separately trusted private approval record, then
+uses one REPEATABLE READ READ ONLY snapshot. It compares all six titles/keys and
+statuses, seven source links, project controls, source ownership/revision fields,
+three stored byte blobs, the durable receipt and six BLOCKED_REVIEW payloads. A
+receipt with matching counters alone is insufficient. JSON boolean proof flags
+must remain booleans. A missing/changed value fails with private details suppressed;
+the audit performs no import or repair. The approval hash is not an authentication
+mechanism for an untrusted approval file.
+
+The audit also checks that tasks, operations, resources and physical capacity
+records remain absent within this deliberately bounded development scope. It is
+not a general multi-project reconciler or a claim that later legitimate changes
+are corruption. It requires the already-created import schema. The synthetic live
+runner above now refuses this nonempty target; do not reset it to rerun those tests.
+
+I401 retains the original reviewed plan/candidate and stores approval, committed
+receipt, full verification and a blocked Plane handoff outside Git. Only sanitized
+results are published. Reverting the audit code or documentation does not undo the
+approved import; no deletion/reset or compensation is authorized by this change.
