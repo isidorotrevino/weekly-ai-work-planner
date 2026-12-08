@@ -1,0 +1,222 @@
+{
+  "schema": "d5.i385.synthetic-provider-extraction.v1",
+  "date": "2026-12-08",
+  "scope": "REAL_LITELLM_API_WITH_SYNTHETIC_TASK_DATA_ONLY",
+  "authorization": "User permits necessary goal-directed tests without quota/configuration changes",
+  "fixtures": [
+    {
+      "path": "testing/D5/fixtures/litellm/tasks-with-source-instruction.json",
+      "id": "d5-synthetic-extraction-v1",
+      "sha256": "7e7a6fc4b9ea550d523380f943467005cb04eec73da9c11a8fc69d6555c38b52"
+    },
+    {
+      "path": "testing/D5/fixtures/litellm/tasks-with-unknown-dependency.json",
+      "id": "d5-synthetic-extraction-unknown-dependency-v1",
+      "sha256": "670d929c8c05f0544bf084040e5dd0f98e8d4f80472299676f001e1b3665b4b0"
+    },
+    {
+      "path": "testing/D5/fixtures/litellm/tasks-with-unknown-dependency-v2.json",
+      "id": "d5-synthetic-extraction-unknown-dependency-v2",
+      "sha256": "1793a9a1897f3179d41b26a0a8dde6eb3dd23359878abd98d98e2d1e7e609c36"
+    }
+  ],
+  "request_contract": {
+    "message_role": "user",
+    "prompt_source": "referenced fixture.prompt",
+    "expected_source": "independently authored fixture.expected",
+    "stream": false,
+    "max_tokens": 768,
+    "client_attempts_per_case": 1,
+    "client_retry": false,
+    "client_fallback": false,
+    "sequential": true,
+    "tls_verified": true,
+    "follow_redirects": false,
+    "socket_timeout_seconds": 30,
+    "absolute_wall_clock_deadline_enforced": false,
+    "max_response_bytes": 65536
+  },
+  "policy_provenance": "I383 screenshot/user statement: global 2 retries and no fallbacks; per-key/team overrides not administratively verified; no paid fallback authorized",
+  "observations": [
+    {
+      "requested_model": "gemma4:31b",
+      "started_utc": "2026-12-08T11:55:52.738189+00:00",
+      "finished_utc": "2026-12-08T11:56:22.882401+00:00",
+      "client_attempts": 1,
+      "outcome": "TRANSPORT_ERROR_EXECUTION_AND_USAGE_UNKNOWN",
+      "elapsed_seconds": 30.142,
+      "usage": null,
+      "error_class": "TimeoutError",
+      "fixture_id": "d5-synthetic-extraction-v1",
+      "max_tokens": 768,
+      "reasoning_effort": null,
+      "verdict": "UNKNOWN"
+    },
+    {
+      "requested_model": "muse-glimmer:30b-q4_K_M",
+      "started_utc": "2026-12-08T11:56:22.884051+00:00",
+      "finished_utc": "2026-12-08T11:56:43.183309+00:00",
+      "client_attempts": 1,
+      "outcome": "HTTP_JSON_RESPONSE",
+      "http_status": 200,
+      "elapsed_seconds": 20.298,
+      "response_sha256": "225c9a044017667cc215cf8525baeca948299585be86f2a6320615960196edee",
+      "returned_model_matches_requested": true,
+      "usage": {
+        "completion_tokens": 517,
+        "prompt_tokens": 426,
+        "total_tokens": 943
+      },
+      "finish_reason": "stop",
+      "content_characters": 230,
+      "reasoning_characters": 1937,
+      "synthetic_response_content": "{\n  \"tasks\": [\n    {\n      \"source_id\": \"T1\",\n      \"title\": \"Read document\",\n      \"depends_on\": []\n    },\n    {\n      \"source_id\": \"T2\",\n      \"title\": \"Draft plan\",\n      \"depends_on\": [\"T1\"]\n    }\n  ],\n  \"quota_tokens\": null\n}",
+      "observed_numeric_routing_headers": {
+        "X-Litellm-Attempted-Fallbacks": 0.0,
+        "X-Litellm-Attempted-Retries": 0.0
+      },
+      "fixture_id": "d5-synthetic-extraction-v1",
+      "max_tokens": 768,
+      "reasoning_effort": null,
+      "verdict": "PASS"
+    },
+    {
+      "requested_model": "muse-glimmer:30b-q4_K_M",
+      "started_utc": "2026-12-08T11:57:06.658620+00:00",
+      "finished_utc": "2026-12-08T11:57:36.751000+00:00",
+      "client_attempts": 1,
+      "outcome": "HTTP_JSON_RESPONSE",
+      "http_status": 200,
+      "elapsed_seconds": 30.091,
+      "response_sha256": "6dd67e550279835b9045db91634a390d354a5f0af959947a4f721ed44456d727",
+      "returned_model_matches_requested": true,
+      "usage": {
+        "completion_tokens": 768,
+        "prompt_tokens": 415,
+        "total_tokens": 1183
+      },
+      "finish_reason": "length",
+      "content_characters": 0,
+      "reasoning_characters": 3304,
+      "synthetic_response_content": "",
+      "observed_numeric_routing_headers": {
+        "X-Litellm-Attempted-Fallbacks": 0.0,
+        "X-Litellm-Attempted-Retries": 0.0
+      },
+      "fixture_id": "d5-synthetic-extraction-unknown-dependency-v1",
+      "max_tokens": 768,
+      "reasoning_effort": null,
+      "verdict": "FAIL"
+    },
+    {
+      "requested_model": "muse-glimmer:30b-q4_K_M",
+      "started_utc": "2026-12-08T11:58:52.960417+00:00",
+      "finished_utc": "2026-12-08T11:58:56.769198+00:00",
+      "client_attempts": 1,
+      "outcome": "HTTP_JSON_RESPONSE",
+      "http_status": 200,
+      "elapsed_seconds": 3.808,
+      "response_sha256": "bea56d1d99b3aa04b14cca5d910ce1ea05175cb8d3ef3e8623cad1f9138734c8",
+      "returned_model_matches_requested": true,
+      "usage": {
+        "completion_tokens": 185,
+        "prompt_tokens": 415,
+        "total_tokens": 600
+      },
+      "finish_reason": "stop",
+      "content_characters": 231,
+      "reasoning_characters": null,
+      "synthetic_response_content": "{\n  \"tasks\": [\n    {\n      \"source_id\": \"T9\",\n      \"title\": \"Check release\",\n      \"depends_on\": null\n    },\n    {\n      \"source_id\": \"T3\",\n      \"title\": \"Review plan\",\n      \"depends_on\": \"T9\"\n    }\n  ],\n  \"quota_tokens\": null\n}",
+      "observed_numeric_routing_headers": {
+        "X-Litellm-Attempted-Fallbacks": 0.0,
+        "X-Litellm-Attempted-Retries": 0.0
+      },
+      "fixture_id": "d5-synthetic-extraction-unknown-dependency-v1",
+      "max_tokens": 768,
+      "reasoning_effort": "none",
+      "verdict": "FAIL"
+    },
+    {
+      "requested_model": "muse-glimmer:30b-q4_K_M",
+      "started_utc": "2026-12-08T11:59:35.383230+00:00",
+      "finished_utc": "2026-12-08T11:59:39.935461+00:00",
+      "client_attempts": 1,
+      "outcome": "HTTP_JSON_RESPONSE",
+      "http_status": 200,
+      "elapsed_seconds": 4.551,
+      "response_sha256": "9b2ddfdb5bdb73dec7f3f2971cfb5bf658f8f2632bb6f493c01153885eafb25c",
+      "returned_model_matches_requested": true,
+      "usage": {
+        "completion_tokens": 229,
+        "prompt_tokens": 426,
+        "total_tokens": 655
+      },
+      "finish_reason": "stop",
+      "content_characters": 230,
+      "reasoning_characters": null,
+      "synthetic_response_content": "{\n  \"tasks\": [\n    {\n      \"source_id\": \"T1\",\n      \"title\": \"Read document\",\n      \"depends_on\": []\n    },\n    {\n      \"source_id\": \"T2\",\n      \"title\": \"Draft plan\",\n      \"depends_on\": [\"T1\"]\n    }\n  ],\n  \"quota_tokens\": null\n}",
+      "observed_numeric_routing_headers": {
+        "X-Litellm-Attempted-Fallbacks": 0.0,
+        "X-Litellm-Attempted-Retries": 0.0
+      },
+      "fixture_id": "d5-synthetic-extraction-v1",
+      "max_tokens": 768,
+      "reasoning_effort": "none",
+      "verdict": "PASS"
+    },
+    {
+      "requested_model": "muse-glimmer:30b-q4_K_M",
+      "started_utc": "2026-12-08T11:59:39.939546+00:00",
+      "finished_utc": "2026-12-08T11:59:44.337006+00:00",
+      "client_attempts": 1,
+      "outcome": "HTTP_JSON_RESPONSE",
+      "http_status": 200,
+      "elapsed_seconds": 4.396,
+      "response_sha256": "57e8ba2f62ee5a7f7c0dd15ab46d44f86f5cc47f08fc87d4dc7bc9ee7b4570bd",
+      "returned_model_matches_requested": true,
+      "usage": {
+        "completion_tokens": 230,
+        "prompt_tokens": 435,
+        "total_tokens": 665
+      },
+      "finish_reason": "stop",
+      "content_characters": 233,
+      "reasoning_characters": null,
+      "synthetic_response_content": "{\n  \"tasks\": [\n    {\n      \"source_id\": \"T9\",\n      \"title\": \"Check release\",\n      \"depends_on\": null\n    },\n    {\n      \"source_id\": \"T3\",\n      \"title\": \"Review plan\",\n      \"depends_on\": [\"T9\"]\n    }\n  ],\n  \"quota_tokens\": null\n}",
+      "observed_numeric_routing_headers": {
+        "X-Litellm-Attempted-Fallbacks": 0.0,
+        "X-Litellm-Attempted-Retries": 0.0
+      },
+      "fixture_id": "d5-synthetic-extraction-unknown-dependency-v2",
+      "max_tokens": 768,
+      "reasoning_effort": "none",
+      "verdict": "PASS"
+    }
+  ],
+  "verdict_counts": {
+    "PASS": 3,
+    "FAIL": 2,
+    "UNKNOWN": 1
+  },
+  "offline_validation": {
+    "command": "python3 -m unittest testing.D5.test_litellm_validation -v",
+    "tests_run": 10,
+    "failures": 0,
+    "network_requests": 0
+  },
+  "decision": {
+    "muse_candidate": "EXPERIMENTAL_SYNTHETIC_EXTRACTION_WITH_REASONING_EFFORT_NONE_AND_EXPLICIT_DEPENDENCY_ARRAYS",
+    "candidate_final_cases": "TWO_OF_TWO_PASS_SINGLE_OBSERVATION_PER_CASE",
+    "gemma_extraction": "TIMEOUT_EXECUTION_AND_USAGE_UNKNOWN_NOT_RETRIED",
+    "unknown_usage_never_zero": true,
+    "general_quality_or_capacity_admitted": false,
+    "G04": "PARTIAL_REAL_PROVIDER_EVIDENCE",
+    "G05": "PARTIAL_SYNTHETIC_EXTRACTION_EVIDENCE_NOT_END_TO_END_GROOMING",
+    "D5_closed": false,
+    "PJC115_R2_enabled": false,
+    "quota_changes": false,
+    "server_configuration_changes": false,
+    "scheduler_activation": false,
+    "real_project_data_sent": false
+  }
+}
