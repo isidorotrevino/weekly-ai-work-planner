@@ -31,3 +31,17 @@ profile adoption, approval, transaction handler and remote conditions remain pen
 ```bash
 python3 -m unittest testing.D5.test_import_contract testing.D5.test_import_reconstruction testing.D5.test_source_locator -q
 ```
+
+## HTML table structure repair (I397)
+
+The experimental reviewer now requires balanced matching tags and supported parent
+relationships. Inline markup must be inside a cell; paragraphs cannot nest. It
+rejects duplicate attributes and non-unit rowspan/colspan instead of interpreting
+merged-cell coordinates. Explicit unit spans and void `col`/`br` layout elements
+remain supported. Explicit `aria-hidden=true` is checked without relying on casing
+or surrounding whitespace. Unsupported closing tags cannot silently disappear.
+
+Six previously accepted malformed/ambiguous inputs now fail. The pinned real
+candidate still reconstructs unchanged. This restriction does not interpret CSS,
+prove browser visibility, recover omitted HTML closures or adopt a general profile.
+See [I397 evidence](../../docs/validation/D5-I397-html-structure-repair.json).

@@ -53,3 +53,40 @@ class ProfileReview(unittest.TestCase):
     def test_html_layout_columns_do_not_change_cell_text(self):
         source = HTML.replace('<table>', '<table><colgroup><col style="width:20%"><col></colgroup>')
         self.assertEqual(review_html(source, ['R1'])[0]['text'], 'Keep & preserve.')
+
+
+class HTMLStructureBoundary(unittest.TestCase):
+    def test_six_previously_accepted_ambiguous_structures_are_rejected(self):
+        cases = {
+            'mismatched_cell_close': HTML.replace('</td>', '</th>', 1),
+            'unclosed_inline_tag': HTML.replace('<p>', '<strong><p>', 1),
+            'unsupported_closing_tag': HTML.replace('</table>', '</script></table>'),
+            'row_span_changes_coordinates': HTML.replace('<td>R1', '<td rowspan="2">R1'),
+            'column_span_changes_coordinates': HTML.replace('<td>R1', '<td colspan="2">R1'),
+            'duplicate_hidden_attribute': HTML.replace('<p>', '<p aria-hidden="true" aria-hidden="false">')}
+        for name, source in cases.items():
+            with self.subTest(case=name):
+                with self.assertRaises(ValueError): review_html(source, ['R1'])
+
+    def test_layout_and_inline_balancing_preserve_text_and_coordinates(self):
+        source = HTML.replace('<table>', '<table><colgroup><col/><col></colgroup><tbody>')
+        source = source.replace('</table>', '</tbody></table>')
+        source = source.replace('Keep &amp; preserve.', '<strong>One</strong><br/><em>Two</em>')
+        self.assertEqual(review_html(source, ['R1']),
+                         [{'source_id':'R1', 'text':'One Two', 'locator':{'table_row':2}}])
+
+    def test_inline_tags_outside_cells_and_nested_paragraphs_are_rejected(self):
+        for source in [HTML.replace('<table>', '<span><table>'),
+                       HTML.replace('<p>', '<p><p>').replace('</p>', '</p></p>')]:
+            with self.subTest(source=source):
+                with self.assertRaises(ValueError): review_html(source, ['R1'])
+
+    def test_explicit_aria_hidden_case_and_whitespace_cannot_bypass_check(self):
+        for value in ['TRUE', ' true ', 'True']:
+            with self.subTest(value=value):
+                source = HTML.replace('<p>', '<p aria-hidden="' + value + '">')
+                with self.assertRaises(ValueError): review_html(source, ['R1'])
+
+    def test_explicit_unit_spans_are_supported_without_merging_cells(self):
+        source = HTML.replace('<td>', '<td rowspan="1" colspan="1">')
+        self.assertEqual(review_html(source, ['R1']), review_html(HTML, ['R1']))

@@ -1,0 +1,35 @@
+{
+  "schema": "d5.i397.html-structure-repair.v1",
+  "date": "2026-12-08",
+  "decision": "SIX_CONCRETE_AMBIGUITIES_REJECTED_NOT_ADMITTED",
+  "previously_accepted_cases_now_rejected": [
+    "MISMATCHED_CELL_CLOSING_TAG",
+    "UNCLOSED_INLINE_ELEMENT",
+    "UNSUPPORTED_CLOSING_TAG",
+    "ROWSPAN_ALTERING_COORDINATES",
+    "COLSPAN_ALTERING_COORDINATES",
+    "DUPLICATE_ATTRIBUTE_MASKING_ARIA_HIDDEN"
+  ],
+  "additional_checks": [
+    "INLINE_ELEMENTS_REQUIRE_CELL",
+    "NESTED_PARAGRAPHS_REJECTED",
+    "ARIA_HIDDEN_TRUE_CASE_AND_WHITESPACE_REJECTED",
+    "UNIT_SPANS_AND_VOID_LAYOUT_ELEMENTS_PRESERVE_TEXT_AND_COORDINATES"
+  ],
+  "validation": {
+    "command": "python3 -m unittest testing.D5.test_source_profile_review testing.D5.test_import_contract testing.D5.test_source_locator testing.D5.test_import_reconstruction testing.D5.test_integration_handoff testing.D5.test_litellm_validation testing.D5.test_project_samples dev.d5.test_database -q",
+    "tests_run": 76,
+    "failures": 0,
+    "private_candidate_03_reconstruction": "RECONSTRUCTED_NOT_ADMITTED",
+    "private_entries": 6,
+    "private_candidate_or_capture_changes": false
+  },
+  "limits": {
+    "general_HTML_or_browser_visibility_conformance": false,
+    "source_B_full_original_file_proven": false,
+    "profile_globally_adopted": false,
+    "D2_or_Plane_business_writes": false,
+    "provider_quota_or_configuration_changes": false,
+    "D5_closed": false
+  }
+}

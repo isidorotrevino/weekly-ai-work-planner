@@ -56,13 +56,31 @@ class _Table(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.count = 0; self.in_table = False; self.rows = []; self.row = None; self.cell = None
+        self.stack = []
 
     def handle_starttag(self, tag, attrs):
         if tag not in {'table', 'colgroup', 'col', 'thead', 'tbody', 'tr', 'th', 'td', 'p',
                        'strong', 'em', 'code', 'span', 'br', 'a'}:
             raise ValueError('UNSUPPORTED_HTML_TAG')
+        names = [name for name, _ in attrs]
+        if len(set(names)) != len(names):
+            raise ValueError('DUPLICATE_HTML_ATTRIBUTE')
         attributes = dict(attrs)
-        if ('hidden' in attributes or attributes.get('aria-hidden') == 'true'
+        if any(attributes.get(name, '1') != '1' for name in ('rowspan', 'colspan')):
+            raise ValueError('SPANNING_CELLS_NOT_SUPPORTED')
+        parent = self.stack[-1] if self.stack else None
+        allowed_parents = {'table': {None}, 'colgroup': {'table'},
+                           'col': {'table', 'colgroup'}, 'thead': {'table'},
+                           'tbody': {'table'}, 'tr': {'table', 'thead', 'tbody'},
+                           'th': {'tr'}, 'td': {'tr'}}
+        if tag in allowed_parents:
+            if parent not in allowed_parents[tag]:
+                raise ValueError('INVALID_HTML_NESTING')
+        elif self.cell is None or (tag == 'p' and 'p' in self.stack):
+            raise ValueError('INLINE_HTML_REQUIRES_CELL')
+        if tag not in {'br', 'col'}:
+            self.stack.append(tag)
+        if ('hidden' in attributes or (attributes.get('aria-hidden') or '').strip().lower() == 'true'
                 or re.search(r'display\s*:\s*none|visibility\s*:\s*hidden',
                              attributes.get('style') or '', re.I)):
             raise ValueError('EXPLICITLY_HIDDEN_CONTENT')
@@ -82,7 +100,15 @@ class _Table(HTMLParser):
         if self.cell is not None: self.cell.append(data)
         elif data.strip(): raise ValueError('TEXT_OUTSIDE_CELL')
 
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in {'br', 'col'}:
+            self.handle_endtag(tag)
+
     def handle_endtag(self, tag):
+        if not self.stack or self.stack[-1] != tag:
+            raise ValueError('MISMATCHED_HTML_END_TAG')
+        self.stack.pop()
         if tag in ('td', 'th'):
             if self.cell is None: raise ValueError('INVALID_CELL')
             self.row.append(' '.join(''.join(self.cell).split())); self.cell = None
@@ -101,7 +127,7 @@ def review_html(fragment, selected_ids):
     if type(fragment) is not str or len(fragment.encode('utf-8')) > MAX_TEXT or '\0' in fragment:
         raise ValueError('INVALID_SOURCE')
     parser = _Table(); parser.feed(fragment); parser.close()
-    if (parser.count != 1 or parser.in_table or parser.row is not None
+    if (parser.count != 1 or parser.in_table or parser.row is not None or parser.stack
             or not parser.rows or parser.rows[0] != ['Ref', 'Driver']):
         raise ValueError('UNIQUE_HEADER_AND_CLOSED_TABLE_REQUIRED')
     if any(len(row) != 2 for row in parser.rows[1:]):
