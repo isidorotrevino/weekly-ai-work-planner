@@ -1,0 +1,138 @@
+{
+  "schema": "d5.i390.import-contract-review.v1",
+  "date": "2026-12-08",
+  "base_commit": "11d34df",
+  "reviewed_candidate": "I389_CONCRETE_PRIVATE_CANDIDATE",
+  "decision": "CHANGES_REQUIRED_NOT_ADMITTED",
+  "findings": [
+    {
+      "id": "F389-01",
+      "priority": "P2",
+      "kind": "CONTRACT_TYPE_BOUNDARY_UNDEFINED",
+      "status": "OPEN",
+      "summary": "Seven candidate source locators are objects; D2 source_locator is text and I389 specifies no normative encoding/coordinate-space contract.",
+      "affected_source_links": 7,
+      "repair": "Define versioned canonical JSON text encoding with capture pin and explicit coordinate space; reconstruct/compare before apply.",
+      "runtime_SQL_failure_claimed": false
+    },
+    {
+      "id": "F389-02",
+      "priority": "P2",
+      "kind": "CONFIRMED_NARROW_PROFILE_FAIL_OPEN",
+      "status": "OPEN",
+      "summary": "Literal attribute helper substitutes values from block comments/conditionals and after explicit unsets, without rejecting unsupported context.",
+      "synthetic_reproducers": 4,
+      "actual_captured_context_affected": false,
+      "repair": "Enforce a closed flat-literal context grammar or reject unsupported constructs; do not pretend to interpret AsciiDoc."
+    },
+    {
+      "id": "F389-03",
+      "priority": "P2",
+      "kind": "MISSING_NORMATIVE_SEMANTIC_RECONSTRUCTION_PRECONDITION",
+      "status": "OPEN",
+      "summary": "Capture/context hashes and a canonical manifest digest alone do not prove source-to-title-to-mapping consistency; require complete deterministic reconstruction before review/apply.",
+      "actual_original_candidate_drift_found": false,
+      "original_approval_bypass_claimed": false,
+      "repair": "Reconstruct all six source/context titles, identity keys, provenance locator text and Plane fields from pinned inputs and approved target; compare the full candidate; changes require a new review pin."
+    }
+  ],
+  "original_candidate_checks": {
+    "canonical_seal_valid": true,
+    "I388_basis_pin_valid": true,
+    "three_capture_hashes_valid": true,
+    "candidate_UUIDs_distinct": true,
+    "source_qualified_keys_match_ledger": true,
+    "seven_links_match_project_document_revision": true,
+    "six_title_and_Plane_derivations_match": true,
+    "idempotency_key_separate_from_payload_hash": true,
+    "source_literal_and_context_preserved": true
+  },
+  "attribute_characterization": [
+    {
+      "id": "unset-after",
+      "source_text": "Keep {party}.",
+      "context": ":party: Example\n:party!:\n",
+      "attribute_name": "party",
+      "required_narrow_profile_outcome": "REJECT_UNSUPPORTED_CONTEXT",
+      "observed_outcome": "SUBSTITUTED",
+      "observed_result": "Keep Example.",
+      "defect_reproduced": true
+    },
+    {
+      "id": "unset-prefix",
+      "source_text": "Keep {party}.",
+      "context": ":party: Example\n:!party:\n",
+      "attribute_name": "party",
+      "required_narrow_profile_outcome": "REJECT_UNSUPPORTED_CONTEXT",
+      "observed_outcome": "SUBSTITUTED",
+      "observed_result": "Keep Example.",
+      "defect_reproduced": true
+    },
+    {
+      "id": "comment-block",
+      "source_text": "Keep {party}.",
+      "context": "////\n:party: Example\n////\n",
+      "attribute_name": "party",
+      "required_narrow_profile_outcome": "REJECT_UNSUPPORTED_CONTEXT",
+      "observed_outcome": "SUBSTITUTED",
+      "observed_result": "Keep Example.",
+      "defect_reproduced": true
+    },
+    {
+      "id": "conditional",
+      "source_text": "Keep {party}.",
+      "context": "ifdef::absent[]\n:party: Example\nendif::[]\n",
+      "attribute_name": "party",
+      "required_narrow_profile_outcome": "REJECT_UNSUPPORTED_CONTEXT",
+      "observed_outcome": "SUBSTITUTED",
+      "observed_result": "Keep Example.",
+      "defect_reproduced": true
+    }
+  ],
+  "semantic_reconstruction_characterization": {
+    "mutation": "ALTER_ONLY_D2_TITLE_IN_MEMORY",
+    "capture_and_context_pins_unchanged": true,
+    "new_canonical_digest_available": true,
+    "original_approval_would_not_match": true,
+    "title_differs_from_normalization": true,
+    "plane_fields_no_longer_reconstruct": true,
+    "active_handler_tested": false,
+    "original_candidate_has_this_drift": false
+  },
+  "precondition_disposition": {
+    "D2_catalog_and_source_ownership": "NOT_RUN_NO_DATABASE_BINDING_AVAILABLE",
+    "project_state_and_policy_acceptance": "PENDING_PROJECT_ONLY_PROPOSED",
+    "source_profile_adoption": "PENDING_EXPERIMENTAL",
+    "source_B_complete_file_and_immutable_revision": "NOT_PROVEN_OBSERVED_FRAGMENT_ONLY",
+    "import_handler_receipt_and_transaction_atomicity": "SPECIFIED_NOT_IMPLEMENTED_OR_EXECUTED",
+    "native_Plane_fields_and_server_defaults": "DOCUMENTED_NOT_DEPLOYED_VERIFIED",
+    "remote_uniqueness_conditions_and_uncertainty_reconciliation": "NOT_PROVEN",
+    "remote_target_state_freshness": "I389_GET_OBSERVATION_ONLY_NOT_REFRESHED",
+    "read_only_and_no_admission": "PRESERVED"
+  },
+  "validation": {
+    "existing_test_command": "python3 -m unittest testing.D5.test_import_contract -q",
+    "existing_tests_run": 9,
+    "existing_failures": 0,
+    "characterization_cases": 4,
+    "required_rejections_observed": 0,
+    "unsupported_context_substitutions_observed": 4,
+    "private_locator_type_checks": 7,
+    "private_entry_derivation_checks": 6,
+    "prior_41_test_suite_reexecuted": false,
+    "network_requests_to_user_services": 0
+  },
+  "private_artifacts_published": false,
+  "effects": {
+    "I389_contract_or_ledger_changed": false,
+    "source_captures_changed": false,
+    "quota_changes": false,
+    "service_configuration_changes": false,
+    "private_yaml_changes": false,
+    "D2_queries_or_writes": 0,
+    "Plane_writes": 0,
+    "model_requests": 0,
+    "PJC115_R2_enabled": false,
+    "D5_closed": false
+  }
+}
