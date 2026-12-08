@@ -1,0 +1,143 @@
+{
+  "schema": "d5.i392.candidate-02-review.v1",
+  "date": "2026-12-08",
+  "base_commit": "340ae2e",
+  "reviewed_candidate": "I391_PRIVATE_CANDIDATE_02",
+  "decision": "CHANGES_REQUIRED_NOT_ADMITTED",
+  "repair_disposition": {
+    "F389-01": {
+      "status": "VERIFIED_REPAIRED_FOR_CURRENT_CANDIDATE_SCOPE",
+      "canonical_text_locators": 7,
+      "capture_and_coordinate_and_link_bindings_independently_checked": true,
+      "SQL_handler_or_roundtrip_executed": false
+    },
+    "F389-02": {
+      "status": "HISTORICAL_CASES_REPAIRED_RESIDUAL_F391_01_OPEN",
+      "historical_cases": [
+        {
+          "case": "unset-after",
+          "outcome": "REJECTED"
+        },
+        {
+          "case": "unset-prefix",
+          "outcome": "REJECTED"
+        },
+        {
+          "case": "comment-block",
+          "outcome": "REJECTED"
+        },
+        {
+          "case": "conditional",
+          "outcome": "REJECTED"
+        }
+      ],
+      "current_captured_context_conforms": true
+    },
+    "F389-03": {
+      "status": "VERIFIED_REPAIRED_FOR_CURRENT_CANDIDATE_SCOPE_WITH_INDEPENDENT_INPUTS",
+      "original_candidate_result": "RECONSTRUCTED_NOT_ADMITTED",
+      "six_current_entries_reconstruct": true,
+      "resealed_semantic_mutations_rejected": 15,
+      "trusted_basis_and_target_supplied_separately": true,
+      "general_import_handler_admitted": false
+    }
+  },
+  "findings": [
+    {
+      "id": "F391-01",
+      "priority": "P2",
+      "status": "OPEN",
+      "kind": "RESIDUAL_CLOSED_ATTRIBUTE_CONTEXT_GRAMMAR_GAP",
+      "summary": "The flat literal context accepts multiline continuation markers and case-alias declarations, including through whole-candidate reconstruction.",
+      "cases": 3,
+      "actual_captured_context_affected": false,
+      "original_candidate_pin_bypass_claimed": false,
+      "write_permission_obtained": false,
+      "repair": "Reject continuation-marked values before substitution and define attribute-name case policy; reject noncanonical names or check duplicate names after normalization. Keep the helper a closed subset without interpreting AsciiDoc."
+    }
+  ],
+  "residual_context_characterization": [
+    {
+      "id": "soft-continuation",
+      "source_text": "Keep {party}.",
+      "context": ":party: Example \\\n:other: Tail\n",
+      "attribute_name": "party",
+      "required_narrow_profile_outcome": "REJECT_UNSUPPORTED_OR_AMBIGUOUS_CONTEXT",
+      "helper_outcome": "SUBSTITUTED",
+      "helper_result": "Keep Example \\.",
+      "reconstruction_result": "RECONSTRUCTED_NOT_ADMITTED",
+      "write_permitted": false,
+      "independent_synthetic_basis_repinned": true,
+      "original_I391_pin_bypass_claimed": false
+    },
+    {
+      "id": "hard-continuation",
+      "source_text": "Keep {party}.",
+      "context": ":party: Example + \\\n:other: Tail\n",
+      "attribute_name": "party",
+      "required_narrow_profile_outcome": "REJECT_UNSUPPORTED_OR_AMBIGUOUS_CONTEXT",
+      "helper_outcome": "SUBSTITUTED",
+      "helper_result": "Keep Example + \\.",
+      "reconstruction_result": "RECONSTRUCTED_NOT_ADMITTED",
+      "write_permitted": false,
+      "independent_synthetic_basis_repinned": true,
+      "original_I391_pin_bypass_claimed": false
+    },
+    {
+      "id": "case-alias",
+      "source_text": "Keep {party}.",
+      "context": ":party: Example\n:PARTY: Different\n",
+      "attribute_name": "party",
+      "required_narrow_profile_outcome": "REJECT_UNSUPPORTED_OR_AMBIGUOUS_CONTEXT",
+      "helper_outcome": "SUBSTITUTED",
+      "helper_result": "Keep Example.",
+      "reconstruction_result": "RECONSTRUCTED_NOT_ADMITTED",
+      "write_permitted": false,
+      "independent_synthetic_basis_repinned": true,
+      "original_I391_pin_bypass_claimed": false
+    }
+  ],
+  "positive_checks": {
+    "candidate_seal_valid": true,
+    "I389_base_and_identity_ledger_preserved": true,
+    "six_current_source_and_mapping_entries_match": true,
+    "seven_locator_TEXT_values_canonical": true,
+    "seven_pins_coordinates_and_project_document_revision_links_match": true,
+    "old_four_unsupported_contexts_rejected": true,
+    "no_cross_document_merge": true
+  },
+  "remaining_admission_preconditions": {
+    "D2_catalog_and_source_ownership": "NOT_RUN",
+    "project_policy_and_source_profile_adoption": "PENDING",
+    "source_B_original_full_file_or_immutable_revision": "NOT_PROVEN_OBSERVED_FRAGMENT_ONLY",
+    "review_apply_receipt_and_durable_transaction_handler": "NOT_IMPLEMENTED_OR_EXECUTED",
+    "Plane_fields_defaults_uniqueness_conditions_and_uncertainty_reconciliation": "NOT_PROVEN",
+    "remote_target_freshness": "I389_SNAPSHOT_NOT_REFRESHED",
+    "read_only_and_no_admission": "PRESERVED"
+  },
+  "validation": {
+    "command": "python3 -m unittest testing.D5.test_import_contract testing.D5.test_source_locator testing.D5.test_import_reconstruction -q",
+    "tests_run": 24,
+    "failures": 0,
+    "prior_56_test_suite_reexecuted": false,
+    "historical_context_characterizations_rejected": 4,
+    "new_context_characterizations_unexpectedly_accepted": 3,
+    "new_contexts_also_accepted_by_synthetic_reconstruction": 3,
+    "resealed_current_candidate_semantic_mutations_rejected": 15,
+    "original_current_candidate_has_residual_syntax": false
+  },
+  "effects": {
+    "I389_or_I391_candidates_changed": false,
+    "ledger_or_source_captures_changed": false,
+    "quota_changes": false,
+    "service_configuration_changes": false,
+    "private_yaml_changes": false,
+    "user_service_requests": 0,
+    "database_requests": 0,
+    "D2_or_Plane_writes": 0,
+    "model_requests": 0,
+    "PJC115_R2_enabled": false,
+    "D5_closed": false
+  },
+  "private_artifacts_published": false
+}
