@@ -1,0 +1,179 @@
+{
+  "schema": "d5.i394.candidate-03-review.v1",
+  "date": "2026-12-08",
+  "base_commit": "68c144d",
+  "reviewed_candidate": "I393_PRIVATE_CANDIDATE_03",
+  "decision": "REPAIR_CONFIRMED_FOR_REVIEWED_SCOPE_NOT_ADMITTED",
+  "repair_disposition": {
+    "F391-01": {
+      "status": "VERIFIED_REPAIRED_FOR_CANDIDATE_03_SCOPE",
+      "canonical_lowercase_names_enforced": true,
+      "implicit_case_folding": false,
+      "terminal_backslash_rejected_before_substitution": true,
+      "context_checked_even_if_unused": true,
+      "historical_case_replay": [
+        {
+          "case": "soft-continuation",
+          "helper": "REJECTED",
+          "referenced": "REJECTED",
+          "unused": "REJECTED"
+        },
+        {
+          "case": "hard-continuation",
+          "helper": "REJECTED",
+          "referenced": "REJECTED",
+          "unused": "REJECTED"
+        },
+        {
+          "case": "case-alias",
+          "helper": "REJECTED",
+          "referenced": "REJECTED",
+          "unused": "REJECTED"
+        }
+      ]
+    },
+    "F389-01": {
+      "status": "PRESERVED_FOR_CURRENT_CANDIDATE_SCOPE",
+      "canonical_text_locators_verified": 7,
+      "capture_pins_and_coordinates_and_links_valid": true,
+      "SQL_roundtrip_executed": false
+    },
+    "F389-03": {
+      "status": "PRESERVED_WITH_INDEPENDENT_INPUTS",
+      "six_entries_reconstruct": true,
+      "resealed_mutation_rejections": 11,
+      "candidate_proof_flags_trusted": false
+    }
+  },
+  "new_findings_in_reviewed_scope": [],
+  "boundary_review": {
+    "negative_cases": [
+      {
+        "case": "soft-continuation",
+        "outcome": "REJECTED"
+      },
+      {
+        "case": "hard-continuation",
+        "outcome": "REJECTED"
+      },
+      {
+        "case": "case-alias",
+        "outcome": "REJECTED"
+      },
+      {
+        "case": "reverse-case-alias",
+        "outcome": "REJECTED"
+      },
+      {
+        "case": "trailing-horizontal-space",
+        "outcome": "REJECTED"
+      },
+      {
+        "case": "CRLF-continuation",
+        "outcome": "REJECTED"
+      },
+      {
+        "case": "literal-terminal-backslash",
+        "outcome": "REJECTED"
+      },
+      {
+        "case": "unrelated-uppercase-name",
+        "outcome": "REJECTED"
+      },
+      {
+        "case": "noncanonical-selector",
+        "outcome": "REJECTED"
+      },
+      {
+        "case": "invalid-initial-hyphen",
+        "outcome": "REJECTED"
+      },
+      {
+        "case": "name-over-limit",
+        "outcome": "REJECTED"
+      },
+      {
+        "case": "duplicate-lowercase",
+        "outcome": "REJECTED"
+      }
+    ],
+    "positive_cases": [
+      {
+        "case": "plain",
+        "outcome": "ACCEPTED_WITH_LITERAL_VALUE_PRESERVED"
+      },
+      {
+        "case": "comment-and-boolean",
+        "outcome": "ACCEPTED_WITH_LITERAL_VALUE_PRESERVED"
+      },
+      {
+        "case": "value-case-plus-internal-backslash",
+        "outcome": "ACCEPTED_WITH_LITERAL_VALUE_PRESERVED"
+      },
+      {
+        "case": "plus-without-continuation",
+        "outcome": "ACCEPTED_WITH_LITERAL_VALUE_PRESERVED"
+      },
+      {
+        "case": "name-at-limit",
+        "outcome": "ACCEPTED_WITH_LITERAL_VALUE_PRESERVED"
+      }
+    ],
+    "negative_count": 12,
+    "positive_count": 5,
+    "historical_cases_included_in_negative_matrix": true,
+    "full_AsciiDoc_or_security_equivalence_claimed": false
+  },
+  "continuity_checks": {
+    "candidate_seal_valid": true,
+    "I389_trusted_basis_preserved": true,
+    "candidate_02_files_preserved": true,
+    "candidate_03_file_preserved": true,
+    "six_entries_identical_to_candidate_02": true,
+    "ledger_and_source_captures_preserved": true,
+    "candidate_02_implicitly_accepted_by_current_validator": false,
+    "new_manifest_approval_inherited": false,
+    "no_cross_document_merge": true
+  },
+  "validation": {
+    "command": "python3 -m unittest testing.D5.test_import_contract testing.D5.test_source_locator testing.D5.test_import_reconstruction -q",
+    "tests_run": 31,
+    "failures": 0,
+    "prior_63_test_suite_reexecuted": false,
+    "private_candidate_result": "RECONSTRUCTED_NOT_ADMITTED",
+    "current_entries": 6,
+    "canonical_text_locators": 7,
+    "historical_helper_rejections": 3,
+    "historical_referenced_reconstruction_rejections": 3,
+    "historical_unused_context_reconstruction_rejections": 3,
+    "boundary_negative_rejections": 12,
+    "boundary_positive_literal_acceptances": 5,
+    "resealed_semantic_and_policy_mutations_rejected": 11,
+    "characterizations_counted_as_new_unit_tests": false
+  },
+  "admission_preconditions": {
+    "technical_review_of_F391_01": "COMPLETED_FOR_THIS_SCOPE",
+    "D2_catalog_and_source_ownership": "NOT_RUN",
+    "project_policy_and_source_profile_adoption": "PENDING",
+    "source_B_original_full_file_or_immutable_revision": "NOT_PROVEN_OBSERVED_FRAGMENT_ONLY",
+    "review_apply_receipt_and_durable_transaction_handler": "NOT_IMPLEMENTED_OR_EXECUTED",
+    "exact_manifest_approval_and_state_preconditions": "PENDING",
+    "Plane_fields_defaults_uniqueness_conditions_and_uncertainty_reconciliation": "NOT_PROVEN",
+    "remote_target_freshness": "I389_SNAPSHOT_NOT_REFRESHED",
+    "read_only_and_no_admission": "PRESERVED"
+  },
+  "effects": {
+    "I389_I391_I393_candidates_changed": false,
+    "ledger_or_source_captures_changed": false,
+    "quota_changes": false,
+    "service_configuration_changes": false,
+    "private_yaml_changes": false,
+    "user_service_requests": 0,
+    "database_requests": 0,
+    "D2_or_Plane_writes": 0,
+    "model_requests": 0,
+    "PJC115_R2_enabled": false,
+    "D5_closed": false
+  },
+  "private_artifacts_published": false
+}
