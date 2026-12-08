@@ -1,0 +1,139 @@
+{
+  "schema": "d5.i403.plane-remote-verification-plan.v1",
+  "status": "PREPARED_NOT_EXECUTED_NOT_ADMITTED",
+  "scope": "FIVE_TECHNICAL_GUARANTEES_FOR_THE_BLOCKED_I401_I402_HANDOFF",
+  "execution": {
+    "enabled": false,
+    "allowed_remote_client_attempts": 0,
+    "transport_request": null,
+    "fixture_creation_authorized": false,
+    "product_intent_dispatch_permitted": false,
+    "automatic_retry_or_fallback": false,
+    "quota_or_configuration_changes_permitted": false,
+    "admission_granted": false
+  },
+  "cases": [
+    {
+      "id": "RG01",
+      "name": "DEPLOYED_CONTRACT_AND_TARGET",
+      "status": "NOT_EXECUTED",
+      "required_evidence": [
+        "Exact instance/workspace/project binding and capture time",
+        "Running release/image or equivalent build fingerprint, relevant deployed code/schema and API family",
+        "Authenticated read scope and exact project/backlog identifiers without recording credentials"
+      ],
+      "scenarios": [
+        "Match configured target against project/state reads and deployment evidence",
+        "Reject another namespace, unbound release or contract drift"
+      ],
+      "pass_requires": "Deployment and target evidence agree; a route, HTTP Allow, OPTIONS response or documentation version alone cannot pass.",
+      "stop_when": "Identity, version, scope or freshness cannot be established; do not select v2 from v1 observations.",
+      "evidence": []
+    },
+    {
+      "id": "RG02",
+      "name": "FIELD_MAPPING_DEFAULTS_AND_PERMISSIONS",
+      "status": "NOT_EXECUTED",
+      "required_evidence": [
+        "Deployed schema and serializer for the five approved fields",
+        "Explicit state/project membership, name limit, HTML handling, correlation fields and defaults",
+        "Observed read/write permissions and effect behavior for a separate authorized synthetic item"
+      ],
+      "scenarios": [
+        "Read deployed contract before preparing any test write",
+        "In a later authorized fixture, read back every sent field and server default",
+        "Exercise wrong-project state, invalid fields and denied write without affecting the six intents"
+      ],
+      "pass_requires": "Exact approved mapping and deployed behavior agree; rejected writes have demonstrated effect classification, not assumed zero effect.",
+      "stop_when": "Fields or defaults are unknown or differ. A state to state_id translation requires a reviewed revised mapping; never silently alter the approved payload.",
+      "evidence": []
+    },
+    {
+      "id": "RG03",
+      "name": "ATOMIC_CREATION_AND_CORRELATION_IDENTITY",
+      "status": "NOT_EXECUTED",
+      "required_evidence": [
+        "Server-side uniqueness/idempotency mechanism covering namespace, external_source and external_id",
+        "Deployed enforcement path and key retention/payload-conflict semantics",
+        "Raw responses and authoritative resulting objects from sequential and independent-writer concurrent cases"
+      ],
+      "scenarios": [
+        "Same key and payload twice returns one stable identity",
+        "Same CREATE request identity and different payload conflicts without overwrite; a later approved update is a separate conditional operation",
+        "Independent writers race on the same creation key: at most one creation commits, without transient committed duplicates or duplicate creation effects",
+        "Lost creation reply reconciles without an unproven second POST; archive/deletion does not silently permit identity reuse"
+      ],
+      "pass_requires": "A deployed atomic mechanism and adversarial observations support one stable identity; a local lock or one successful sequential call is insufficient.",
+      "stop_when": "Only documented v2 upsert or client-local serialization is offered; current v2 docs explicitly describe a concurrent duplicate-creation race.",
+      "evidence": []
+    },
+    {
+      "id": "RG04",
+      "name": "ATOMIC_CONDITIONAL_UPDATE",
+      "status": "NOT_EXECUTED",
+      "required_evidence": [
+        "Resource-bound revision/token and its server-enforced comparison inside the write",
+        "Stale-token rejection with authoritative before/after objects",
+        "Concurrent edit and unrelated-field preservation observations"
+      ],
+      "scenarios": [
+        "Read revision A, another writer edits, then submit A: reject without overwriting",
+        "Two independent updates from one revision cannot both silently commit",
+        "Fresh conditional write changes only approved fields and preserves unrelated fields",
+        "Observe missing/invalid token and moved/archived/deleted resource behavior"
+      ],
+      "pass_requires": "The deployed server atomically enforces the condition. GET plus PATCH, timestamp observation or ETag presence alone cannot pass.",
+      "stop_when": "The condition is ignored or unavailable. Missing If-Match documentation is not proof that no equivalent mechanism exists; leave unproven until investigated.",
+      "evidence": []
+    },
+    {
+      "id": "RG05",
+      "name": "AUTHORITATIVE_LOOKUP_AND_UNKNOWN_OUTCOME",
+      "status": "NOT_EXECUTED",
+      "required_evidence": [
+        "Exact namespace and both correlation filters with validated filter semantics",
+        "Complete pagination, relevant visibility states, permissions and consistency contract",
+        "Lost-reply recovery evidence linking stable remote ID, exact payload and any operation receipt"
+      ],
+      "scenarios": [
+        "Exercise one match, duplicate matches, mismatched payload, incomplete page and rejected access",
+        "Include active, archived, draft and triage visibility as supported by the deployed version",
+        "Handle response loss before/after server commit and ambiguous timeout/429/5xx without blind replay",
+        "Treat empty, delayed or unavailable lookup as UNKNOWN unless authoritative terminal no-effect evidence exists"
+      ],
+      "pass_requires": "Effect identity and payload are confirmed, or terminal no-effect is proven. Absence of a visible item is not proof that an in-flight write cannot later commit.",
+      "stop_when": "Filters are ignored, visibility/pagination is incomplete, duplicates exist or response timing remains uncertain. Do not retry or bind a guessed remote ID.",
+      "evidence": []
+    }
+  ],
+  "evidence_record_template": {
+    "case_id": null,
+    "status": "NOT_EXECUTED",
+    "deployment_fingerprint": null,
+    "namespace_fingerprint": null,
+    "observed_at_utc": null,
+    "mechanism_and_coverage": null,
+    "raw_private_evidence_file": null,
+    "raw_private_evidence_sha256": null,
+    "observations_and_counterexamples": [],
+    "limitations": [],
+    "review_decision": null
+  },
+  "evidence_rules": [
+    "Documentation, synthetic fixtures and live deployment observations are distinct evidence classes.",
+    "Capture same-target evidence and deployed enforcement; finite race tests alone do not prove a universal guarantee.",
+    "Use separate synthetic external identities in an explicitly authorized test scope, never any of the six product identities.",
+    "Record raw bodies, status and relevant version/request markers privately; exclude credential headers and signed URLs.",
+    "Any later test budget, fixture effects and cleanup must be explicit; no reset, deletion, new project, subscription upgrade or configuration change is included here.",
+    "Leave NOT_EXECUTED, UNPROVEN or UNSUPPORTED when appropriate; do not convert lack of evidence into PASS.",
+    "Even verified technical evidence does not authorize dispatch: the I401 approval covers D2 only and the current instruction keeps Plane blocked."
+  ],
+  "official_references": [
+    "https://developers.plane.so/api-reference/issue/list-issues",
+    "https://developers.plane.so/api-reference/issue/add-issue",
+    "https://developers.plane.so/api-reference/v2/work-items/upsert-work-item",
+    "https://developers.plane.so/api-reference/v2/work-items/update-work-item",
+    "https://developers.plane.so/api-reference/v2/work-items/list-work-items"
+  ],
+  "D5_closed": false
+}

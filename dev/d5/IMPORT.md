@@ -94,3 +94,14 @@ python3 -m unittest dev.d5.test_plane_handoff_review dev.d5.test_import_audit te
 A matching packet/receipt and six distinct local correlations do not prove remote
 uniqueness, conditional writes, fresh permissions or uncertain-outcome recovery.
 No remote request, binding, configuration change or unblock is part of I402.
+
+
+## Prepare remote guarantee verification (I403)
+
+[The verification plan](../../docs/design/D5-I403-PLANE-REMOTE-GUARANTEES-VERIFICATION.md)
+and [structured cases](../../testing/D5/PLANE-REMOTE-VERIFICATION-I403.json) specify
+RG01–RG05, required evidence and stop conditions. They are inert preparation, with
+no runner, transport or attempts. The private binding excludes all six product
+identities from future synthetic fixtures. Public v2 documentation is not deployed
+capability evidence; the documented concurrent-upsert race needs explicit treatment.
+No test or product dispatch authorization is granted by this plan.

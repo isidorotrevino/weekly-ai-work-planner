@@ -1,0 +1,58 @@
+{
+  "schema": "d5.i403.plane-remote-verification-preparation.v1",
+  "date": "2026-12-08",
+  "basis_commit": "0cbf2b5",
+  "decision": "FIVE_REMOTE_GUARANTEE_CASES_PREPARED_NOT_EXECUTED_NOT_ADMITTED",
+  "plan": "testing/D5/PLANE-REMOTE-VERIFICATION-I403.json",
+  "case_ids": ["RG01", "RG02", "RG03", "RG04", "RG05"],
+  "prepared_cases": 5,
+  "executed_remote_cases": 0,
+  "technical_guarantees_proven_by_I403": 0,
+  "binding": {
+    "private_packet_prepared": true,
+    "private_packet_mode": "0600",
+    "reviewed_handoff_hash_matches_I402": true,
+    "D2_approved_plan_and_recorded_receipt_match": true,
+    "bound_blocked_intents": 6,
+    "current_private_configuration_matches_prior_observed_target": true,
+    "product_identities_excluded_from_future_fixture_use": true,
+    "deployment_fingerprint_known": false,
+    "evidence_slots_populated": false,
+    "remote_or_D2_snapshot_refreshed": false
+  },
+  "public_documentation_observations": {
+    "official_references_consulted": true,
+    "v2_upsert_documents_concurrent_duplicate_creation_race": true,
+    "v2_list_default_visibility_not_complete_for_archived_items": true,
+    "If_Match_not_found_on_consulted_v2_update_page_is_not_proof_of_no_equivalent_mechanism": true,
+    "private_deployment_version_or_capabilities_inferred_from_docs": false
+  },
+  "validation": {
+    "JSON_structure_cases_and_blocking_invariants": "PASS",
+    "local_links_and_private_binding_consistency": "PASS",
+    "new_unit_tests": 0,
+    "historical_product_tests_reexecuted": false,
+    "runtime_harness": "N/A_DOCUMENTARY_PREPARATION_ONLY",
+    "synthetic_fixture_tests_counted_as_remote_proof": false
+  },
+  "effects": {
+    "configured_Plane_API_requests": 0,
+    "Drive_or_LiteLLM_requests": 0,
+    "D2_reads_or_writes": 0,
+    "remote_fixture_creation_authorized": false,
+    "allowed_remote_client_attempts": 0,
+    "transport_request": null,
+    "Plane_dispatch_permitted": false,
+    "existing_handoff_plan_approval_candidates_and_ledger_changed": false,
+    "private_YAML_or_Compose_changed": false,
+    "quota_or_service_configuration_changes": false,
+    "I122_PJC115_R2_or_E01_E05_admitted": false,
+    "D5_closed": false,
+    "private_content_or_identifiers_published": false
+  },
+  "publication": {
+    "scanner_global_pass": false,
+    "historical_findings_unchanged": 37,
+    "new_scope_findings": 0
+  }
+}

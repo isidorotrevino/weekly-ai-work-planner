@@ -33,6 +33,11 @@ no cambia el alcance aprobado y no convierte un piloto en cierre global.
   Handoff coherente sin hallazgos nuevos en ese alcance, con cero intentos permitidos.
   No se verifica capacidad remota ni se amplía la aprobación I401.
 
+- [I403](D5-I403-PLANE-REMOTE-GUARANTEES-VERIFICATION.md): preparados RG01–RG05
+  con evidencia y criterios concretos, ligados al handoff y sin ejecución. La carrera
+  documentada del upsert v2 impide usarlo como prueba automática de creación atómica.
+  Todas las garantías remotas siguen pendientes y el presupuesto de intentos es cero.
+
 El lote aprobado e importado contiene un proyecto PAUSED, prioridad P2, deferral deshabilitado,
 tres fuentes, seis requisitos DRAFT, siete vínculos y seis intenciones BLOCKED_REVIEW.
 El JSON completo y la aprobación explícita, el recibo y la verificación están fuera
