@@ -14,17 +14,27 @@ def _uuid(value):
 
 
 def resolve_literal_attribute(text, context, name):
-    """Resolve one explicit literal declaration, without an AsciiDoc interpreter."""
+    """Resolve one declaration in a closed flat context, without an interpreter."""
     if (type(text) is not str or type(context) is not str or type(name) is not str
             or not re.fullmatch(r'[A-Za-z0-9_-]+', name)
-            or len(text) > 8192 or len(context) > 65536):
+            or len(text) > 8192 or len(context) > 65536 or '\x00' in text or '\x00' in context):
         raise ValueError('INVALID_ATTRIBUTE_INPUT')
-    declarations = re.findall(r'^:' + re.escape(name) + r':[ \t]*(.*)$', context, re.M)
-    if len(declarations) != 1 or not declarations[0] or re.search(r'[{}\r\n\x00]', declarations[0]):
+    declarations = {}
+    for line in context.splitlines():
+        if not line.strip():
+            continue
+        if line.startswith('//') and not line.startswith('////'):
+            continue
+        match = re.fullmatch(r':([A-Za-z0-9_-]+):[ \t]*(.*)', line)
+        if (match is None or match[1] in declarations
+                or re.search(r'[{}\r\n\x00]', match[2])):
+            raise ValueError('UNSUPPORTED_ATTRIBUTE_CONTEXT')
+        declarations[match[1]] = match[2]
+    if name not in declarations or not declarations[name].strip():
         raise ValueError('UNIQUE_LITERAL_ATTRIBUTE_REQUIRED')
     if '{' + name + '}' not in text:
         raise ValueError('ATTRIBUTE_NOT_REFERENCED')
-    resolved = text.replace('{' + name + '}', declarations[0])
+    resolved = text.replace('{' + name + '}', declarations[name])
     if re.search(r'\{[^{}]+\}', resolved):
         raise ValueError('OTHER_ATTRIBUTES_UNRESOLVED')
     return resolved

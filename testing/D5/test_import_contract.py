@@ -12,7 +12,7 @@ STATE = '44444444-4444-4444-8444-444444444444'
 class ImportContract(unittest.TestCase):
     def test_literal_context_resolution_does_not_mutate_source(self):
         source = 'Keep {party} separate.'
-        context = 'include::unread.adoc[]\n:party: Example party\n'
+        context = '// Flat literal context\n:party: Example party\n'
         self.assertEqual(resolve_literal_attribute(source, context, 'party'),
                          'Keep Example party separate.')
         self.assertEqual(source, 'Keep {party} separate.')
@@ -60,3 +60,19 @@ class ImportContract(unittest.TestCase):
 
     def test_long_titles_are_not_silently_truncated(self):
         with self.assertRaises(ValueError): plane_mirror(REQ, 'x' * 250, 'source', STATE, 'A')
+
+    def test_unsupported_context_is_rejected_without_processing(self):
+        cases = [':party: Example\n:party!:\n', ':party: Example\n:!party:\n',
+                 '////\n:party: Example\n////\n',
+                 'ifdef::absent[]\n:party: Example\nendif::[]\n',
+                 'include::unread.adoc[]\n:party: Example\n',
+                 ':party: Example\n:other: {reference}\n',
+                 ' :party: Example\n', '// invalid\x00comment\n:party: Example\n']
+        for context in cases:
+            with self.subTest(context=context):
+                with self.assertRaises(ValueError):
+                    resolve_literal_attribute('Keep {party}.', context, 'party')
+
+    def test_boolean_other_attributes_and_line_comments_are_literal_only(self):
+        context = '// :party: Ignored\n:flag:\n:party: Example\n'
+        self.assertEqual(resolve_literal_attribute('{party}', context, 'party'), 'Example')
