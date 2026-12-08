@@ -1,0 +1,148 @@
+{
+  "schema": "d5.i389.requirement-import-contract-review.v1",
+  "date": "2026-12-08",
+  "base_commit": "169f87d",
+  "status": "CONCRETE_PRIVATE_CANDIDATE_PREPARED_NOT_ADMITTED",
+  "attribute_context": {
+    "literal_include_and_shared_folder_observed": true,
+    "context_file_bytes": 487,
+    "unique_literal_declaration": true,
+    "normalized_A1_matches_observed_B1": true,
+    "original_source_literal_preserved": true,
+    "historical_build_equivalence_proven": false,
+    "automatic_cross_document_merge": false
+  },
+  "identity_proposal": {
+    "d2_project": "NEW_ISOLATED_PROJECT_PROPOSAL_NOT_EXISTING_BINDING",
+    "project_uuid_reserved": true,
+    "proposed_project_status": "PAUSED",
+    "exists_in_D2_verified": false,
+    "plane_uuid_reused": false,
+    "source_documents": 3,
+    "capture_revision_candidates": 3,
+    "requirements": 6,
+    "requirement_source_links": 7,
+    "key_rule": "DOCUMENT_UUID_COLON_EXPLICIT_SOURCE_ID",
+    "revision_or_line_used_as_persistent_identity": false,
+    "distinct_cross_document_requirements_claimed": false,
+    "ledger_persisted_privately": true
+  },
+  "capture_contract": {
+    "A": "OBSERVED_COMPLETE_SOURCE_BYTES",
+    "B": "OBSERVED_TABLE_FRAGMENT_NOT_ORIGINAL_HTML_FILE",
+    "attribute_context": "OBSERVED_LITERAL_DECLARATION_BYTES",
+    "content_refs": "PROPOSED_CONTENT_ADDRESSED_REFS_NOT_MATERIALIZED_IN_D2",
+    "external_revision_claimed": false,
+    "approved_ingest_profiles_extended": false
+  },
+  "import_contract": {
+    "mode": "CREATE_ONLY_AFTER_ABSENCE_AND_OWNERSHIP_CHECKS",
+    "unit": "ALL_SIX_REQUIREMENTS_AND_SEVEN_SOURCE_LINKS_ONE_LOCAL_TRANSACTION",
+    "review_pin": "FULL_CANONICAL_MANIFEST_SHA256",
+    "replay": "SAME_SCOPE_AND_HASH_RETURNS_ORIGINAL_RECEIPT_DIFFERENT_HASH_CONFLICT",
+    "remote_effect_inside_local_transaction": false,
+    "projection_intent": "DURABLE_IN_SAME_LOCAL_TRANSACTION_BEFORE_ANY_EXTERNAL_DISPATCH",
+    "schema_and_handler_implemented": false,
+    "silent_defaults_or_key_adoption": false,
+    "idempotency_key": [
+      "project_id",
+      "proposal_id"
+    ],
+    "pinned_payload_identity": "manifest_sha256",
+    "receipt_binding_fields": [
+      "project_id",
+      "proposal_id",
+      "manifest_sha256"
+    ],
+    "transaction_members": [
+      "NEW_PROJECT_IF_APPROVED",
+      "SOURCE_DOCUMENTS_AND_CAPTURE_REVISIONS",
+      "SIX_REQUIREMENTS",
+      "SEVEN_REQUIREMENT_SOURCE_LINKS",
+      "COMMAND_RECEIPT",
+      "DURABLE_PROJECTION_INTENTS"
+    ],
+    "commit_outcome_unknown": "QUERY_AUTHORITATIVE_RECEIPT_BY_PROJECT_AND_PROPOSAL_NO_BLIND_REPLAY"
+  },
+  "mandatory_preflight": [
+    "VERIFY_D2_PROJECT_PROPOSAL_OR_REBIND_EXPLICIT_EXISTING_PROJECT",
+    "VERIFY_CANONICAL_DRIVE_FILE_ID_AND_URI_ALIAS_OWNERSHIP",
+    "CHECK_ALL_PROJECT_DOCUMENT_REQUIREMENT_KEYS_AND_IDS_FOR_ABSENCE_OR_EXPLICIT_RECONCILIATION",
+    "REVIEW_EXPERIMENTAL_PROFILES_AND_CAPTURE_GRADES",
+    "VERIFY_CAPTURE_AND_CONTEXT_PINS_BEFORE_APPROVAL_AND_APPLY",
+    "VERIFY_APPROVAL_OF_EXACT_MANIFEST_AND_EXPECTED_DATABASE_STATE",
+    "VERIFY_PLANE_TARGET_AND_STATE_FRESHNESS_WITH_CONDITIONAL_WRITE_AND_CORRELATION_CAPABILITIES",
+    "VERIFY_NATIVE_EXTERNAL_SOURCE_ID_FIELDS_AND_SERVER_DEFAULTS_BEFORE_ANY_CREATE"
+  ],
+  "plane_observation": {
+    "schema": "d5.i389.plane-read.v1",
+    "api_route_family": "v1",
+    "version_claim": "ROUTE_COMPATIBILITY_ONLY_NOT_SERVER_RELEASE",
+    "read_only": true,
+    "requests": [
+      {
+        "operation": "project_detail",
+        "method": "GET",
+        "started_utc": "2026-12-08T12:46:35.989837+00:00",
+        "http_status": 200,
+        "outcome": "JSON_RECEIVED",
+        "id_matches_configured_project": true,
+        "name_present": true
+      },
+      {
+        "operation": "states_first_page",
+        "method": "GET",
+        "started_utc": "2026-12-08T12:46:36.318099+00:00",
+        "http_status": 200,
+        "outcome": "JSON_RECEIVED",
+        "state_count_in_page": 5,
+        "state_groups_observed": [
+          "backlog",
+          "cancelled",
+          "completed",
+          "started",
+          "unstarted"
+        ],
+        "more_pages_reported": false
+      }
+    ],
+    "write_requests": 0
+  },
+  "plane_mapping_candidate": {
+    "internal_type": "REQUIREMENT",
+    "external_type": "WORK_ITEM",
+    "description": "DESCRIPTIVE_MIRROR_NOT_D2_TASK",
+    "fields_whitelist": [
+      "name",
+      "description_html",
+      "state",
+      "external_source",
+      "external_id"
+    ],
+    "names": "REQ_PREFIX_AND_REVIEWED_TITLE_NO_SILENT_TRUNCATION",
+    "description_html": "ESCAPED_SOURCE_TEXT_AND_IDENTITY_CORRELATION",
+    "state": "EXACTLY_ONE_OBSERVED_BACKLOG_STATE",
+    "native_correlation_fields": "DOCUMENTED_NOT_DEPLOYED_VERIFIED",
+    "remote_uniqueness_or_CAS_proven": false,
+    "remote_outcome_unknown": "RECONCILE_BEFORE_RETRY",
+    "write_permitted": false
+  },
+  "offline_validation": {
+    "command": "python3 -m unittest testing.D5.test_import_contract testing.D5.test_source_profile_review testing.D5.test_integration_handoff testing.D5.test_litellm_validation testing.D5.test_project_samples -v",
+    "tests_run": 41,
+    "failures": 0,
+    "network_requests": 0
+  },
+  "private_artifacts_published": false,
+  "effects": {
+    "model_requests": 0,
+    "D2_queries_or_writes": 0,
+    "Plane_write_requests": 0,
+    "quota_changes": false,
+    "service_configuration_changes": false,
+    "private_yaml_changes": false,
+    "D2_or_Plane_project_created": false,
+    "PJC115_R2_enabled": false,
+    "D5_closed": false
+  }
+}
