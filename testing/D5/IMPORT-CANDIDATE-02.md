@@ -20,3 +20,26 @@ python3 -m unittest testing.D5.test_import_contract testing.D5.test_source_locat
 
 These helpers do not extend the approved source profiles. Removing their changes
 reverts the candidate review behavior, without changing historical evidence.
+
+## Whole-candidate reconstruction
+
+`import_reconstruction.reconstruct_candidate` materializes the six-entry revision
+from independently supplied I389 envelope bytes and their trusted file SHA-256,
+three capture byte blobs, attribute name, and the separately observed Plane target
+and backlog state. It never opens a candidate-supplied path. The identity ledger
+comes from the pinned predecessor; no UUIDs are regenerated or external IDs adopted.
+
+`validate_candidate` verifies the envelope digest, decodes all TEXT locators and
+compares the complete canonical manifest with a fresh reconstruction. A candidate
+re-sealed after changing a title, identity, field, target, policy or proof flag still
+fails. Even mutually consistent forged D2/Plane fields fail against the source.
+
+The trusted pin and inputs must not be read from the candidate being validated.
+The target snapshot remains the I389 observation, not proof of freshness or write
+capability. Validation returns `RECONSTRUCTED_NOT_ADMITTED`, never SQL/HTTP or
+permission to apply. Catalogue, profile adoption, approval and remote conditions
+remain separate pending preconditions.
+
+```bash
+python3 -m unittest testing.D5.test_import_reconstruction -v
+```
