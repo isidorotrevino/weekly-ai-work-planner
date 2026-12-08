@@ -1,0 +1,158 @@
+{
+  "schema": "d5.i382-personal-resource-inventory.v1",
+  "date": "2026-12-08",
+  "timezone": "Europe/Madrid",
+  "kind": "DESCRIPTIVE_USER_REPORTED_INVENTORY_NOT_ACTIVE_CONFIGURATION",
+  "provenance": "Current user clarifications in this task; no raw transcript or credentials recorded",
+  "project_context": {
+    "personal_project_user_reported": true,
+    "goal": "Use existing subscriptions and available models efficiently",
+    "context_received": true,
+    "identity_or_preexisting_authority_chain_attested": false,
+    "platform_capacity_or_service_attested": false
+  },
+  "resources": [
+    {
+      "id": "claude-max-reported",
+      "label": "Claude Max",
+      "access_user_reported": [
+        "CLAUDE_DESKTOP"
+      ],
+      "billing_mode_user_reported": "SUBSCRIPTION",
+      "account_identity": null,
+      "shared_usage_group": null,
+      "host": null,
+      "exact_tier_or_multiplier": null,
+      "current_observed_limits": null,
+      "actual_cli_access_verified": false,
+      "automation_admitted": false
+    },
+    {
+      "id": "claude-pro-reported",
+      "label": "Claude Pro",
+      "access_user_reported": [
+        "CLAUDE_DESKTOP"
+      ],
+      "billing_mode_user_reported": "SUBSCRIPTION",
+      "account_identity": null,
+      "shared_usage_group": null,
+      "host": null,
+      "current_observed_limits": null,
+      "actual_cli_access_verified": false,
+      "automation_admitted": false
+    },
+    {
+      "id": "codex-subscription-reported",
+      "label": "Codex",
+      "access_user_reported": [
+        "IDE"
+      ],
+      "billing_mode_user_reported": "SUBSCRIPTION",
+      "exact_plan": null,
+      "account_identity": null,
+      "host": null,
+      "ide_or_extension": null,
+      "current_observed_limits": null,
+      "actual_cli_access_verified": false,
+      "automation_admitted": false
+    },
+    {
+      "id": "litellm-gemma4-reported",
+      "label": "Gemma4",
+      "gateway_user_reported": "LiteLLM",
+      "host_kind_user_reported": "EXTERNAL_SERVER",
+      "access_user_reported": [
+        "OPEN_WEBUI",
+        "API"
+      ],
+      "exact_api_model_alias": "gemma4:31b",
+      "model_version_or_backend": null,
+      "capabilities_or_quality_evidence": null,
+      "effective_billing_or_incremental_cost": null,
+      "current_observed_limits": null,
+      "effective_retry_or_fallback_policy": null,
+      "api_connectivity_and_authentication_verified": false,
+      "automation_admitted": false,
+      "backend_cost_user_reported": "FREE",
+      "effective_cost_verified": false,
+      "proposed_max_output_tokens_for_first_probe": 16
+    },
+    {
+      "id": "litellm-muse-glimmer-reported",
+      "label": "Muse Glimmer",
+      "gateway_user_reported": "LiteLLM",
+      "host_kind_user_reported": "EXTERNAL_SERVER",
+      "access_user_reported": [
+        "OPEN_WEBUI",
+        "API"
+      ],
+      "exact_api_model_alias": "muse-glimmer:30b-q4_K_M",
+      "model_version_or_backend": null,
+      "capabilities_or_quality_evidence": null,
+      "effective_billing_or_incremental_cost": null,
+      "current_observed_limits": null,
+      "effective_retry_or_fallback_policy": null,
+      "api_connectivity_and_authentication_verified": false,
+      "automation_admitted": false,
+      "backend_cost_user_reported": "FREE",
+      "effective_cost_verified": false,
+      "proposed_max_output_tokens_for_first_probe": 16
+    }
+  ],
+  "baseline_preserved": {
+    "unknown_quota_not_unlimited": true,
+    "separate_physical_accounts_dimensions_and_windows": true,
+    "no_extra_capacity_from_multiple_interfaces": true,
+    "approved_70_20_10_allocation_unchanged": true,
+    "no_automatic_paid_fallback_or_additional_spending": true,
+    "no_unverified_model_quality_or_free_backend_assumed": true
+  },
+  "current_effect": {
+    "personal_context_and_access_inventory_received": true,
+    "provider_sessions_or_requests_started": false,
+    "product_or_components_executed": false,
+    "active_configuration_changed": false,
+    "quotas_or_reserves_changed": false,
+    "new_acquisition_cycle_created": false,
+    "PJC115_R2_enabled": false,
+    "D5_closed": false
+  },
+  "proposed_first_probe": {
+    "status": "REVIEW_ONLY_NOT_EXECUTION_AUTHORIZATION",
+    "purpose": "Verify named model route and inspect response/usage shape;not a quality benchmark,quota measurement or resource admission",
+    "requests": [
+      {
+        "model": "gemma4:31b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Return exactly D5_GATEWAY_OK."
+          }
+        ],
+        "max_tokens": 16,
+        "stream": false
+      },
+      {
+        "model": "muse-glimmer:30b-q4_K_M",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Return exactly D5_GATEWAY_OK."
+          }
+        ],
+        "max_tokens": 16,
+        "stream": false
+      }
+    ],
+    "preconditions": [
+      "Separate authorization lifting the current no-product-or-component-execution restriction for these probes only",
+      "Private endpoint/authentication configuration outside Git/chat",
+      "Existing effective proxy retry/fallback/billing policy reviewed;no hidden paid fallback or unbounded retry",
+      "Confirm this server supports the proposed endpoint and request fields"
+    ],
+    "dispatch_policy": "Sequential,one explicitly authorized HTTP request per alias,no client retry,no autonomous fallback;proxy upstream behavior must be known before execution",
+    "unknown_or_timeout": "Record outcome and usage as unknown;do not assume no charge/no execution or retry",
+    "credentials_or_url_embedded": false,
+    "executed": false
+  }
+}
