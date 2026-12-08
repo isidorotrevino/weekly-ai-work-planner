@@ -1,0 +1,88 @@
+{
+  "schema": "d5.i404.plane-readonly-contract-results.v1",
+  "date": "2026-12-08",
+  "basis_commit": "6ceabf9",
+  "decision": "GLOBAL_CLOSURE_NOT_ESTABLISHED_WITH_CURRENT_SCOPE_AND_EVIDENCE",
+  "authorization_scope": "BOUNDED_READ_ONLY_DIAGNOSTICS_DURING_USER_REQUEST_TO_CONTINUE",
+  "I403_mutating_case_execution_or_dispatch_enabled": false,
+  "diagnostics": {
+    "GET_attempts": 8,
+    "captured_responses": 7,
+    "unrecorded_detail_response_due_to_local_formatter_error": 1,
+    "explicit_repeated_detail_read_after_fix": 1,
+    "automatic_HTTP_retries": 0,
+    "instance_status": 200,
+    "self_reported_current_version": "1.4.2",
+    "project_and_states_status": 200,
+    "project_and_backlog_match_I402": true,
+    "documented_v2_schema_status": 404,
+    "candidate_v1_schema_status": 404,
+    "work_item_list_status": 200,
+    "visible_page_rows": 10,
+    "more_pages_reported": true,
+    "visible_rows_with_both_external_correlation_fields": 0,
+    "existing_item_detail_status": 200,
+    "detail_identity_matches_observed_item": true,
+    "exact_seven_selected_read_fields_present": true,
+    "detail_ETag_observed": false,
+    "detail_Last_Modified_observed": false,
+    "TLS_verified_and_redirects_disabled": true,
+    "maximum_response_bytes": 2097152,
+    "socket_timeout_seconds": 30,
+    "absolute_deadline_claimed": false
+  },
+  "candidate_source_review": {
+    "repository": "makeplane/plane",
+    "tag": "v1.4.2",
+    "commit": "5f7d92784c403f76284f0f16718f320221dc7fec",
+    "deployed_image_equivalence_proven": false,
+    "creation_existence_check_precedes_save": true,
+    "reviewed_model_project_lock_covers_sequence": true,
+    "reviewed_model_save_rechecks_external_pair_inside_lock": false,
+    "external_pair_uniqueness_declared_in_reviewed_Meta": false,
+    "all_actual_migrations_and_constraints_examined": false,
+    "version_condition_seen_in_reviewed_PATCH_method": false,
+    "all_middleware_examined": false,
+    "HTML_processing_present_in_candidate_serializer": true,
+    "deployed_atomic_guarantees_proven_absent": false
+  },
+  "case_dispositions": {
+    "RG01": "PARTIAL_TARGET_AND_SELF_REPORTED_RELEASE_ONLY",
+    "RG02": "PARTIAL_READ_FIELDS_AND_CANDIDATE_SERIALIZER_ONLY",
+    "RG03": "UNPROVEN_CHECK_THEN_SAVE_RISK_IN_CANDIDATE_SOURCE",
+    "RG04": "UNPROVEN_NO_METHOD_LEVEL_CONDITION_SEEN_IN_CANDIDATE_SOURCE",
+    "RG05": "PARTIAL_LIST_PAGINATED_NO_CORRELATION_POSITIVE_CONTROL_OR_LOST_REPLY_TEST"
+  },
+  "remote_guarantees_passed": 0,
+  "effects": {
+    "mutating_Plane_API_requests": 0,
+    "product_intent_dispatch_attempts": 0,
+    "D2_reads_or_writes": 0,
+    "quota_or_service_configuration_changes": false,
+    "private_YAML_Compose_or_prior_handoff_plan_approval_changes": false,
+    "existing_Plane_rows_adopted_or_bound": false,
+    "native_write_guarantees_inferred_from_GETs_or_source_tag": false,
+    "I122_PJC115_R2_or_E01_E05_admitted": false,
+    "D5_scope_unilaterally_reduced": false,
+    "D5_closed": false,
+    "private_content_or_identifiers_published": false
+  },
+  "validation": {
+    "private_response_artifacts_and_field_checks": "PASS",
+    "new_unit_tests": 0,
+    "historical_product_campaigns_reexecuted": false,
+    "remote_race_or_stale_write_tests_executed": false,
+    "runtime_harness": "N/A_READ_ONLY_DIAGNOSTICS_AND_STATIC_CANDIDATE_SOURCE_REVIEW"
+  },
+  "publication": {
+    "scanner_global_pass": false,
+    "historical_findings_unchanged": 37,
+    "new_scope_findings": 0
+  },
+  "subsequent_scope_clarification": {
+    "synthetic_fixture_tests_permitted_by_user": true,
+    "six_real_intents_remain_blocked": true,
+    "fixture_execution_included_in_I404": false,
+    "quota_or_configuration_change_authorized": false
+  }
+}

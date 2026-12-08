@@ -38,6 +38,11 @@ no cambia el alcance aprobado y no convierte un piloto en cierre global.
   documentada del upsert v2 impide usarlo como prueba automática de creación atómica.
   Todas las garantías remotas siguen pendientes y el presupuesto de intentos es cero.
 
+- [I404](D5-I404-PLANE-READONLY-CLOSURE-BOUNDARY.md): ocho GET, siete respuestas
+  conservadas; versión declarada 1.4.2, proyecto/backlog y campos de lectura cotejados.
+  Ninguna garantía remota obtiene PASS. El código oficial candidato señala riesgos
+  que requieren evidencia adicional; se registra la frontera de cierre real, sin envíos.
+
 El lote aprobado e importado contiene un proyecto PAUSED, prioridad P2, deferral deshabilitado,
 tres fuentes, seis requisitos DRAFT, siete vínculos y seis intenciones BLOCKED_REVIEW.
 El JSON completo y la aprobación explícita, el recibo y la verificación están fuera
