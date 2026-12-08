@@ -1,0 +1,152 @@
+{
+  "schema": "d5.i383.litellm-smoke.v1",
+  "scope": "TWO_AUTHORIZED_SYNTHETIC_CLIENT_REQUESTS",
+  "policy_evidence": {
+    "source": "USER_SCREENSHOT_AND_EXPLICIT_CONFIRMATION",
+    "global_num_retries": 2,
+    "global_fallbacks_user_confirmed": [],
+    "user_reported_free_backends": true,
+    "key_or_team_overrides_independently_verified": false,
+    "config_list_http_status": 403,
+    "key_info_http_status": 403,
+    "stale_private_yaml_num_retries": 10,
+    "server_configuration_changed": false
+  },
+  "client_policy": {
+    "attempts_per_model": 1,
+    "sequential": true,
+    "retry": false,
+    "fallback": false,
+    "timeout_seconds": 30,
+    "max_response_bytes": 65536,
+    "tls_verified": true,
+    "follow_redirects": false
+  },
+  "requests": [
+    {
+      "requested_model": "gemma4:31b",
+      "request_body": {
+        "model": "gemma4:31b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Return exactly D5_GATEWAY_OK."
+          }
+        ],
+        "max_tokens": 16,
+        "stream": false
+      },
+      "started_utc": "2026-12-08T11:51:52.101367+00:00",
+      "client_attempts": 1,
+      "outcome": "HTTP_JSON_RESPONSE",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 290,
+        "total_tokens": 306
+      },
+      "billing_cost_verified": false,
+      "http_status": 200,
+      "response_bytes": 354,
+      "response_sha256": "cb80c7ac41735f342f19081af578391ef53c0151fd232e4627947582d1ffa88f",
+      "returned_model_matches_requested": true,
+      "choices_count": 1,
+      "assistant_content_is_string": true,
+      "exact_expected_content": false,
+      "trimmed_expected_content": false,
+      "content_characters": 0,
+      "finish_reason": "length",
+      "observed_numeric_routing_headers": {
+        "X-Litellm-Attempted-Fallbacks": 0.0,
+        "X-Litellm-Attempted-Retries": 0.0
+      },
+      "elapsed_seconds": 3.089,
+      "finished_utc": "2026-12-08T11:51:55.191191+00:00"
+    },
+    {
+      "requested_model": "muse-glimmer:30b-q4_K_M",
+      "request_body": {
+        "model": "muse-glimmer:30b-q4_K_M",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Return exactly D5_GATEWAY_OK."
+          }
+        ],
+        "max_tokens": 16,
+        "stream": false
+      },
+      "started_utc": "2026-12-08T11:51:55.192770+00:00",
+      "client_attempts": 1,
+      "outcome": "HTTP_JSON_RESPONSE",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 289,
+        "total_tokens": 305
+      },
+      "billing_cost_verified": false,
+      "http_status": 200,
+      "response_bytes": 374,
+      "response_sha256": "bb58868691a26c828ccc4ad9a37483040626f4ea82a7fcbc1a592293b92bb6ab",
+      "returned_model_matches_requested": true,
+      "choices_count": 1,
+      "assistant_content_is_string": true,
+      "exact_expected_content": false,
+      "trimmed_expected_content": false,
+      "content_characters": 0,
+      "finish_reason": "length",
+      "observed_numeric_routing_headers": {
+        "X-Litellm-Attempted-Fallbacks": 0.0,
+        "X-Litellm-Attempted-Retries": 0.0
+      },
+      "elapsed_seconds": 2.724,
+      "finished_utc": "2026-12-08T11:51:57.917723+00:00"
+    }
+  ],
+  "D5_closed": false,
+  "PJC115_R2_enabled": false,
+  "quotas_changed": false,
+  "decision": {
+    "connectivity_and_named_route": "OBSERVED_FOR_BOTH_REQUESTS",
+    "expected_text_check": "FAILED_FOR_BOTH_REQUESTS",
+    "visible_content": "EMPTY_FOR_BOTH_REQUESTS",
+    "output_budget": "EXHAUSTED_16_TOKENS_FOR_BOTH_REQUESTS",
+    "cause_of_empty_content": "NOT_ESTABLISHED",
+    "backend_cost": "USER_REPORTED_FREE_NOT_INDEPENDENTLY_VERIFIED",
+    "effective_policy": "GLOBAL_USER_CONFIRMED_NOT_ADMIN_VERIFIED;NO_RETRIES_OR_FALLBACKS_REPORTED_FOR_THESE_TWO_CALLS",
+    "capacity_quality_and_general_admission": "NOT_ESTABLISHED",
+    "G04": "PARTIAL_REAL_API_EVIDENCE_ONLY",
+    "G01_G02_G03_G05_G06_G07": "NOT_CLOSED_BY_THIS_PROBE",
+    "I122": "IMPLEMENTED_NOT_ADMITTED",
+    "additional_requests_executed": false
+  },
+  "next_probe_candidate": {
+    "status": "NOT_AUTHORIZED_NOT_EXECUTED",
+    "reason": "Test whether a larger per-request output budget permits visible text; not a verified remedy or server quota change",
+    "requests": [
+      {
+        "model": "gemma4:31b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Return exactly D5_GATEWAY_OK."
+          }
+        ],
+        "max_tokens": 128,
+        "stream": false
+      },
+      {
+        "model": "muse-glimmer:30b-q4_K_M",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Return exactly D5_GATEWAY_OK."
+          }
+        ],
+        "max_tokens": 128,
+        "stream": false
+      }
+    ],
+    "dispatch": "ONE_SEQUENTIAL_CLIENT_ATTEMPT_PER_ALIAS_NO_CLIENT_RETRY_OR_FALLBACK",
+    "stop": "Record failure or timeout without another attempt; no automatic budget escalation"
+  }
+}
