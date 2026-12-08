@@ -1,0 +1,70 @@
+{
+  "schema": "d5.i396.integration-database.v1",
+  "date": "2026-12-08",
+  "authorization": "USER_REQUEST_CREATE_POSTGRESQL_WITH_DOCKER_COMPOSE",
+  "decision": "NEW_DEVELOPMENT_TARGET_CATALOG_VERIFIED_NOT_ADMITTED",
+  "target": {
+    "compose_project": "wap-d5-integration",
+    "database": "planner_d5",
+    "schema": "public",
+    "postgresql": "18.6",
+    "migration_versions": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    "migration_hashes_verified_on_second_up": true,
+    "initializer_is_flyway": false,
+    "persistent_named_volume": true,
+    "network_mode": "none",
+    "published_ports": [],
+    "historical_or_production_catalog_claimed": false
+  },
+  "candidate_03_inspection": {
+    "prepared_I395_SQL_executed": true,
+    "reader": "d5_catalog_reader",
+    "read_only": true,
+    "isolation": "repeatable read",
+    "fully_visible_base_tables_without_RLS": 6,
+    "validated_relevant_constraints": 6,
+    "source_global_type_uri_uniqueness": true,
+    "requirement_document_revision_project_FKs": true,
+    "namespace_binding_uniqueness": true,
+    "reader_write_denied": true,
+    "counts": {
+      "projects": 0,
+      "source_documents": 0,
+      "source_revisions": 0,
+      "requirements": 0,
+      "requirement_sources": 0,
+      "external_bindings": 0
+    },
+    "meaning": "NO_PREEXISTING_COLLISION_IN_THIS_NEW_TARGET_SNAPSHOT",
+    "external_Drive_ownership_or_alias_policy_proven": false,
+    "candidate_or_original_ledger_modified": false,
+    "apply_must_recheck_atomically": true
+  },
+  "business_counts": {"resources": 0, "capacity_accounts": 0, "operations": 0, "tasks": 0},
+  "validation": {
+    "unit_tests": 8,
+    "unit_failures": 0,
+    "live_initialization": "PASS",
+    "live_hash_checked_replay": "PASS",
+    "live_read_only_catalogue": "PASS",
+    "live_reader_write_denial": "PASS"
+  },
+  "effects": {
+    "new_database_and_reader_created": true,
+    "new_local_compose_configuration_created": true,
+    "existing_service_configuration_changed": false,
+    "private_yaml_changed": false,
+    "provider_quotas_changed": false,
+    "business_data_imported": false,
+    "Plane_writes": 0,
+    "PJC115_R2_enabled": false,
+    "D5_closed": false
+  },
+  "remaining": [
+    "REVIEWED_ATOMIC_IMPORT_HANDLER_AND_DURABLE_RECEIPT_INTENTS",
+    "SOURCE_PROFILE_AND_EXACT_MANIFEST_APPROVAL",
+    "PLANE_WRITE_SCOPE_REMOTE_CONDITIONS_AND_UNKNOWN_RECONCILIATION",
+    "GLOBAL_D5_ACCEPTANCE_AND_INTEGRATED_EVIDENCE"
+  ],
+  "private_artifacts_published": false
+}

@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Explicit development integration target; not the historical synthetic lab.
+name: wap-d5-integration
+services:
+  db:
+    image: postgres@sha256:1267c7e692de235fda2a50dbcdbcbca4672ea6a0298576a6bd9d07cafc319b32
+    pull_policy: never
+    network_mode: none
+    restart: "no"
+    environment:
+      POSTGRES_DB: planner_d5
+      POSTGRES_USER: d5_owner
+      POSTGRES_PASSWORD_FILE: /run/secrets/database_password
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256 --auth-local=trust
+    secrets: [database_password]
+    volumes:
+      - database:/var/lib/postgresql
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: [CMD, pg_isready, -U, d5_owner, -d, planner_d5]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+volumes:
+  database:
+secrets:
+  database_password:
+    file: ${D5_PASSWORD_FILE:?use database.py up}
