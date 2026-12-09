@@ -1,0 +1,83 @@
+{
+  "schema": "d5.i413.candidate-01-review.v1",
+  "date": "2026-12-09",
+  "base_commit": "4d145ba",
+  "candidate": "PCC407-DB-CANDIDATE-01",
+  "decision": "REQUEST_CHANGES_NOT_ADMITTED",
+  "reviewed_artifact_sha256": {
+    "dev/d5/plane_patch/001_concurrency.sql": "ef1917558566f34aa19639c7ba1cf8aa3b6bee368cdb41a31e7ae72144805f68",
+    "dev/d5/plane_patch/test_postgres.py": "abcf74bb382c0fa179632116307af4e1a538d06c593e07e6662d95b5269abf34",
+    "dev/d5/plane_patch/README.md": "c287d3c29e758b15d36112cb22cbbdaa13508c65740cd4802347ec040757b5f9",
+    "docs/validation/D5-I412-plane-database-patch.json": "f2147e4ec9d77d3a94f525a0c3e8c6086fa0d2f677ab4cac0fad1540e96f57c9"
+  },
+  "findings": [
+    {
+      "id": "F412-01",
+      "priority": "P1",
+      "status": "OPEN",
+      "subject": "REJECTED_CREATION_CAN_CONSOLIDATE_LEGACY_OR_FOREIGN_IDENTITY",
+      "CE01": {
+        "matching_namespace": {
+          "rejection_committed": true,
+          "identity_rows": 1,
+          "later_alias_status": 200,
+          "later_legacy_mutation_accepted": true
+        },
+        "foreign_namespace": {
+          "rejection_committed": true,
+          "identity_rows": 1,
+          "later_alias_status": 200,
+          "later_mutation_accepted": false
+        }
+      }
+    },
+    {
+      "id": "F412-02",
+      "priority": "P2",
+      "status": "OPEN",
+      "subject": "PERMANENT_TOMBSTONE_LEAKS_OUTSIDE_PROTECTED_SCOPE",
+      "CE02": {
+        "unprotected_restore_rejected": true,
+        "reason": "PCC407_TOMBSTONE_PERMANENT"
+      }
+    },
+    {
+      "id": "F412-03",
+      "priority": "P2",
+      "status": "OPEN",
+      "subject": "PRIVILEGE_ORACLE_ACCEPTS_NOT_NULL_REJECTION",
+      "CE03": {
+        "fixture_only_SELECT_INSERT_mutant": true,
+        "unmodified_original_test_still_passes": true,
+        "valid_receipt_commits_as_plane_in_mutant": true,
+        "actual_candidate_privilege_bypass_claimed": false
+      }
+    }
+  ],
+  "validation": {
+    "command": "PCC407_PG_IMAGE=postgres:16 python3 -m unittest dev.d5.plane_patch.test_review_i413 -q",
+    "local_PostgreSQL": "16.15",
+    "executed_review_tests": 3,
+    "expected_failures": 3,
+    "observed_CE_records_checked": true,
+    "original_13_test_campaign_reexecuted": false,
+    "targeted_original_test_called_inside_CE03": true,
+    "original_candidate_bytes_unchanged": true,
+    "JSON_links_whitespace": "PASS"
+  },
+  "effects": {
+    "Plane_D2_Drive_provider_requests": 0,
+    "remote_schema_roles_or_business_writes": 0,
+    "six_product_dispatches": 0,
+    "six_intents_remain_blocked": true,
+    "existing_service_configuration_or_quotas_changed": false,
+    "I122_PJC115_R2_E01_E05_admitted": false,
+    "D5_closed": false
+  },
+  "publication": {
+    "scanner_global_pass": false,
+    "historical_findings_unchanged": 37,
+    "new_scope_findings": 0
+  },
+  "next_step": "I414_PREPARE_SEPARATE_CANDIDATE_FIXING_F412_01_02_03"
+}

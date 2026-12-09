@@ -82,6 +82,11 @@ no cambia el alcance aprobado y no convierte un piloto en cierre global.
   revisión, recibos y outbox. No se instala; faltan adaptador nativo/HTTP, backfill
   revisado, compatibilidad de escritores y ensayo sobre el backend exacto 16.16.
 
+- [I413](D5-I413-PCC407-DB-CANDIDATE-01-REVIEW.md): REQUEST_CHANGES para la
+  candidata SQL. F412-01 reproduce identidades persistidas tras rechazo; F412-02,
+  restauraciones no protegidas bloqueadas; F412-03, un test de permisos que no
+  detecta un grant incorrecto. Tres contraejemplos locales, sin modificar la candidata.
+
 El lote aprobado e importado contiene un proyecto PAUSED, prioridad P2, deferral deshabilitado,
 tres fuentes, seis requisitos DRAFT, siete vínculos y seis intenciones BLOCKED_REVIEW.
 El JSON completo y la aprobación explícita, el recibo y la verificación están fuera
