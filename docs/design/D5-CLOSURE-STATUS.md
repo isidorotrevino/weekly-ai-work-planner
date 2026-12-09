@@ -60,6 +60,11 @@ no cambia el alcance aprobado y no convierte un piloto en cierre global.
   F407-02, la representación estable del token. Se conserva la dirección del
   diseño, sin dar por implementadas sus garantías ni ejecutar los doce casos.
 
+- [I409](D5-I409-PCC407-02-RECEIPTS-AND-TOKENS.md): PCC407-02 precisa el orden
+  y terminalización de recibos y aporta núcleo local de token con siete tests.
+  Distingue token de aplicación de ETag HTTP. No implementa persistencia remota,
+  no verifica todos los escritores y no habilita ninguna intención real.
+
 El lote aprobado e importado contiene un proyecto PAUSED, prioridad P2, deferral deshabilitado,
 tres fuentes, seis requisitos DRAFT, siete vínculos y seis intenciones BLOCKED_REVIEW.
 El JSON completo y la aprobación explícita, el recibo y la verificación están fuera

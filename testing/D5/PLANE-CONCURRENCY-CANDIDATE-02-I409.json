@@ -1,0 +1,63 @@
+{
+  "schema": "d5.i409.pcc407-02.v1",
+  "date": "2026-12-09",
+  "candidate": "PCC407-SERVER-TX-02",
+  "supersedes_contract_rules_of": "PCC407-SERVER-TX-01",
+  "basis_commit": "e7121f2",
+  "status": "LOCAL_PROTOCOL_CORE_TESTED_REMOTE_BACKEND_NOT_IMPLEMENTED",
+  "normative_document": "docs/design/D5-I409-PCC407-02-RECEIPTS-AND-TOKENS.md",
+  "local_core": "dev/d5/plane_revision_contract.py",
+  "execution": {
+    "remote_attempts_permitted_by_this_artifact": 0,
+    "product_dispatch_permitted": false,
+    "six_real_intents_remain_blocked": true,
+    "quota_or_configuration_change_permitted": false,
+    "admission_granted": false
+  },
+  "repair_scope": {
+    "F407-01": "NORMATIVE_BRANCH_ORDER_AND_TERMINALIZATION_SPECIFIED_NOT_DATABASE_VERIFIED",
+    "F407-02": "EXACT_PROJECTION_AND_APPLICATION_TOKEN_LOCALLY_IMPLEMENTED_NOT_SERVER_ENFORCED"
+  },
+  "token_transport": {
+    "expected_request_field": "expected_revision_token",
+    "response_field": "revision_token",
+    "HTTP_ETag_or_If_Match_claimed": false,
+    "snapshot_schema": "projection_in_local_core",
+    "canonicalization": "strict_UTF8_literal_Unicode_sorted_object_keys_preserved_array_order_no_floats_no_duplicate_keys",
+    "set_relations_sorted_by_canonical_UUID": [
+      "labels",
+      "assignees"
+    ]
+  },
+  "receipt_contract": {
+    "current_authorization_precedes_receipt_disclosure": true,
+    "replay_precedes_mutable_domain_validation": true,
+    "new_alias_operation_has_own_terminal_receipt": true,
+    "rejected_domain_operation_has_terminal_receipt": true,
+    "uncanonicalizable_envelope_has_receipt": false,
+    "original_receipt_mutated_on_UUID_conflict": false,
+    "rollback_or_empty_lookup_implies_client_no_effect": false,
+    "automatic_network_retry": false
+  },
+  "additional_required_cases": {
+    "R01": "Lost reply to recorded rejection resolves by operation UUID",
+    "R02": "New alias UUID resolves to own terminal receipt referencing original CREATE",
+    "R03": "Exact replay after domain change returns original historical receipt with current authorization",
+    "R04": "Set enumeration preserves token; every projected field, namespace, ID or revision change invalidates it",
+    "R05": "Ambiguous envelope creates no reservation; canonizable invalid domain creates terminal rejection",
+    "R06": "Foreign, missing or malformed token handled by new terminal receipt without mutation"
+  },
+  "validation": {
+    "local_unit_tests_passed": 7,
+    "remote_T01_T12_status": "NOT_EXECUTED",
+    "new_receipt_R01_R03_R05_R06_database_cases": "NOT_EXECUTED",
+    "R04_local_token_vectors": "PASS",
+    "all_writer_revision_enforcement_verified": false
+  },
+  "effects": {
+    "Plane_D2_Drive_provider_requests": 0,
+    "configuration_or_quotas_changed": false,
+    "D5_closed": false
+  },
+  "next_step": "SCOPED_REVIEW_THEN_BIND_REAL_BACKEND_B1_B3"
+}
