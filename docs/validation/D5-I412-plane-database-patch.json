@@ -1,0 +1,79 @@
+{
+  "schema": "d5.i412.plane-database-patch-candidate.v1",
+  "date": "2026-12-09",
+  "base_commit": "2b8e8dd",
+  "candidate": "PCC407-DB-CANDIDATE-01",
+  "protocol_basis": "PCC407-SERVER-TX-02",
+  "decision": "DATABASE_PATCH_PREPARED_AND_LOCALLY_TESTED_NOT_INSTALLABLE_FULL_BACKEND_NOT_ADMITTED",
+  "artifact_sha256": {
+    "dev/d5/plane_patch/001_concurrency.sql": "ef1917558566f34aa19639c7ba1cf8aa3b6bee368cdb41a31e7ae72144805f68",
+    "dev/d5/plane_patch/test_postgres.py": "abcf74bb382c0fa179632116307af4e1a538d06c593e07e6662d95b5269abf34",
+    "dev/d5/plane_patch/README.md": "c287d3c29e758b15d36112cb22cbbdaa13508c65740cd4802347ec040757b5f9"
+  },
+  "prepared_changes": [
+    "REJECT_INVALID_OR_DUPLICATE_EXISTING_IDENTITIES_AND_PRIVILEGED_APPLICATION_MEMBERSHIP",
+    "EXTERNAL_PAIR_UNIQUE_INDEX_INCLUDING_SOFT_DELETED_ROWS",
+    "NONLOGIN_OWNER_EXECUTOR_AND_PROPOSED_OWNERSHIP_TRANSFER",
+    "MANAGED_REVISION_PER_PROTECTED_OPERATION",
+    "PERMANENT_IDENTITY_AND_IMMUTABLE_TERMINAL_RECEIPTS",
+    "DEFERRED_PENDING_RECEIPT_REJECTION",
+    "DIRECT_FK_AND_PARENT_POINTER_GUARDS",
+    "ATOMIC_OUTBOX_INSERTION_WITH_SUCCESSFUL_EFFECT"
+  ],
+  "validation": {
+    "final_command": "PCC407_PG_IMAGE=postgres:16 python3 -m unittest dev.d5.plane_patch.test_postgres -q",
+    "final_passed_tests": 13,
+    "final_local_PostgreSQL": "16.15",
+    "actual_server_PostgreSQL": "16.16",
+    "exact_target_version_tested": false,
+    "fixture": "THREE_MINIMAL_TABLES_MATCHING_RELEVANT_COLUMNS_AND_FK_SHAPE_NOT_ALL_VENDOR_MIGRATIONS",
+    "test_names": [
+      "test_preflight_rejects_all_partial_or_empty_identity_shapes",
+      "test_preflight_refuses_privileged_application_membership",
+      "test_role_boundary_and_legacy_protected_write",
+      "test_unprotected_writes_still_work_and_revision_is_managed",
+      "test_receipt_replay_alias_and_terminal_rejection",
+      "test_no_pending_receipt_or_effect_can_commit",
+      "test_revision_and_relation_share_one_operation_and_outbox",
+      "test_independent_creators_share_one_identity",
+      "test_independent_conflicting_creates_never_overwrite",
+      "test_independent_stale_updates_cannot_both_commit",
+      "test_parent_pointer_cannot_bypass_protected_root",
+      "test_closed_context_cannot_authorize_another_write",
+      "test_tombstone_and_closed_operation_are_permanent"
+    ],
+    "independent_creator_races": true,
+    "independent_revision_race": true,
+    "privilege_tests_use_real_nonprivileged_session": true,
+    "new_fixture_network": "none",
+    "new_fixture_TCP_ports": [],
+    "existing_D2_or_Plane_database_used_by_tests": false,
+    "temporary_cluster_container_cleanup_completed": true
+  },
+  "unimplemented_or_unverified": [
+    "NATIVE_HTTP_ADAPTER_AUTHORIZATION_AND_ERROR_MAPPING",
+    "FULL_APPLICATION_TOKEN_COMPARISON_IN_SERVER_ROUTE",
+    "NATIVE_SERIALIZER_DEFAULTS_HTML_AND_SAME_CONNECTION_ROUTING",
+    "MUTABLE_PERMISSION_PROJECT_STATE_DEPENDENCY_LOCKS",
+    "REVIEWED_EXISTING_IDENTITY_BACKFILL",
+    "ALL_UI_WORKER_IMPORT_AND_OTHER_WRITER_COMPATIBILITY",
+    "OUTBOX_CONSUMER_DEDUPLICATION_AND_RETENTION_CAPACITY",
+    "EXACT_BUILD_SCHEMA_NATIVE_BACKEND_AND_RECOVERY_FAILPOINT_CAMPAIGN"
+  ],
+  "effects": {
+    "migration_applied_to_Plane": false,
+    "remote_DDL_DML_ownership_or_role_changes": 0,
+    "six_product_intent_dispatches": 0,
+    "six_intents_remain_blocked": true,
+    "existing_service_configuration_or_quotas_changed": false,
+    "I122_PJC115_R2_E01_E05_admitted": false,
+    "D5_closed": false
+  },
+  "publication": {
+    "scanner_global_pass": false,
+    "historical_findings_unchanged": 37,
+    "new_scope_findings": 0
+  },
+  "review_unit": "HIGH_RISK_SQL_AND_ITS_EXECUTABLE_TESTS_TOGETHER_EXCEEDS_400_LINE_PREFERENCE",
+  "next_step": "REVIEW_DATABASE_CANDIDATE_AND_IMPLEMENT_NATIVE_SERVER_ADAPTER_BEFORE_DEPLOYMENT_REVIEW"
+}

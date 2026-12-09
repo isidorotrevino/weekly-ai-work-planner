@@ -76,6 +76,12 @@ no cambia el alcance aprobado y no convierte un piloto en cierre global.
   Se identifican 22 tablas referenciantes contando la autorreferencia. No se
   altera el servidor ni se declara completo el binding o la cobertura de escritores.
 
+- [I412](../../dev/d5/plane_patch/README.md): candidata de capa SQL
+  PCC407-DB-CANDIDATE-01 preparada, con [resultado](../validation/D5-I412-plane-database-patch.json)
+  de 13 pruebas en PostgreSQL 16.15 aislado. Aporta unicidad, guardas de escritura,
+  revisión, recibos y outbox. No se instala; faltan adaptador nativo/HTTP, backfill
+  revisado, compatibilidad de escritores y ensayo sobre el backend exacto 16.16.
+
 El lote aprobado e importado contiene un proyecto PAUSED, prioridad P2, deferral deshabilitado,
 tres fuentes, seis requisitos DRAFT, siete vínculos y seis intenciones BLOCKED_REVIEW.
 El JSON completo y la aprobación explícita, el recibo y la verificación están fuera
