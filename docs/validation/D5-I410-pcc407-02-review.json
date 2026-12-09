@@ -1,0 +1,73 @@
+{
+  "schema": "d5.i410.pcc407-02-scoped-review.v1",
+  "date": "2026-12-09",
+  "base_commit": "3f8916c",
+  "candidate": "PCC407-SERVER-TX-02",
+  "decision": "REPAIRS_CONFIRMED_AT_CONTRACT_AND_LOCAL_CORE_SCOPE_NOT_ADMITTED",
+  "reviewed_artifact_sha256": {
+    "dev/d5/plane_revision_contract.py": "f900a744205c43ca7baa45da99eff6b2bbf0a379fb41aeb92cdbf9e34e9711fe",
+    "dev/d5/test_plane_revision_contract.py": "7357d6c0e0354eed30789761c0973638c4ed2cd3cc051f335899cb63d96014b3",
+    "docs/design/D5-I409-PCC407-02-RECEIPTS-AND-TOKENS.md": "d24f15714602c7c950fd5b4dfa2a95523cfac1a26c85f1b99f90cf58ad491094",
+    "testing/D5/PLANE-CONCURRENCY-CANDIDATE-02-I409.json": "e38a3156f13aee571eac4722dccd70c8dc0e749e5f97d6a3cbe59d5a00d34f7f"
+  },
+  "findings": {
+    "F407-01": {
+      "disposition": "REPAIRED_IN_NORMATIVE_SPECIFICATION",
+      "checks": [
+        "ENVELOPE_AND_DOMAIN_VALIDATION_SEPARATED",
+        "CURRENT_AUTHORIZATION_PRECEDES_DISCLOSURE",
+        "REPLAY_PRECEDES_MUTABLE_DOMAIN_VALIDATION",
+        "TERMINAL_RECEIPT_REQUIRED_FOR_NEW_ALIAS_AND_DOMAIN_REJECTION",
+        "UUID_CONFLICT_CANNOT_OVERWRITE_OLD_RECEIPT",
+        "ROLLBACK_AND_EMPTY_LOOKUP_REMAIN_UNKNOWN"
+      ],
+      "database_implementation_verified": false
+    },
+    "F407-02": {
+      "disposition": "REPAIRED_IN_SPECIFICATION_AND_OFFLINE_CORE",
+      "checks": [
+        "EXACT_TYPED_SNAPSHOT_PROJECTION",
+        "STABLE_SET_ORDERING_WITHOUT_INPUT_MUTATION",
+        "REQUEST_LIST_AND_LITERAL_HTML_ORDER_PRESERVED",
+        "VERSION_NAMESPACE_RESOURCE_REVISION_BOUND_TOKEN",
+        "APPLICATION_TOKEN_NOT_HTTP_ETAG",
+        "PINNED_PROTOCOL_VECTOR"
+      ],
+      "server_enforcement_verified": false
+    }
+  },
+  "new_findings": [],
+  "validation": {
+    "local_unit_tests_passed_in_I409": 7,
+    "additional_test_runs_for_I410": 0,
+    "reviewed_artifacts_unchanged": true,
+    "JSON_links_flags_whitespace": "PASS",
+    "receipt_database_and_all_writer_tests_executed": false
+  },
+  "remaining_material_obligations": [
+    "BIND_ACTUAL_PLANE_BACKEND_AND_SCHEMA",
+    "IMPLEMENT_SAME_DB_TRANSACTION_AND_PERMISSIONS",
+    "COVER_ALL_WRITERS_AND_MUTABLE_DEPENDENCIES",
+    "TEST_INDEPENDENT_WRITERS_FAILPOINTS_AND_RECOVERY",
+    "REVIEW_DEPLOYMENT_AND_CAPACITY_BEFORE_INSTALLATION",
+    "RESOLVE_OTHER_GLOBAL_D5_GAPS"
+  ],
+  "effects": {
+    "Plane_D2_Drive_provider_requests": 0,
+    "six_product_intent_dispatches": 0,
+    "six_intents_remain_blocked": true,
+    "configuration_or_quotas_changed": false,
+    "I122_PJC115_R2_E01_E05_admitted": false,
+    "D5_closed": false
+  },
+  "publication": {
+    "scanner_global_pass": false,
+    "historical_findings_unchanged": 37,
+    "new_scope_findings": 0
+  },
+  "user_context": {
+    "user_reports_administrating_Plane_server": true,
+    "administration_method_or_private_configuration_location": "AWAITING_USER_REPLY",
+    "credentials_requested": false
+  }
+}

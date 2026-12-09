@@ -65,6 +65,11 @@ no cambia el alcance aprobado y no convierte un piloto en cierre global.
   Distingue token de aplicación de ETag HTTP. No implementa persistencia remota,
   no verifica todos los escritores y no habilita ninguna intención real.
 
+- [I410](D5-I410-PCC407-02-SCOPED-REVIEW.md): reparaciones confirmadas en sus
+  límites de especificación/núcleo local, sin nuevos hallazgos. Falta integrar y
+  comprobar el backend real. El usuario confirma que administra Plane; está
+  pendiente identificar su vía de administración, sin solicitar credenciales.
+
 El lote aprobado e importado contiene un proyecto PAUSED, prioridad P2, deferral deshabilitado,
 tres fuentes, seis requisitos DRAFT, siete vínculos y seis intenciones BLOCKED_REVIEW.
 El JSON completo y la aprobación explícita, el recibo y la verificación están fuera
