@@ -55,6 +55,11 @@ no cambia el alcance aprobado y no convierte un piloto en cierre global.
   atómico y outbox. Define unidades B1–B5 y doce pruebas pendientes. Es diseño sin
   implementar/desplegar; no repara retrospectivamente I406 ni admite G03 o D5.
 
+- [I408](D5-I408-PCC407-CONCURRENCY-RECOVERY-REVIEW.md): REQUEST_CHANGES para
+  PCC407-SERVER-TX-01. F407-01 exige cerrar el orden/finalización de recibos;
+  F407-02, la representación estable del token. Se conserva la dirección del
+  diseño, sin dar por implementadas sus garantías ni ejecutar los doce casos.
+
 El lote aprobado e importado contiene un proyecto PAUSED, prioridad P2, deferral deshabilitado,
 tres fuentes, seis requisitos DRAFT, siete vínculos y seis intenciones BLOCKED_REVIEW.
 El JSON completo y la aprobación explícita, el recibo y la verificación están fuera

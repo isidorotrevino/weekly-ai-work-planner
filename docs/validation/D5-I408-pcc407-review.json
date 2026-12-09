@@ -1,0 +1,74 @@
+{
+  "schema": "d5.i408.pcc407-review.v1",
+  "date": "2026-12-09",
+  "base_commit": "4093782",
+  "reviewed_candidate": "PCC407-SERVER-TX-01",
+  "decision": "REQUEST_CHANGES_NOT_ADMITTED",
+  "reviewed_artifact_sha256": {
+    "docs/design/D5-I407-PLANE-CONCURRENCY-SOLUTION.md": "509b635d9751ac1f33f852fd76f9346e15de12c084b3b108704d6b110dd97051",
+    "testing/D5/PLANE-CONCURRENCY-CANDIDATE-I407.json": "c1044906e506fe87aabe6fe073910184f9979e8e9861e932f8268cebf2c2aeeb",
+    "docs/validation/D5-I407-concurrency-proposal-review.json": "14a415ee0fee6112be3e0e4ce21edcb0f3a24ee8978c85752f3b737aaf321917"
+  },
+  "findings": [
+    {
+      "id": "F407-01",
+      "priority": "P1",
+      "status": "OPEN",
+      "subject": "RECEIPT_FINALIZATION_AND_VALIDATION_ORDER",
+      "evidence": "I407 algorithm 1-4 and T03/T10",
+      "counterexample": "A01_STATIC_TRACE_VALIDATION_CAN_PRECEDE_RECEIPT_CREATION",
+      "required_repair": "Separate envelope from mutable domain validation, order replay first after current authorization, and define terminal receipt or explicit exclusion for every branch"
+    },
+    {
+      "id": "F407-02",
+      "priority": "P2",
+      "status": "OPEN",
+      "subject": "TOKEN_REPRESENTATION_NOT_FULLY_SPECIFIED",
+      "evidence": "I407 canonicalization and ETag sections; T04/T05/T10",
+      "counterexample": "A02_LOCAL_SYNTHETIC_RELATION_ORDER",
+      "required_repair": "Version exact representation schema and conversions; define set ordering, preserve semantic list order, bind HTTP validator to selected representation or separate application token"
+    }
+  ],
+  "characterizations": {
+    "A01": {
+      "method": "STATIC_TRACE_NOT_RUNTIME",
+      "terminal_receipt_gap_in_contract": true,
+      "actual_server_defect_demonstrated": false
+    },
+    "A02": {
+      "method": "LOCAL_JSON_HASHLIB_ONLY",
+      "same_resource_revision_and_label_set": true,
+      "first_representation_sha256": "85a5a24539c5a5555673f06395a1176777a4fbb04d41729fd525f2c9823ae22c",
+      "reordered_representation_sha256": "406e354e0a1ac5673a3801d626ad47f63b3a657a48f072dbc7e17a1da36c0e0a",
+      "token_inputs_differ": true,
+      "actual_Plane_behavior_demonstrated": false
+    }
+  },
+  "matrix": {
+    "case_count": 12,
+    "all_case_statuses": "NOT_EXECUTED",
+    "remote_guarantees_passed": 0,
+    "characterizations_counted_as_remote_tests": false
+  },
+  "validation": {
+    "I407_bytes_match_base_commit": true,
+    "JSON_links_flags_whitespace": "PASS",
+    "new_unit_tests": 0,
+    "historical_campaigns_reexecuted": false,
+    "runtime_harness": "N/A_DOCUMENT_REVIEW_NO_RUNTIME_IMPLEMENTATION"
+  },
+  "effects": {
+    "Plane_D2_Drive_provider_requests": 0,
+    "six_product_intent_dispatches": 0,
+    "six_intents_remain_blocked": true,
+    "quotas_or_configuration_changed": false,
+    "I122_PJC115_R2_E01_E05_admitted": false,
+    "D5_closed": false
+  },
+  "publication": {
+    "scanner_global_pass": false,
+    "historical_findings_unchanged": 37,
+    "new_scope_findings": 0
+  },
+  "next_step": "REVISE_CANDIDATE_TO_CLOSE_F407_01_AND_F407_02_BEFORE_FREEZING_PATCH_CONTRACT"
+}
