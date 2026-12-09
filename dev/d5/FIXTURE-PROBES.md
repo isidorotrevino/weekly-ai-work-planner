@@ -33,3 +33,18 @@ objects for the same key would be a concrete counterexample. Record normalizatio
 lookup and uncertainty separately. The program never grants admission or dispatch
 permission. Fixtures remain for review; there is no implicit deletion/compensation.
 Removing the runner does not remove server records or private journals.
+
+## Recorded runs and offline HTML classification
+
+[I405–I406 findings](../../docs/design/D5-I406-SYNTHETIC-PLANE-FINDINGS.md)
+record the actual creation and conditional-update diagnostics. The I406 one-off
+private runner is separate; the I405 guard above still rejects PATCH. Never replay
+either completed private plan. Two fixtures remain on the server for review.
+
+`plane_html_observation.classify` only distinguishes exact text from one literal
+attribute-free div wrapper. It performs no parsing, sanitizing, payload rewriting
+or dispatch authorization. Additional differences remain unverified. Run locally:
+
+```bash
+python3 -m unittest dev.d5.test_plane_fixture_probe dev.d5.test_plane_html_observation -q
+```

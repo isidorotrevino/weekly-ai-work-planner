@@ -1,0 +1,54 @@
+{
+  "schema": "d5.i405-i406.synthetic-plane-results.v1",
+  "date": "2026-12-09",
+  "basis_commit": "0ce2e0e",
+  "decision": "NOT_ADMITTED_REMOTE_CONDITIONS_NOT_ENFORCED_IN_TESTED_REQUESTS",
+  "authorization": "USER_SYNTHETIC_FIXTURES_ONLY_SIX_PRODUCT_INTENTS_BLOCKED",
+  "I405": {
+    "GET": 4,
+    "POST": 2,
+    "creation_HTTP_statuses": [
+      201,
+      409
+    ],
+    "duplicate_creation_observed": false,
+    "atomic_uniqueness_proven": false,
+    "correlation_lookup_confirms_created_identity": true,
+    "exact_HTML_preserved": false,
+    "offline_HTML_classification": "SINGLE_LITERAL_DIV_WRAPPER",
+    "retained_fixture_records": 1
+  },
+  "I406": {
+    "GET": 6,
+    "POST": 1,
+    "PATCH": 3,
+    "stale_If_Match_HTTP_status": 200,
+    "stale_If_Match_write_confirmed": true,
+    "If_Match_token_was_server_issued": false,
+    "stale_If_Unmodified_Since_HTTP_status": 200,
+    "stale_date_write_confirmed": true,
+    "date_from_earlier_observed_updated_at": true,
+    "all_native_condition_mechanisms_proven_absent": false,
+    "retained_fixture_records": 1
+  },
+  "effects": {
+    "real_intent_dispatches": 0,
+    "D2_snapshot_and_six_blocked_intents_unchanged": true,
+    "protected_configuration_and_artifacts_unchanged": true,
+    "automatic_HTTP_retries": 0,
+    "cleanup_performed": false,
+    "I122_PJC115_R2_E01_E05_admitted": false,
+    "D5_closed": false
+  },
+  "validation": {
+    "journal_and_result_request_counts_match": true,
+    "local_guard_and_HTML_tests": 11,
+    "offline_HTML_observation_uses_existing_private_response_only": true,
+    "new_network_requests_for_offline_analysis": 0
+  },
+  "publication": {
+    "scanner_global_pass": false,
+    "historical_findings_unchanged": 37,
+    "new_scope_findings": 0
+  }
+}

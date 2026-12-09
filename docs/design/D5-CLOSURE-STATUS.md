@@ -1,6 +1,6 @@
 # D5 — Estado real del cierre
 
-**D5 global sigue abierto y no admitido.** Fecha: 2026-12-08, Europe/Madrid.
+**D5 global sigue abierto y no admitido.** Fecha: 2026-12-09, Europe/Madrid.
 Este estado consolida resultados verificables; no crea otro ciclo de adquisición,
 no cambia el alcance aprobado y no convierte un piloto en cierre global.
 
@@ -43,6 +43,13 @@ no cambia el alcance aprobado y no convierte un piloto en cierre global.
   Ninguna garantía remota obtiene PASS. El código oficial candidato señala riesgos
   que requieren evidencia adicional; se registra la frontera de cierre real, sin envíos.
 
+- [I405–I406](D5-I406-SYNTHETIC-PLANE-FINDINGS.md): excepción autorizada sólo
+  para fixtures. Dos POST concurrentes devolvieron 201/409, sin demostrar unicidad
+  universal. Un fixture distinto aceptó las dos escrituras con condiciones HTTP
+  obsoletas probadas, confirmadas por GET. Quedan dos fixtures; cero envíos reales.
+  D2 y configuración siguen intactos. El wrapper HTML observado se clasifica fuera
+  de línea sin modificar el mapping aprobado ni admitir RG02 globalmente.
+
 El lote aprobado e importado contiene un proyecto PAUSED, prioridad P2, deferral deshabilitado,
 tres fuentes, seis requisitos DRAFT, siete vínculos y seis intenciones BLOCKED_REVIEW.
 El JSON completo y la aprobación explícita, el recibo y la verificación están fuera
@@ -57,7 +64,7 @@ un perfil global ni se aceptan gates de prelaunch o E01–E05 por esa aprobació
 |---|---|
 | G01: formatos/routing | Perfiles experimentales acotados; no aceptación del formato Gentle-AI/routing completo |
 | G02: Drive incremental/procedencia | Original HTML completo y revisión cotejados en I400; el plan conserva el fragmento anterior. Faltan retención/garantías de revisión y ciclo incremental aceptado |
-| G03: Plane sincronización/conflictos | Destino accesible; faltan condiciones remotas, deduplicación, recuperación de incertidumbre y sincronización aceptadas. El YAML conserva sólo lectura |
+| G03: Plane sincronización/conflictos | I406 confirma que las dos condiciones HTTP probadas no impiden la escritura obsoleta. La muestra 201/409 de I405 no demuestra unicidad universal; falta recuperación de incertidumbre. El YAML conserva sólo lectura y las seis intenciones bloqueadas |
 | G04: proveedores/capacidad real | Hay pruebas LiteLLM previas; no prueban cuotas comerciales, contratos de servicio ni adaptadores automáticos Claude/Codex de suscripción |
 | G05: extracción/grooming | Seis requisitos DRAFT aprobados e importados en D2; falta el pipeline completo aceptado de requisitos/épicas/tareas |
 | G06: aceptación integrada | No se ha aceptado el conjunto global ni una reducción de alcance; no se elimina un requisito para declarar cierre |
@@ -73,3 +80,9 @@ el auditor de sólo lectura, sin repetir la importación. El handoff privado con
 seis intenciones y cero intentos permitidos hacia Plane. La prohibición de envío
 sigue vigente; no se solicita ni se infiere su levantamiento. El cierre global
 permanece pendiente de las obligaciones de la tabla, sin otro ciclo documental.
+
+Las pruebas sintéticas posteriores no levantan esa prohibición para producto.
+No se repetirá la misma prueba como sustituto de una reparación: hace falta una
+garantía exigible de creación única/actualización condicionada en destino, o una
+decisión explícita sobre otro alcance. No se cambia configuración ni se reduce el
+alcance unilateralmente para presentar D5 como cerrado.
