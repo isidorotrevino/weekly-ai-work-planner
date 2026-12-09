@@ -1,0 +1,57 @@
+{
+  "schema": "d5.i411.actual-plane-constraints.v1",
+  "date": "2026-12-09",
+  "base_commit": "3f8c736",
+  "decision": "ACTUAL_CATALOG_INSPECTED_NOT_ADMITTED",
+  "private_capture_sha256": "db15a41953eb5257c8dc02abc71e2a2c8dca28b9b445397d0a408816f3c484dd",
+  "actual_catalog": {
+    "server_version": "16.16",
+    "transaction_read_only": "on",
+    "main_tables_inspected": 5,
+    "columns": 102,
+    "constraint_definitions": 64,
+    "indexes": 49,
+    "noninternal_triggers_in_five_tables": 0,
+    "issue_unique_indexes": [
+      "PRIMARY_KEY_ID_ONLY"
+    ],
+    "external_pair_unique_index_present": false,
+    "issue_outgoing_foreign_keys": 8,
+    "issue_referencing_tables_including_self": 22,
+    "application_owns_five_tables": true,
+    "application_superuser": false,
+    "application_createrole": false,
+    "all_role_memberships_and_database_schema_ownership_inspected": false
+  },
+  "execution": {
+    "SSH_commands": 4,
+    "psql_connection_attempts": 2,
+    "first_connection_failed_before_SQL": "ROLE_POSTGRES_DOES_NOT_EXIST",
+    "explicit_corrected_role_connection": true,
+    "successful_catalog_SELECTs": 1,
+    "automatic_retries": 0,
+    "raw_credentials_environment_or_business_rows_requested": false
+  },
+  "effects": {
+    "Plane_D2_business_writes": 0,
+    "six_product_dispatches": 0,
+    "six_intents_remain_blocked": true,
+    "server_DDL_roles_quotas_configuration_or_services_changed": false,
+    "I122_PJC115_R2_E01_E05_admitted": false,
+    "D5_closed": false
+  },
+  "limitations": [
+    "CATALOG_INSPECTION_IS_NOT_ENFORCEMENT",
+    "OTHER_DEPENDENCY_TRIGGER_BODIES_NOT_INSPECTED",
+    "FULL_HTTP_NAMESPACE_AND_DEPLOYED_WRITER_BINDING_NOT_COMPLETE"
+  ],
+  "validation": {
+    "catalog_query_completed_in_read_only_transaction": true,
+    "JSON_links_and_whitespace": "PASS"
+  },
+  "publication": {
+    "scanner_global_pass": false,
+    "historical_findings_unchanged": 37,
+    "new_scope_findings": 0
+  }
+}

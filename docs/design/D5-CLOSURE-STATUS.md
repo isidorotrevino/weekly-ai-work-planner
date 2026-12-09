@@ -70,6 +70,12 @@ no cambia el alcance aprobado y no convierte un piloto en cierre global.
   comprobar el backend real. El usuario confirma que administra Plane; está
   pendiente identificar su vía de administración, sin solicitar credenciales.
 
+- [I411](D5-I411-PLANE-ACTUAL-CONSTRAINTS.md): catálogo real PostgreSQL 16.16
+  leído en READ ONLY. `issues` sólo tiene unicidad por ID; no hay triggers de
+  usuario en las cinco tablas examinadas y el rol de aplicación las posee.
+  Se identifican 22 tablas referenciantes contando la autorreferencia. No se
+  altera el servidor ni se declara completo el binding o la cobertura de escritores.
+
 El lote aprobado e importado contiene un proyecto PAUSED, prioridad P2, deferral deshabilitado,
 tres fuentes, seis requisitos DRAFT, siete vínculos y seis intenciones BLOCKED_REVIEW.
 El JSON completo y la aprobación explícita, el recibo y la verificación están fuera
