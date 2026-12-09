@@ -1,0 +1,126 @@
+{
+  "schema": "d5.i414.candidate-02-repairs.v1",
+  "date": "2026-12-09",
+  "base_commit": "bf2613e",
+  "candidate": "PCC407-DB-CANDIDATE-02",
+  "supersedes_for_future_review": "PCC407-DB-CANDIDATE-01",
+  "decision": "REPAIRS_PREPARED_WITH_LOCAL_EVIDENCE_NOT_INSTALLED_NOT_ADMITTED",
+  "migration_kind": "REPLACEMENT_BOOTSTRAP_NOT_UPGRADE_AFTER_CANDIDATE_01",
+  "artifact_sha256": {
+    "dev/d5/plane_patch/candidate02_concurrency.sql": "9a3a38f12f4b29cc550bdb8a6843ab2f1aa9b762f82826970930a295b1c03e0d",
+    "dev/d5/plane_patch/test_candidate02.py": "0219fd2f45e03d03a3ce16181ed3d7653dd1f8e1d7a9dcc8883a1d844c687ece",
+    "dev/d5/plane_patch/CANDIDATE-02.md": "d466835cea6d37fcc35e65bd1f78b9f5160d2e88cd666dbef16a9120c301eab9"
+  },
+  "preserved_artifact_sha256": {
+    "dev/d5/plane_patch/001_concurrency.sql": "ef1917558566f34aa19639c7ba1cf8aa3b6bee368cdb41a31e7ae72144805f68",
+    "dev/d5/plane_patch/test_postgres.py": "abcf74bb382c0fa179632116307af4e1a538d06c593e07e6662d95b5269abf34",
+    "dev/d5/plane_patch/README.md": "c287d3c29e758b15d36112cb22cbbdaa13508c65740cd4802347ec040757b5f9",
+    "dev/d5/plane_patch/test_review_i413.py": "477c6aeb032fe1906e05aa994b5c71c1ddc5a057f4e668ff1c005513f429a718",
+    "docs/validation/D5-I412-plane-database-patch.json": "f2147e4ec9d77d3a94f525a0c3e8c6086fa0d2f677ab4cac0fad1540e96f57c9",
+    "docs/validation/D5-I413-candidate-01-review.json": "574f06717f596281f4e3c29ecb8e319f06b01e9a654e699cff425161262117d6"
+  },
+  "repairs": {
+    "F412-01": {
+      "scope": "DATABASE_HELPERS_AND_DEFERRED_CONSTRAINTS",
+      "legacy_and_foreign_rejected_claims_leave_identity_rows": 0,
+      "legacy_and_foreign_rejection_receipts_commit": true,
+      "later_alias_200_or_legacy_update_from_rejection": false,
+      "actual_AFTER_INSERT_proof_required": true,
+      "UPDATE_and_ON_CONFLICT_DO_NOTHING_do_not_prove_creation": true,
+      "deferred_identity_requires_201_receipt_root_match_and_outbox": true,
+      "untouched_reservation_cancellation_retains_rejection": true,
+      "finalized_context_proof_is_preserved": true
+    },
+    "F412-02": {
+      "unprotected_restore_works": true,
+      "restore_advances_revision": true,
+      "ordinary_restore_cannot_promote_identity": true,
+      "protected_tombstone_still_permanent": true
+    },
+    "F412-03": {
+      "valid_negative_payload_and_authorized_positive_control": true,
+      "explicit_INSERT_privilege_and_SQLSTATE_checked": true,
+      "SELECT_INSERT_mutant_survives_revised_oracle": false,
+      "INSERT_only_mutant_survives_revised_oracle": false,
+      "deliberate_mutant_grant_changed_actual_candidate": false
+    }
+  },
+  "additional_hardening": {
+    "late_parent_FK_race_reproduced_in_intermediate_fixture": true,
+    "final_deferred_guard_rejects_late_protected_reference": true,
+    "unprotected_late_reference_still_allowed": true,
+    "authorized_child_before_parent_construction_works": true,
+    "final_row_reread_by_actual_primary_key": true,
+    "deleted_pending_references_do_not_require_absent_parent": true,
+    "parent_pointer_checked_after_unrelated_update": true,
+    "existing_update_context_cannot_perform_insert_upsert": true
+  },
+  "validation": {
+    "command": "PCC407_PG_IMAGE=postgres:16 python3 -m unittest dev.d5.plane_patch.test_candidate02 -q",
+    "final_passed_tests": 29,
+    "expected_failures": 0,
+    "inherited_or_strengthened_baseline_cases": 13,
+    "repair_and_boundary_cases": 16,
+    "test_names": [
+      "test_R01_rejected_creation_does_not_adopt_legacy_or_foreign_resource",
+      "test_R02_unprotected_restore_works",
+      "test_R03_revised_oracle_kills_select_insert_mutant",
+      "test_R04_fresh_reservation_can_commit_rejection_without_orphan",
+      "test_R05_update_is_not_insert_proof",
+      "test_R06_on_conflict_do_nothing_is_not_insert_proof",
+      "test_R07_deferred_proof_rejects_alternate_bad_terminalization",
+      "test_R08_oracle_detects_insert_only_mutant",
+      "test_R09_finalized_creation_context_cannot_be_erased",
+      "test_R10_restore_revision_and_protected_boundary",
+      "test_R11_cancelled_claim_does_not_authorize_legacy_update",
+      "test_R12_deferred_FK_cannot_bypass_late_protected_root",
+      "test_R13_authorized_child_before_parent_keeps_creation_atomic",
+      "test_R14_deleted_pending_references_do_not_require_missing_parent",
+      "test_R15_parent_pointer_final_tuple_is_checked_after_unrelated_update",
+      "test_R16_existing_update_context_cannot_run_insert_upsert",
+      "test_closed_context_cannot_authorize_another_write",
+      "test_independent_conflicting_creates_never_overwrite",
+      "test_independent_creators_share_one_identity",
+      "test_independent_stale_updates_cannot_both_commit",
+      "test_no_pending_receipt_or_effect_can_commit",
+      "test_parent_pointer_cannot_bypass_protected_root",
+      "test_preflight_refuses_privileged_application_membership",
+      "test_preflight_rejects_all_partial_or_empty_identity_shapes",
+      "test_receipt_replay_alias_and_terminal_rejection",
+      "test_revision_and_relation_share_one_operation_and_outbox",
+      "test_role_boundary_and_legacy_protected_write",
+      "test_tombstone_and_closed_operation_are_permanent",
+      "test_unprotected_writes_still_work_and_revision_is_managed"
+    ],
+    "local_PostgreSQL": "16.15",
+    "target_PostgreSQL": "16.16",
+    "exact_target_version_or_native_backend_tested": false,
+    "fixture": "THREE_MINIMAL_TABLES_NOT_ALL_VENDOR_MIGRATIONS",
+    "original_candidate_and_I413_bytes_preserved": true,
+    "harness_default_patch_selection_preserved": true,
+    "fixture_cleanup_completed": true,
+    "JSON_links_whitespace": "PASS"
+  },
+  "effects": {
+    "Plane_D2_Drive_provider_requests": 0,
+    "remote_DDL_DML_ownership_or_role_changes": 0,
+    "six_product_dispatches": 0,
+    "six_intents_remain_blocked": true,
+    "existing_service_configuration_or_quotas_changed": false,
+    "I122_PJC115_R2_E01_E05_admitted": false,
+    "D5_closed": false
+  },
+  "publication": {
+    "scanner_global_pass": false,
+    "historical_findings_unchanged": 37,
+    "new_scope_findings": 0
+  },
+  "review_unit": "REPLACEMENT_SQL_AND_REPAIR_TESTS_EXCEED_400_LINE_PREFERENCE",
+  "remaining_material_work": [
+    "SCOPED_REVIEW_OF_CANDIDATE_02",
+    "NATIVE_HTTP_AUTH_TOKEN_DOMAIN_AND_CONNECTION_ROUTING",
+    "MUTABLE_DEPENDENCY_LOCKS_AND_ALL_WRITERS",
+    "REVIEWED_BACKFILL_OUTBOX_CONSUMER_RETENTION_AND_CAPACITY",
+    "EXACT_BUILD_POSTGRES_16_16_NATIVE_INTEGRATION_TESTS_BEFORE_DEPLOYMENT_REVIEW"
+  ]
+}

@@ -87,6 +87,13 @@ no cambia el alcance aprobado y no convierte un piloto en cierre global.
   restauraciones no protegidas bloqueadas; F412-03, un test de permisos que no
   detecta un grant incorrecto. Tres contraejemplos locales, sin modificar la candidata.
 
+- [I414](../../dev/d5/plane_patch/CANDIDATE-02.md): PCC407-DB-CANDIDATE-02
+  preparada para resolver F412-01–03, con 29 pruebas locales sin expectedFailure.
+  Distingue reserva pendiente de identidad consolidada, limita tombstones al
+  ámbito protegido y fortalece el test de permisos. Añade cierre diferido para
+  referencias a padres tardíos. No se instala; conserva las barreras de integración
+  nativa, backfill, compatibilidad, capacidad y ensayo sobre el backend exacto.
+
 El lote aprobado e importado contiene un proyecto PAUSED, prioridad P2, deferral deshabilitado,
 tres fuentes, seis requisitos DRAFT, siete vínculos y seis intenciones BLOCKED_REVIEW.
 El JSON completo y la aprobación explícita, el recibo y la verificación están fuera
