@@ -1,0 +1,35 @@
+{
+  "schema": "d5.i407.concurrency-proposal-review.v1",
+  "date": "2026-12-09",
+  "candidate": "PCC407-SERVER-TX-01",
+  "basis_commit": "adec0f0",
+  "decision": "CONCRETE_SERVER_DESIGN_PREPARED_NOT_IMPLEMENTED_NOT_DEPLOYED",
+  "checks": {
+    "twelve_unique_ordered_cases": true,
+    "RG03_RG04_RG05_covered": true,
+    "all_candidate_cases_not_executed": true,
+    "execution_and_admission_flags_disabled": true,
+    "JSON_local_links_and_whitespace": "PASS",
+    "new_scope_identifier_and_private_path_scan": "PASS"
+  },
+  "runtime_validation": {
+    "new_product_or_component_execution": false,
+    "new_network_requests_to_Plane": 0,
+    "new_unit_tests": 0,
+    "reason": "DOCUMENT_AND_CONTRACT_PREPARATION_ONLY_NO_RUNTIME_CHANGE"
+  },
+  "effects": {
+    "six_real_intents_remain_BLOCKED_REVIEW": true,
+    "D2_or_Plane_mutations": 0,
+    "quotas_or_configuration_changed": false,
+    "I122_PJC115_R2_E01_E05_admitted": false,
+    "D5_closed": false
+  },
+  "publication": {
+    "scanner_global_pass": false,
+    "historical_findings_unchanged": 37,
+    "new_scope_findings": 0
+  },
+  "next_material_work": "B1_BIND_ACTUAL_BACKEND_THEN_B2_B3_PREPARE_REVIEWED_SERVER_PATCH",
+  "deployment_requires_later_authorization": true
+}

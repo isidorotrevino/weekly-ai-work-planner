@@ -1,0 +1,136 @@
+{
+  "schema": "d5.i407.plane-concurrency-candidate.v1",
+  "candidate": "PCC407-SERVER-TX-01",
+  "status": "DESIGN_ONLY_NOT_IMPLEMENTED_NOT_DEPLOYED_NOT_ADMITTED",
+  "basis_commit": "adec0f0",
+  "execution": {
+    "enabled": false,
+    "remote_attempts_permitted_by_this_artifact": 0,
+    "product_dispatch_permitted": false,
+    "six_real_intents_remain_blocked": true,
+    "quota_or_configuration_change_permitted": false,
+    "admission_granted": false
+  },
+  "mechanisms": [
+    "REMOTE_PERMANENT_IDENTITY_UNIQUENESS",
+    "ALL_WRITERS_RESOURCE_BOUND_REVISION_CHECK",
+    "ATOMIC_OPERATION_RECEIPT",
+    "TRANSACTIONAL_OUTBOX_WITH_CONSUMER_DEDUPLICATION"
+  ],
+  "lock_order": [
+    "operation_receipt",
+    "creation_identity",
+    "resource"
+  ],
+  "evidence_required": [
+    "BOUND_DEPLOYED_BUILD_AND_DB_CONSTRAINTS",
+    "ALL_WRITER_PATH_COVERAGE",
+    "INDEPENDENT_DATABASE_SESSIONS_AND_FAILPOINTS",
+    "RAW_PRIVATE_REQUEST_RESPONSE_AND_DATABASE_EVIDENCE"
+  ],
+  "cases": [
+    {
+      "id": "T01",
+      "guarantee": "RG03",
+      "setup": "Two DB sessions, no existing K",
+      "action": "Race identical CREATE requests with different operation UUIDs",
+      "required_result": "One remote ID, one creation event, one original creation receipt; second response references it",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T02",
+      "guarantee": "RG03",
+      "setup": "Two DB sessions, same absent K",
+      "action": "Race CREATE with distinct payloads",
+      "required_result": "One winner; loser 409, no overwrite or second creation event",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T03",
+      "guarantee": "RG03",
+      "setup": "Committed CREATE with K and original receipt",
+      "action": "Replay exact operation, then use a new operation with identical initial request",
+      "required_result": "Stable historical receipt and remote ID, no new effect; altered operation request returns 409",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T04",
+      "guarantee": "RG04",
+      "setup": "Two independent readers hold the same resource revision",
+      "action": "Race two distinct conditional PATCH operations",
+      "required_result": "Exactly one 200 and revision increment; one 412; loser has no mutation event",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T05",
+      "guarantee": "RG04",
+      "setup": "Reader A holds revision; writer B commits UI or background edit",
+      "action": "Submit A after B, including relation-only and lifecycle edits",
+      "required_result": "412, B preserved; missing token 428; malformed or foreign-resource token rejected",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T06",
+      "guarantee": "RG04",
+      "setup": "Protected resource and all native API, bulk, task and SQL writer paths",
+      "action": "Attempt unconditional or direct mutations and revision/identity edits",
+      "required_result": "Old paths reject missing revision; normal role cannot bypass function/constraints; no hidden writer succeeds",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T07",
+      "guarantee": "RG05",
+      "setup": "Failpoint immediately before transaction commit",
+      "action": "Lose connection, reconcile while outcome may be in flight",
+      "required_result": "Empty lookup stays UNKNOWN; after transaction rollback no partial item, receipt, identity or event",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T08",
+      "guarantee": "RG05",
+      "setup": "Failpoint after commit before response; later another writer updates",
+      "action": "Read receipt by exact operation UUID without sending another mutation",
+      "required_result": "Original effect and historical revision recovered; current state read separately; no extra event",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T09",
+      "guarantee": "RG03",
+      "setup": "Created identity and operation receipts retained",
+      "action": "Conditionally archive, tombstone, restore where allowed, then attempt identity reuse/move/hard delete",
+      "required_result": "No identity reassignment; new CREATE on tombstone 410; exact old operation returns marked historical receipt",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T10",
+      "guarantee": "RG04",
+      "setup": "Fresh revision and unrelated fields/relations present",
+      "action": "Conditional PATCH changes only permitted fields; invalid state or extra fields also attempted",
+      "required_result": "One increment and unrelated values preserved; invalid mutation has terminal rejection without aggregate changes",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T11",
+      "guarantee": "RG05",
+      "setup": "Two workspaces/projects or principals without current permission",
+      "action": "Guess operation UUID, K or resource token in another scope; also read from stale replica",
+      "required_result": "No cross-scope data leakage or mutation; unauthorized read denied; replica absence not terminal no-effect",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T12",
+      "guarantee": "RG03/RG04/RG05",
+      "setup": "Failpoints inside serializer, receipt and event persistence; duplicate outbox delivery",
+      "action": "Force rollback/deadlock, then restart workers and inspect authoritative DB",
+      "required_result": "Effect, receipt, identity and event commit together or all roll back; one logical consumer effect per event UUID",
+      "status": "NOT_EXECUTED"
+    }
+  ],
+  "closure": {
+    "RG03_passed": false,
+    "RG04_passed": false,
+    "RG05_passed": false,
+    "E01_E05_admitted": false,
+    "D5_closed": false
+  }
+}

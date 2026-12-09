@@ -50,6 +50,11 @@ no cambia el alcance aprobado y no convierte un piloto en cierre global.
   D2 y configuración siguen intactos. El wrapper HTML observado se clasifica fuera
   de línea sin modificar el mapping aprobado ni admitir RG02 globalmente.
 
+- [I407](D5-I407-PLANE-CONCURRENCY-SOLUTION.md): candidata PCC407-SERVER-TX-01
+  con unicidad remota persistente, revisión exigida a todos los escritores, recibo
+  atómico y outbox. Define unidades B1–B5 y doce pruebas pendientes. Es diseño sin
+  implementar/desplegar; no repara retrospectivamente I406 ni admite G03 o D5.
+
 El lote aprobado e importado contiene un proyecto PAUSED, prioridad P2, deferral deshabilitado,
 tres fuentes, seis requisitos DRAFT, siete vínculos y seis intenciones BLOCKED_REVIEW.
 El JSON completo y la aprobación explícita, el recibo y la verificación están fuera
