@@ -1,0 +1,19 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "business_day": "2026-12-28",
+  "candidates": ["Faro de Prueba", "Nube de Prueba", "Río de Prueba"],
+  "observations_by_candidate": {
+    "charge_accepted": ["accepted", "accepted", "accepted"],
+    "charge_declined": ["declined", "declined", "declined"],
+    "full_refund": ["accepted", "accepted", "accepted"],
+    "second_refund": ["declined", "declined", "declined"],
+    "partial_refund": ["declined", "declined", "declined"],
+    "refund_declined_charge": ["declined", "declined", "declined"],
+    "void_before_close": ["accepted", "unsupported", "accepted"],
+    "void_after_close": ["declined", "unsupported", "declined"],
+    "lookup_found": ["found", "found", "found"],
+    "lookup_missing": ["not_found", "not_found", null]
+  },
+  "simulated_selection": "Faro de Prueba",
+  "live_approval": false
+}
