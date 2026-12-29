@@ -1,0 +1,17 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "business_day": "2026-12-28",
+  "omit_gateway_transaction": "SIM-NMI-282",
+  "duplicate_gateway_transaction": "SIM-NMI-281",
+  "authorization": {"operation": "SIM-AUTH-28", "order": "SIM-ORDER-281", "transaction": null},
+  "authorization_candidates": [
+    {"order": "SIM-ORDER-281", "transaction": "SIM-AUTH-NMI-A"},
+    {"order": "SIM-ORDER-281", "transaction": "SIM-AUTH-NMI-B"}
+  ],
+  "bank_credit": {"movement": "SIM-MOVE-29", "deposit_reference": "SIM-DEPOSIT-28", "currency": "EUR", "amount_cents": 12100},
+  "differences": {
+    "SIM-MZ-282": "missing_gateway_record",
+    "SIM-BATCH-28": "amount_mismatch",
+    "SIM-AUTH-28": "ambiguous_match"
+  }
+}

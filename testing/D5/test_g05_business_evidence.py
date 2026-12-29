@@ -82,7 +82,12 @@ class BusinessEvidenceTest(unittest.TestCase):
             ("void", "charged_preclose", True), ("void", "settled", True)])
 
     def test_p3_lookups_use_attempt_identity_and_snapshot_state(self):
-        packet = json.loads((FIXTURE / "lookups.json").read_text())
+        packet = self.packet("lookups.json")
+        self.assertCountEqual(
+            [(case["attempt"], case["snapshot"]) for case in packet["cases"]],
+            [("SIM-MZ-281", "charge"), ("SIM-MZ-282", "charge"),
+             ("SIM-MZ-281", "after_full_refund"), ("SIM-MZ-NOT-FOUND", "charge")],
+        )
         reversals = json.loads((FIXTURE / "reversals.json").read_text())
         refunds = {case["attempt"]: step["after"] for case in reversals["scenarios"]
                    for step in case["steps"] if step["request"] == "refund" and step["outcome"] == "accepted"}
@@ -98,8 +103,15 @@ class BusinessEvidenceTest(unittest.TestCase):
         self.assertEqual(self.merchant, json.loads((FIXTURE / "moneyzaap.json").read_text()))
 
     def test_c2_delivery_cutoff_and_reevaluation(self):
-        packet = json.loads((FIXTURE / "delivery.json").read_text())
-        self.assertEqual(packet["business_day"], self.bank["business_day"])
+        packet = self.packet("delivery.json")
+        day = "2026-12-29T"
+        self.assertEqual(packet["review"], day + "09:00:00+01:00")
+        self.assertEqual(packet["reevaluation"], day + "09:15:00+01:00")
+        self.assertCountEqual(
+            [(case["arrival"], case["rows"]) for case in packet["cases"]],
+            [(day + "08:40:00+01:00", 1), (packet["review"], 1), (packet["review"], 0),
+             (None, None), (day + "09:10:00+01:00", 1)],
+        )
         self.assertEqual(packet["source"], self.bank["origin"])
         for case in packet["cases"]:
             outcomes = []
@@ -124,3 +136,86 @@ class BusinessEvidenceTest(unittest.TestCase):
         batches = {self.gateway["settlement"]["deposit_reference"]}
         self.assertEqual(batches ^ deposits, set())
         self.assertEqual(batches - set(), {"SIM-DEPOSIT-28"})
+
+    def packet(self, name):
+        data = json.loads((FIXTURE / name).read_text())
+        self.assertEqual(data["scope"], "SYNTHETIC_ONLY")
+        self.assertEqual(data["business_day"], self.spec["business_day"])
+        return data
+
+    def test_pas1_pas2_compare_ten_case_observations(self):
+        matrix = self.packet("comparison.json")
+        charges = self.merchant["attempts"]
+        scenarios = self.packet("reversals.json")["scenarios"]
+        steps = [step["outcome"] for case in scenarios for step in case["steps"]]
+        queries = self.packet("lookups.json")["cases"]
+        expected = dict(zip(("full_refund", "second_refund", "partial_refund", "refund_declined_charge",
+                             "void_before_close", "void_after_close"), steps, strict=True))
+        expected.update({f"charge_{r['outcome']}": r["outcome"] for r in charges})
+        for case in queries:
+            if case["result"] is None:
+                expected["lookup_missing"] = "not_found"
+            else:
+                expected["lookup_found"] = "found"
+        observations = matrix["observations_by_candidate"]
+        self.assertEqual(set(expected), set(observations))
+        candidates = matrix["candidates"]
+        matches = dict.fromkeys(candidates, 0)
+        for key, results in observations.items():
+            for name, result in zip(candidates, results, strict=True):
+                matches[name] += result == expected[key]
+        self.assertEqual(matches, {"Faro de Prueba": 10, "Nube de Prueba": 8, "Río de Prueba": 9})
+        self.assertEqual([name for name in candidates if matches[name] == len(expected)],
+                         [matrix["simulated_selection"]])
+        self.assertFalse(matrix["live_approval"])
+
+    def test_c4_classifies_mixed_variant_without_changing_base(self):
+        mixed = self.packet("mixed-day.json")
+        transactions = self.gateway["transactions"]
+        included = [r for r in transactions if r["transaction"] != mixed["omit_gateway_transaction"]]
+        duplicate, = (r for r in included if r["transaction"] == mixed["duplicate_gateway_transaction"])
+        variant = included + [duplicate]
+        distinct = {json.dumps(row, sort_keys=True) for row in variant}
+        self.assertEqual(len(variant) - len(distinct), 1)
+        present = {row["transaction"] for row in variant}
+        differences = {row["attempt"]: "missing_gateway_record" for row in self.merchant["attempts"]
+                       if row["transaction"] not in present}
+        authorization = mixed["authorization"]
+        self.assertIsNone(authorization["transaction"])
+        candidates = {c["transaction"] for c in mixed["authorization_candidates"]
+                      if c["order"] == authorization["order"]}
+        if len(candidates) > 1:
+            differences[authorization["operation"]] = "ambiguous_match"
+        batch, credit = self.gateway["settlement"], mixed["bank_credit"]
+        for key in ("currency", "deposit_reference"):
+            self.assertEqual(batch[key], credit[key])
+        if credit["amount_cents"] != batch["net_cents"]:
+            differences[batch["batch"]] = "amount_mismatch"
+        self.assertEqual(differences, mixed["differences"])
+        self.assertCountEqual(differences.values(), ["missing_gateway_record", "ambiguous_match", "amount_mismatch"])
+
+    def test_c5_close_only_after_same_movement_rechecks_to_zero(self):
+        mixed = self.packet("mixed-day.json")
+        sample = self.packet("follow-up.json")
+        opened, resolved = sample["cases"]
+        for case in sample["cases"]:
+            self.assertEqual(case["category"], mixed["differences"][case["reference"]])
+            self.assertLess(datetime.fromisoformat(case["opened"]), datetime.fromisoformat(case["deadline"]))
+        self.assertEqual(opened["status"], "open")
+        self.assertNotIn("closed", opened)
+        self.assertTrue(opened["next_action"])
+        self.assertEqual(resolved["status"], "resolved")
+        credit = mixed["bank_credit"]
+        batch = self.gateway["settlement"]
+        self.assertEqual(resolved["original_movement"], credit["movement"])
+        self.assertEqual(resolved["original_cents"], credit["amount_cents"])
+        self.assertNotEqual(credit["amount_cents"], batch["net_cents"])
+        correction, recheck = resolved["correction"], resolved["recheck"]
+        for key in ("movement", "deposit_reference", "currency"):
+            self.assertEqual(correction[key], credit[key])
+        self.assertEqual(correction["amount_cents"] - batch["net_cents"], recheck["difference_cents"])
+        self.assertEqual(recheck["difference_cents"], 0)
+        self.assertNotEqual(recheck["reviewer"], resolved["owner"])
+        self.assertLess(datetime.fromisoformat(recheck["time"]), datetime.fromisoformat(resolved["closed"]))
+        remaining = set(mixed["differences"]) - {case["reference"] for case in sample["cases"]}
+        self.assertEqual(remaining, set(sample["outside_follow_up_sample"]))
