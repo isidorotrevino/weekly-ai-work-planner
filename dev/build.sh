@@ -16,9 +16,15 @@ for name in names:shutil.copytree(root/name,snapshot/name,ignore=shutil.ignore_p
 files=[root/'pom.xml']+[p for name in names for p in (root/name).rglob('*') if p.is_file() and not {'target','__pycache__'}&set(p.parts)]
 (run/'inputs.json').write_text(json.dumps({str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(files)},indent=2)+'\n')
 PY
-timeout 600 docker run --rm --pull never --network bridge --user "$(id -u):$(id -g)" -e HOME=/tmp -e MAVEN_CONFIG=/tmp/maven \
+network=bridge
+maven_args=()
+if [[ "${DEV_BUILD_OFFLINE:-0}" == 1 ]]; then
+  network=none
+  maven_args=(-o)
+fi
+timeout 600 docker run --rm --pull never --network "$network" --user "$(id -u):$(id -g)" -e HOME=/tmp -e MAVEN_CONFIG=/tmp/maven \
  --mount "type=bind,src=$run_dir/source,dst=/project" --mount "type=bind,src=$root/run_data/cache/m2,dst=/maven-cache" -w /project "$java_image" \
- mvn -B -ntp -Dmaven.repo.local=/maven-cache -DskipTests package > "$run_dir/build.log" 2>&1
+  mvn "${maven_args[@]}" -B -ntp -Dmaven.repo.local=/maven-cache -DskipTests package > "$run_dir/build.log" 2>&1
 python3 - "$run_dir" <<'PY'
 import os,shutil,sys,zipfile
 from pathlib import Path
