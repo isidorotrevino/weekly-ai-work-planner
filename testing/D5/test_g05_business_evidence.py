@@ -82,7 +82,12 @@ class BusinessEvidenceTest(unittest.TestCase):
             ("void", "charged_preclose", True), ("void", "settled", True)])
 
     def test_p3_lookups_use_attempt_identity_and_snapshot_state(self):
-        packet = json.loads((FIXTURE / "lookups.json").read_text())
+        packet = self.packet("lookups.json")
+        self.assertCountEqual(
+            [(case["attempt"], case["snapshot"]) for case in packet["cases"]],
+            [("SIM-MZ-281", "charge"), ("SIM-MZ-282", "charge"),
+             ("SIM-MZ-281", "after_full_refund"), ("SIM-MZ-NOT-FOUND", "charge")],
+        )
         reversals = json.loads((FIXTURE / "reversals.json").read_text())
         refunds = {case["attempt"]: step["after"] for case in reversals["scenarios"]
                    for step in case["steps"] if step["request"] == "refund" and step["outcome"] == "accepted"}
@@ -98,8 +103,15 @@ class BusinessEvidenceTest(unittest.TestCase):
         self.assertEqual(self.merchant, json.loads((FIXTURE / "moneyzaap.json").read_text()))
 
     def test_c2_delivery_cutoff_and_reevaluation(self):
-        packet = json.loads((FIXTURE / "delivery.json").read_text())
-        self.assertEqual(packet["business_day"], self.bank["business_day"])
+        packet = self.packet("delivery.json")
+        day = "2026-12-29T"
+        self.assertEqual(packet["review"], day + "09:00:00+01:00")
+        self.assertEqual(packet["reevaluation"], day + "09:15:00+01:00")
+        self.assertCountEqual(
+            [(case["arrival"], case["rows"]) for case in packet["cases"]],
+            [(day + "08:40:00+01:00", 1), (packet["review"], 1), (packet["review"], 0),
+             (None, None), (day + "09:10:00+01:00", 1)],
+        )
         self.assertEqual(packet["source"], self.bank["origin"])
         for case in packet["cases"]:
             outcomes = []
