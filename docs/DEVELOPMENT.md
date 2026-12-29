@@ -53,6 +53,14 @@ are removed and the local evidence is retained.
 
 ### Synthetic project acceptance
 
+Run `python3 -m dev.project.acceptance` from the repository root to execute the
+full checklist, including a fresh rehearsal and its CSV export. Use the same
+Docker images and Maven caches as the standalone rehearsal and D6 drill.
+The command prints the path to `manifest.json` under `run_data/acceptance-*/`.
+It records a log for every started check, stops on the first failure, and leaves
+subsequent checks marked `not run`. A successful manifest links the evidence
+reported by this invocation; the CSV contains just this rehearsal's attempt.
+
 The project rehearsal above verifies the joined path from two fixed source
 revisions to an independently accepted effect. Use the following checks for
 the rest of the synthetic scope; they exercise separate fixtures.
