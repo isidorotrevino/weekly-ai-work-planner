@@ -1,5 +1,9 @@
 # Weekly AI Work Planner
 
+[Ensayo de proyecto](docs/DEVELOPMENT.md#project-rehearsal): de un plan Markdown
+y un documento de negocio sintéticos hasta una tarea planificada, su ejecución y
+la evidencia de aceptación.
+
 **Planifica sesiones breves de ingeniería con IA según la capacidad, las dependencias y las decisiones humanas.**
 
 [English](README.md) · Español
@@ -66,7 +70,8 @@ sintético. El [laboratorio D5](testing/D5/README.md) permite previsualizar fuen
 tareas BACKLOG con revisión y resolver conflictos, sin activar tareas. La [auditoría de alcance](docs/design/D5-I21-SCOPE-AUDIT.md)
 separa las integraciones D5 pendientes del [hito local aceptado](docs/design/D5-LOCAL-SYNTHETIC-approved.md).
 D5 global sigue abierto.
-Gobierno y operación (D6) siguen pendientes.
+La [guía y el ensayo de operación D6](docs/design/D6-synthetic-operations.md)
+cubren incidentes, aprobación, recuperación y conciliación en el entorno de prueba.
 El desarrollo local no promueve propuestas SQL ni autoriza despliegues.
 
 ## Explorar y contribuir

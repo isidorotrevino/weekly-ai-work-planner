@@ -15,6 +15,10 @@ records attempts, approvals and recovery evidence.
 
 ## Try it locally
 
+To follow one task from a synthetic Markdown plan and business document to a
+reviewed backlog item, a weekly schedule, a worker receipt and independent
+acceptance, run the [project rehearsal](docs/DEVELOPMENT.md#project-rehearsal).
+
 The development environment runs a **synthetic fixture**, with PostgreSQL, a Java
 HTTPS control plane, two workers, an effect receiver and an independent verifier.
 There is no production web UI or connection to real AI providers.
@@ -62,7 +66,8 @@ The [D5 synthetic lab](testing/D5/README.md) supports source previews, reviewed 
 imports and conflict resolution, without task activation. The [scope audit](docs/design/D5-I21-SCOPE-AUDIT.md)
 separates the remaining D5 integrations from the [accepted local milestone](docs/design/D5-LOCAL-SYNTHETIC-approved.md).
 Global D5 remains open.
-Governance and operations (D6) remain future work.
+The [D6 synthetic operations runbook and drill](docs/design/D6-synthetic-operations.md)
+cover incident handling, approval, checkpoint recovery and reconciliation in the test environment.
 Local development does not promote SQL proposals or authorize deployment.
 
 ## Explore and contribute
