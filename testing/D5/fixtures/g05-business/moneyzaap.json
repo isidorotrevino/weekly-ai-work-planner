@@ -1,0 +1,11 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "business_day": "2026-12-28",
+  "origin": "SIM-MZ-ATTEMPT-JOURNAL",
+  "generation": "Models the merchant-side attempt journal at checkout.",
+  "beneficiary": "SIM-MERCHANT-28",
+  "attempts": [
+    {"attempt": "SIM-MZ-281", "order": "SIM-ORDER-281", "transaction": "SIM-NMI-281", "timestamp": "2026-12-28T10:12:00+01:00", "amount_cents": 12450, "currency": "EUR", "outcome": "accepted", "reason": null, "before": "pending", "after": "charged"},
+    {"attempt": "SIM-MZ-282", "order": "SIM-ORDER-282", "transaction": "SIM-NMI-282", "timestamp": "2026-12-28T11:16:00+01:00", "amount_cents": 3600, "currency": "EUR", "outcome": "declined", "reason": "insufficient_funds", "before": "pending", "after": "pending"}
+  ]
+}

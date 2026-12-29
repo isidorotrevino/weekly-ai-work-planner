@@ -1,0 +1,14 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "specification": "SIM-P1-v2",
+  "business_day": "2026-12-28",
+  "timezone": "Europe/Madrid",
+  "flow": "Med Access test checkout",
+  "beneficiary": "SIM-MERCHANT-28",
+  "operation": "charge",
+  "currency": "EUR",
+  "amount_unit": "integer cents",
+  "initial_payment_state": "pending",
+  "resulting_payment_state": {"accepted": "charged", "declined": "pending"},
+  "settlement_rule": "Only accepted charges enter the batch. The bank deposit equals the batch gross less the fixture fee."
+}
