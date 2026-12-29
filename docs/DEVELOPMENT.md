@@ -53,6 +53,15 @@ are removed and the local evidence is retained.
 
 ### Synthetic project acceptance
 
+**Verified 2026-12-29:** All seven checks passed in a clean checkout of
+`83d2a546f7f3003de44cbb05dab2651f7a0109a0` using the pinned local images and
+populated Maven caches. D5 ran 389 tests, the governance drill passed 198
+checks, and the project regression suite ran 10 tests. Checkout and
+reconciliation passed. The source-to-worker rehearsal preserved the accepted
+effect across restart, and its CSV contained one attempt with eight units
+consumed. This closes the synthetic scope; live D5 acceptance is tracked
+separately.
+
 Run `python3 -m dev.project.acceptance` from the repository root to execute the
 full checklist, including a fresh rehearsal and its CSV export. Use the same
 Docker images and Maven caches as the standalone rehearsal and D6 drill.
