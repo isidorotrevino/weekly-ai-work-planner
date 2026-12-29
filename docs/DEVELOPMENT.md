@@ -69,6 +69,8 @@ The command prints the path to `manifest.json` under `run_data/acceptance-*/`.
 It records a log for every started check, stops on the first failure, and leaves
 subsequent checks marked `not run`. A successful manifest links the evidence
 reported by this invocation; the CSV contains just this rehearsal's attempt.
+For D5 and the project regression suite, the manifest records the test and skip
+counts. Either an empty suite or a skipped test fails project acceptance.
 
 The project rehearsal above verifies the joined path from two fixed source
 revisions to an independently accepted effect. Use the following checks for

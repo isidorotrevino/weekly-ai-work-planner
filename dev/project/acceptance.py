@@ -10,9 +10,9 @@ from dev.dev import ROOT
 
 
 def steps():
-    yield "d5", ["-m", "unittest", "discover", "-s", "testing/D5", "-q"], None
+    yield "d5", ["-m", "dev.project.checked_suite", "testing/D5"], None
     yield "governance", ["testing/D6/run-drill.py"], "Result: "
-    yield "regressions", ["-m", "unittest", "discover", "-s", "dev/project", "-q"], None
+    yield "regressions", ["-m", "dev.project.checked_suite", "dev/project"], None
     yield "checkout", ["-m", "dev.project.hosted_checkout"], "PASS: "
     yield "reconciliation", ["-m", "dev.project.rec02"], "PASS: "
     yield "rehearsal", ["-m", "dev.project.rehearse"], "PASS: "
@@ -40,8 +40,15 @@ def run(directory, checks):
                 args = ["-m", "dev.project.progress", evidence["rehearsal"],
                         "--output", str(directory / "progress.csv")]
             with logfile.open("x") as log:
-                subprocess.run([sys.executable, *args], cwd=ROOT, stdout=log,
-                               stderr=subprocess.STDOUT, check=True)
+                process = subprocess.run([sys.executable, *args], cwd=ROOT, stdout=log,
+                                         stderr=subprocess.STDOUT)
+            if name in ("d5", "regressions"):
+                lines = logfile.read_text().splitlines()
+                if lines and lines[-1].startswith("{"):
+                    entry["test_counts"] = json.loads(lines[-1])
+                elif process.returncode == 0:
+                    raise ValueError("missing test counts")
+            process.check_returncode()
             if marker:
                 last = logfile.read_text().rstrip().splitlines()[-1:]
                 if not last or marker not in last[0]:
