@@ -1,0 +1,12 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "business_day": "2026-12-28",
+  "origin": "SIM-NMI-GATEWAY-JOURNAL",
+  "generation": "Models the gateway's processor journal and settlement batch.",
+  "beneficiary": "SIM-MERCHANT-28",
+  "transactions": [
+    {"transaction": "SIM-NMI-281", "order": "SIM-ORDER-281", "timestamp": "2026-12-28T10:12:01+01:00", "amount_cents": 12450, "currency": "EUR", "outcome": "accepted", "reason": null, "batch": "SIM-BATCH-28"},
+    {"transaction": "SIM-NMI-282", "order": "SIM-ORDER-282", "timestamp": "2026-12-28T11:16:01+01:00", "amount_cents": 3600, "currency": "EUR", "outcome": "declined", "reason": "insufficient_funds", "batch": null}
+  ],
+  "settlement": {"batch": "SIM-BATCH-28", "deposit_reference": "SIM-DEPOSIT-28", "currency": "EUR", "gross_cents": 12450, "fee_cents": 250, "net_cents": 12200}
+}
