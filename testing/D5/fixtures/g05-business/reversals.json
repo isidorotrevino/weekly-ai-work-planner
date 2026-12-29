@@ -1,0 +1,22 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "business_day": "2026-12-28",
+  "scenarios": [
+    {"case": "full refund and replay as a second refund request", "attempt": "SIM-MZ-281", "initial": "settled", "steps": [
+      {"request": "refund", "cents": 12450, "outcome": "accepted", "after": "refunded"},
+      {"request": "refund", "cents": 12450, "outcome": "declined", "after": "refunded"}
+    ]},
+    {"case": "partial refund", "attempt": "SIM-MZ-281", "initial": "settled", "steps": [
+      {"request": "refund", "cents": 3000, "outcome": "declined", "after": "settled"}
+    ]},
+    {"case": "refund declined charge", "attempt": "SIM-MZ-282", "initial": "pending", "steps": [
+      {"request": "refund", "cents": 3600, "outcome": "declined", "after": "pending"}
+    ]},
+    {"case": "void before close", "attempt": "SIM-MZ-281", "initial": "charged_preclose", "steps": [
+      {"request": "void", "cents": 12450, "outcome": "accepted", "after": "voided"}
+    ]},
+    {"case": "void after close", "attempt": "SIM-MZ-281", "initial": "settled", "steps": [
+      {"request": "void", "cents": 12450, "outcome": "declined", "after": "settled"}
+    ]}
+  ]
+}

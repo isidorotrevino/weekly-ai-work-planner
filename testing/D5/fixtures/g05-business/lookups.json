@@ -1,0 +1,10 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "business_day": "2026-12-28",
+  "cases": [
+    {"attempt": "SIM-MZ-281", "snapshot": "charge", "result": {"order": "SIM-ORDER-281", "amount_cents": 12450, "currency": "EUR", "transaction": "SIM-NMI-281", "state": "charged"}},
+    {"attempt": "SIM-MZ-282", "snapshot": "charge", "result": {"order": "SIM-ORDER-282", "amount_cents": 3600, "currency": "EUR", "transaction": "SIM-NMI-282", "state": "pending"}},
+    {"attempt": "SIM-MZ-281", "snapshot": "after_full_refund", "result": {"order": "SIM-ORDER-281", "amount_cents": 12450, "currency": "EUR", "transaction": "SIM-NMI-281", "state": "refunded"}},
+    {"attempt": "SIM-MZ-NOT-FOUND", "snapshot": "charge", "result": null}
+  ]
+}

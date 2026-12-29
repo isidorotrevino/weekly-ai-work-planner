@@ -1,0 +1,14 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "business_day": "2026-12-28",
+  "review": "2026-12-29T09:00:00+01:00",
+  "reevaluation": "2026-12-29T09:15:00+01:00",
+  "source": "SIM-BANK-POSTINGS-JOURNAL",
+  "cases": [
+    {"arrival": "2026-12-29T08:40:00+01:00", "rows": 1, "expected": ["ready", "ready"]},
+    {"arrival": "2026-12-29T09:00:00+01:00", "rows": 1, "expected": ["ready", "ready"]},
+    {"arrival": "2026-12-29T09:00:00+01:00", "rows": 0, "expected": ["ready_empty", "ready_empty"]},
+    {"arrival": null, "rows": null, "expected": ["pending_source", "pending_source"]},
+    {"arrival": "2026-12-29T09:10:00+01:00", "rows": 1, "expected": ["pending_source", "ready"]}
+  ]
+}
