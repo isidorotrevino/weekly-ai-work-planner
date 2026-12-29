@@ -2,6 +2,7 @@
 """Offline replay of I386 public-source fidelity and provenance boundaries."""
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 import unittest
 from testing.D5.litellm_validation import classify_extraction
@@ -20,13 +21,16 @@ class ProjectSamples(unittest.TestCase):
             self.fixtures[entry['id']] = json.loads(path.read_text())
 
     def test_pins_match_real_source_and_contiguous_excerpt(self):
+        base_commit = self.results['base_commit']
         for value in self.fixtures.values():
             with self.subTest(sample=value['id']):
-                path = ROOT / value['source_path']
-                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),
+                rel_path = value['source_path']
+                source_bytes = subprocess.check_output(
+                    ['git', 'show', f'{base_commit}:{rel_path}'], cwd=ROOT)
+                self.assertEqual(hashlib.sha256(source_bytes).hexdigest(),
                                  value['source_file_sha256'])
                 excerpt = value['source_excerpt']
-                self.assertIn(excerpt, path.read_text())
+                self.assertIn(excerpt, source_bytes.decode('utf-8'))
                 self.assertEqual(hashlib.sha256(excerpt.encode()).hexdigest(),
                                  value['excerpt_sha256'])
                 self.assertIn(excerpt, value['prompt'])
