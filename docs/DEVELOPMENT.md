@@ -24,6 +24,55 @@ Las bibliotecas empaquetadas conservan los [avisos de terceros](../THIRD-PARTY-N
 
 ## Start / Arranque
 
+### Project rehearsal
+
+Run `python3 -m dev.project.rehearse` from the repository root to exercise the
+synthetic source-to-worker workflow. It needs the local Docker daemon, the
+development build's pinned Maven and PostgreSQL images, and populated
+`run_data/cache/m2` (see `python3 dev/dev.py build` below). The rehearsal builds
+offline and records both image digests.
+
+The inputs are a [fixed Markdown plan](../dev/project/plan.md) and a
+[business document](../dev/project/business.md) served by the in-memory Drive
+fixture. The rehearsal checks their reviewed hashes, projects the task to an
+in-memory Plane fixture, and verifies that replay returns the same receipt. It
+saves the projected epic and its child in `plane-backlog.json`. Before execution
+and after restart, it compares that snapshot with the epic, task and both
+external bindings in PostgreSQL.
+It then persists the two revisions, requirement, epic and task in disposable
+PostgreSQL. The Java scheduler publishes a weekly plan; an HTTPS worker runs
+the selected operation and an independent verifier accepts its effect.
+
+Success prints the path to `run_data/rehearsal-*/result.json`. The report links
+the source hashes, task, plan, worker, attempt, reservation, effect and acceptance
+artifact. The final check restarts the application services and reads the same
+evidence and capacity journal. Only the local fixture subprocess executes; its
+effect is a synthetic receipt, not a payment or a change to an external backlog.
+Each run gets its own database and Compose project. After the run the containers
+are removed and the local evidence is retained.
+
+### Synthetic project acceptance
+
+The project rehearsal above verifies the joined path from two fixed source
+revisions to an independently accepted effect. Use the following checks for
+the rest of the synthetic scope; they exercise separate fixtures.
+
+| What to verify | Command from the repository root | Passing evidence |
+|---|---|---|
+| D5 integration regressions | `python3 -m unittest discover -s testing/D5 -q` | Full suite reports `OK`. |
+| D6 governance and recovery | `python3 testing/D6/run-drill.py` | Per-suite pass counts in `work/d6/drill-*/result.json`. |
+| Checkout for A:2 and B:2 | `python3 -m dev.project.hosted_checkout` | Both source-qualified entries pass; provider-entry markers stay out of the merchant requests and receipts. |
+| REC-02 capacity and classification | `python3 -m dev.project.rec02` | Unknown and expired observations hold the task. One current test unit pays for one classification; replay uses the same receipt. |
+| Project and reporting regressions | `python3 -m unittest dev.project.test_rehearse dev.project.test_progress -q` | Replay, parent-link conflicts and conflicting report inputs are checked. |
+
+The [payments contract](design/EP-PAYMENTS-synthetic.md) and
+[daily reconciliation rules](design/EP-RECONCILIATION-synthetic.md) record the
+accepted business cases. The [progress export](#export-rehearsal-progress)
+reports attempts, including repeat rehearsals of the same task.
+For live integration status, see the separate [D5 closure record](design/D5-CLOSURE-STATUS.md).
+
+### Standard development fixture
+
 From the repository root / Desde la raíz:
 
 ```bash
@@ -265,3 +314,16 @@ and D4's recorded 638 distinct tests / 1,085 Compose assertions retain their own
 original versions and dates in the validation index. Some older audits intentionally
 characterize gaps in historical schemas. None of those totals is a new run of this
 development environment, a production guarantee or permission to promote proposals.
+### Export rehearsal progress
+
+From the repository root, export the recorded attempts to a new CSV file:
+
+```sh
+python3 -m dev.project.progress run_data/rehearsal-*/result.json --output progress.csv
+```
+
+Each row represents one accepted synthetic attempt, not one completed task.
+Repeated copies of a result collapse into one row. Conflicting results for the
+same attempt stop the export. The report digest identifies the normalized input
+JSON independently of filename and layout. Choose a new output path each time;
+the exporter does not overwrite existing files or connect to a reporting service.

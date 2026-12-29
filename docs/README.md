@@ -10,6 +10,21 @@ Compose environment, loopback HTTPS, manual rebuild and selective reset.
 
 ## Continuity / Continuidad
 
+[EP-PAYMENTS: synthetic payment contract and gateway comparison](design/EP-PAYMENTS-synthetic.md)
+— PAY-01 and PAY-02, including the reusable candidate matrix.
+
+[EP-RECONCILIATION: daily matching and difference follow-up](design/EP-RECONCILIATION-synthetic.md)
+— REC-01 and REC-02, including the cutoff and worked daily reports.
+
+[D6: operación en el entorno de prueba](design/D6-synthetic-operations.md):
+procedimiento para incidentes, aprobaciones y recuperación; incluye el comando
+para repetir las 198 comprobaciones con datos sintéticos.
+
+[D5: estado real del cierre](design/D5-CLOSURE-STATUS.md) (28 de diciembre):
+decisiones aceptadas, originales pendientes de cotejo y evidencia operativa
+necesaria para el dictamen de Negocio. Los handoffs anteriores conservan el
+estado de sus respectivos cortes.
+
 [Continue D5 after I32 / Continuar D5 después de I32](../HANDOFF-D5-I32.md):
 local I32 commit and pending publication, sealed evidence, remaining integrated
 criteria and next decisions / commit local, publicación pendiente, evidencia
